@@ -2,17 +2,17 @@
  "v": 1,
  "semaine": "2026-W49",
  "periode": "du lundi 30/11 au vendredi 04/12",
- "majA": "2026-11-29T17:02:45+01:00",
- "mode": "hebdo",
- "note": "Peur et cupidité non trouvée. Variation hebdo du VIX non lue. Dates du PCE et du PIB de décembre non vérifiées sur bea.gov, non incluses dans aVenir. Heures de la Fed et de la BCE non lues.",
+ "majA": "2026-11-30T13:55:50+01:00",
+ "mode": "quotidien",
+ "note": "Peur et cupidité non trouvée. DXY et FedWatch non relus aujourd'hui : valeurs de vendredi 27/11. Taux du jour non lus.",
  "marqueurs": [
   {
    "id": "dxy",
    "nom": "Dollar (DXY)",
    "valeur": "104,04",
-   "variation": "+0,19 % sur la semaine (103,84 le 20/11)",
+   "variation": "",
    "sens": "hausse",
-   "lecture": "Un dollar qui remonte au dessus de 104 pourrait freiner MGC et peser un peu sur MNQ si les taux suivent.",
+   "lecture": "Le dollar reste près de son plus haut depuis 20 mois avec les paris sur la Fed : cela pourrait freiner MGC si les taux remontent.",
    "date": "clôture du 27/11",
    "source": {
     "titre": "CappNotes · Closing Look, vendredi 27/11/2026",
@@ -23,8 +23,8 @@
    "id": "us10y",
    "nom": "Taux à 10 ans US",
    "valeur": "4,94 %",
-   "variation": "+0,02 pt sur la semaine (4,92 % le 20/11)",
-   "sens": "stable",
+   "variation": "+0,09 pt sur la veille",
+   "sens": "hausse",
    "lecture": "Le 10 ans a repris 9 pb vendredi : s'il repasse vers 5 %, MNQ pourrait de nouveau souffrir.",
    "date": "clôture du 27/11",
    "source": {
@@ -36,7 +36,7 @@
    "id": "us02y",
    "nom": "Taux à 2 ans US",
    "valeur": "4,69 %",
-   "variation": "+0,06 pt sur la semaine (4,63 % le 20/11)",
+   "variation": "+0,08 pt sur la veille",
    "sens": "hausse",
    "lecture": "Le 2 ans suit la Fed : sa hausse dit que le marché croit à la hausse du 09/12, ce qui pourrait limiter les rebonds de MNQ.",
    "date": "clôture du 27/11",
@@ -48,21 +48,21 @@
   {
    "id": "vix",
    "nom": "VIX",
-   "valeur": "23,81",
-   "variation": "",
+   "valeur": "23,70",
+   "variation": "−0,11 sur la veille",
    "sens": "baisse",
-   "lecture": "Le VIX a chuté de 15,84 % vendredi : la peur se calme, mais au dessus de 20 les ranges de MNQ et MES pourraient rester larges.",
-   "date": "clôture du 27/11",
+   "lecture": "Le VIX baisse encore un peu, mais reste au dessus de 20 : les ranges de MNQ et MES pourraient rester larges cette semaine.",
+   "date": "30/11 avant l'ouverture US",
    "source": {
-    "titre": "CappNotes · Closing Look, vendredi 27/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-friday-november-27-2026"
+    "titre": "Yahoo Finance · Stock market today, lundi 30/11",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html"
    }
   },
   {
    "id": "fedwatch",
    "nom": "Probabilités Fed (FedWatch)",
    "valeur": "97,4 % hausse de 0,25 pt le 09/12",
-   "variation": "−0,4 pt sur 2 séances (97,8 % le 25/11)",
+   "variation": "",
    "sens": "stable",
    "lecture": "Une hausse semble déjà dans les prix : la surprise pourrait venir du ton et des projections, ce qui ferait bouger MNQ et MGC.",
    "date": "27/11",
@@ -74,14 +74,14 @@
   {
    "id": "wti",
    "nom": "Pétrole WTI",
-   "valeur": "83,08 $",
-   "variation": "−1,07 % sur la semaine (83,98 $ le 20/11)",
-   "sens": "baisse",
-   "lecture": "Le pétrole recule malgré les attaques dans le Golfe : moins de pression sur l'inflation, ce qui pourrait aider un peu MNQ.",
-   "date": "clôture du 27/11",
+   "valeur": "83,68 $",
+   "variation": "+0,60 $ sur la veille (+0,72 %)",
+   "sens": "hausse",
+   "lecture": "Le pétrole remonte un peu après l'OPEP+ : sans nouvelle flambée, l'effet sur l'inflation et sur MNQ resterait limité.",
+   "date": "30/11 vers 12h38",
    "source": {
-    "titre": "CappNotes · Closing Look, vendredi 27/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-friday-november-27-2026"
+    "titre": "JBizNews · futures du lundi 30/11 après le rally",
+    "url": "https://jbiznews.com/dow-futures-point-to-a-113-point-gain-nasdaq-100-futures-up-0-95-as-wall-street-opens-cyber-monday-after-last-weeks-rally/"
    }
   },
   {
@@ -100,6 +100,7 @@
  ],
  "eco": {
   "points": [
+   "Lun. 30/11 : le marché price pleinement +0,25 pt le 09/12, et jusqu'à trois hausses de plus dans ce cycle.",
    "Fed : FedWatch donne 97,4 % de chances d'une hausse de 0,25 pt le 09/12. La réunion a des projections (SEP).",
    "Le PCE cœur à 3,3 % et le PIB T3 à 4,3 % ont rendu cette hausse presque certaine pour le marché.",
    "Taux en hausse vendredi : 10 ans à 4,94 % (+9 pb), 2 ans à 4,69 % (+8 pb), 30 ans à 5,33 %.",
@@ -122,11 +123,20 @@
    {
     "titre": "Fed · calendrier des réunions du FOMC",
     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   },
+   {
+    "titre": "Yahoo Finance · Stock market today, lundi 30/11",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html"
+   },
+   {
+    "titre": "PiQ · futures US en hausse avant l'emploi",
+    "url": "https://piqmarkets.com/story/us-index-futures-rise-as-ai-linked-shares-steady-before-payrolls"
    }
   ]
  },
  "fonda": {
   "points": [
+   "Lun. 30/11 : futures Nasdaq 100 +0,95 % vers 12h38, S&P 500 +0,44 %. Nvidia −1 % avant l'ouverture à 149,03 $.",
    "Rebond fort : S&P 500 +5,6 % sur la semaine, meilleure depuis avril 2025. Nasdaq 100 +6,78 %, Dow +5,46 %.",
    "Ven. 27/11 : Nasdaq 100 +2,61 %, semis +4,69 %. Sandisk +15,96 %, Micron +7,60 %, Nvidia +0,80 % à 150,49 $.",
    "Résultats : Marvell mar. 01/12, Salesforce et Snowflake mer. 02/12, après la clôture. Ils testent la demande IA.",
@@ -149,16 +159,24 @@
    {
     "titre": "TradingKey · Semaine à venir : Jensen Huang au Congrès, emploi US",
     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262326656-week-ahead-jensen-huang-congress-nvidia-gtc-aws-us-nonfarm-tradingkey"
+   },
+   {
+    "titre": "JBizNews · futures du lundi 30/11 après le rally",
+    "url": "https://jbiznews.com/dow-futures-point-to-a-113-point-gain-nasdaq-100-futures-up-0-95-as-wall-street-opens-cyber-monday-after-last-weeks-rally/"
+   },
+   {
+    "titre": "Forbes · futures en hausse, Nvidia recule avant l'audition de Huang",
+    "url": "https://www.forbes.com/sites/siladityaray/2026/11/30/stock-futures-rise-as-ai-shares-extend-recovery-but-nvidia-dips-ahead-of-ceo-congressional-testimony/"
    }
   ]
  },
  "geo": {
   "points": [
-   "OPEP+ : accord de principe pour garder les quotas inchangés au T1 2027. Réunion le dim. 29/11 à 14h00.",
+   "Lun. 30/11 : l'OPEP+ finit sa réunion sans donner ses objectifs 2027. Elle s'inquiète des attaques sur les installations d'énergie.",
    "Guerre US Iran : exportations du Golfe perturbées. Attaques houthies et raffinerie de Jazan touchée le 27/11.",
+   "Espagne : le PP gagne avec 134 sièges sur 350, sans majorité seul. Il aurait besoin de Vox. Effet limité sur les indices US.",
    "Le WTI recule malgré tout : quatrième baisse hebdo de suite, à 83,08 $. Rystad voit un surplus en 2027.",
-   "BoJ : hausse attendue à 1,50 % mi décembre. Probabilité 56 % le 27/11 selon centralbank.watch.",
-   "Élections en Espagne le 29/11. Effet probablement limité sur les indices US."
+   "BoJ : hausse attendue à 1,50 % mi décembre. Probabilité 56 % le 27/11 selon centralbank.watch."
   ],
   "sources": [
    {
@@ -176,6 +194,14 @@
    {
     "titre": "FXStreet · le yen monte, le CPI japonais soutient une hausse en décembre",
     "url": "https://www.fxstreet.com/news/japanese-yen-edges-higher-as-cpi-data-reinforces-december-boj-rate-hike-expectations-202611200630"
+   },
+   {
+    "titre": "BNN Bloomberg (AP) · les Bourses mondiales montent lundi",
+    "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/"
+   },
+   {
+    "titre": "El Español · résultats des élections générales du 29N",
+    "url": "https://www.elespanol.com/elecciones/generales/"
    }
   ]
  },
@@ -262,7 +288,7 @@
    "id": "ia-tech",
    "theme": "Entreprises",
    "titre": "La tech rebondit, Huang revient chez Nvidia",
-   "maj": "29/11",
+   "maj": "30/11",
    "resume": "Jensen Huang a démissionné le 12/11 puis a été réintégré le 23/11. Nvidia a pris plus de 30 % ce jour là, à 165,05 $. Les enquêtes de la SEC et du DOJ continuent, et Huang témoigne au Sénat le 03/12.",
    "pourquoi": "Nvidia et les semis pèsent lourd dans le Nasdaq 100. Leur humeur décide souvent de la direction de MNQ.",
    "horizons": {
@@ -277,12 +303,17 @@
     "MGC": "Peu de lien direct, sauf en cas de fuite vers la sécurité."
    },
    "surveiller": [
+    "Huang devant trois commissions de la Chambre le 01/12, à huis clos",
     "Marvell le 01/12 après la clôture",
     "Salesforce et Snowflake le 02/12 après la clôture",
     "Audition de Huang au Sénat le 03/12 à 16h00",
     "GTC Washington du 30/11 au 03/12"
    ],
    "historique": [
+    {
+     "date": "30/11",
+     "fait": "Futures Nasdaq 100 +0,95 % vers 12h38. Nvidia −1 % à 149,03 $ avant l'audition de Huang, Micron +4,1 %. Kospi +6,2 %, Nikkei +2,3 %."
+    },
     {
      "date": "27/11",
      "fait": "Nasdaq 100 +2,61 %, semis +4,69 %, Sandisk +15,96 %. Semaine : Nasdaq 100 +6,78 %, S&P 500 +5,6 %."
@@ -340,6 +371,14 @@
     {
      "titre": "TradingKey · Semaine à venir : Jensen Huang au Congrès, emploi US",
      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262326656-week-ahead-jensen-huang-congress-nvidia-gtc-aws-us-nonfarm-tradingkey"
+    },
+    {
+     "titre": "Forbes · futures en hausse, Nvidia recule avant l'audition de Huang",
+     "url": "https://www.forbes.com/sites/siladityaray/2026/11/30/stock-futures-rise-as-ai-shares-extend-recovery-but-nvidia-dips-ahead-of-ceo-congressional-testimony/"
+    },
+    {
+     "titre": "JBizNews · futures du lundi 30/11 après le rally",
+     "url": "https://jbiznews.com/dow-futures-point-to-a-113-point-gain-nasdaq-100-futures-up-0-95-as-wall-street-opens-cyber-monday-after-last-weeks-rally/"
     }
    ]
   },
@@ -347,7 +386,7 @@
    "id": "iran-ormuz",
    "theme": "Géopolitique",
    "titre": "Iran, Ormuz et le pétrole",
-   "maj": "29/11",
+   "maj": "30/11",
    "resume": "La guerre US Iran perturbe toujours les exportations du Golfe, avec des attaques houthies et la raffinerie de Jazan touchée. Pourtant le WTI baisse pour la quatrième semaine, à 83,08 $. L'OPEP+ garderait ses quotas inchangés au T1 2027.",
    "pourquoi": "Un pétrole cher fait monter l'inflation, donc les taux, ce qui pèse sur MNQ. Une escalade peut aussi pousser l'or comme valeur refuge.",
    "horizons": {
@@ -362,11 +401,15 @@
     "MGC": "Une escalade pourrait soutenir l'or comme refuge."
    },
    "surveiller": [
-    "Communiqué de l'OPEP+ le 29/11",
     "Nouvelles attaques dans le Golfe ou à Ormuz",
-    "Stocks de pétrole US mercredi"
+    "Stocks de pétrole US mercredi",
+    "Objectifs 2027 de l'OPEP+, pas encore publiés"
    ],
    "historique": [
+    {
+     "date": "30/11",
+     "fait": "L'OPEP+ ne publie pas ses objectifs 2027 et dénonce les attaques sur l'énergie. WTI +0,72 % à 83,68 $, Brent +1 % à 91,77 $."
+    },
     {
      "date": "27/11",
      "fait": "Raffinerie de Jazan à l'arrêt après une attaque. WTI −0,72 % à 83,08 $, quatrième baisse hebdo. Brent à 95,44 $."
@@ -416,6 +459,10 @@
     {
      "titre": "Edge Consultancy · US Market Wrap 27/11/2026",
      "url": "https://edgeconsultancykw.com/us-market-wrap-27-november-2026/"
+    },
+    {
+     "titre": "BNN Bloomberg (AP) · les Bourses mondiales montent lundi",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/"
     }
    ]
   },
@@ -423,7 +470,7 @@
    "id": "dollar-yen",
    "theme": "Macro",
    "titre": "Dollar ferme, l'or rebondit",
-   "maj": "29/11",
+   "maj": "30/11",
    "resume": "Le DXY est remonté à 104,04 vendredi. L'or a pourtant bondi de 3,75 % à 3 668,50 $ après une semaine de chute. Au Japon, la BoJ pourrait monter son taux à 1,50 % mi décembre.",
    "pourquoi": "L'or et le dollar vont souvent en sens inverse : MGC est donc sensible au DXY. Une hausse de la BoJ peut faire monter le yen et secouer les marchés.",
    "horizons": {
@@ -444,6 +491,10 @@
     "Dollar yen vers 160, zone où Tokyo menace d'intervenir"
    ],
    "historique": [
+    {
+     "date": "30/11",
+     "fait": "L'or monte jusqu'à +1,4 % vers 3 700 $ en début de journée. Dollar yen à 159,73, euro dollar à 1,0919."
+    },
     {
      "date": "27/11",
      "fait": "Or +3,75 % à 3 668,50 $, argent +9,11 %. DXY +0,36 % à 104,04."
@@ -493,6 +544,14 @@
     {
      "titre": "FXStreet · le yen monte, le CPI japonais soutient une hausse en décembre",
      "url": "https://www.fxstreet.com/news/japanese-yen-edges-higher-as-cpi-data-reinforces-december-boj-rate-hike-expectations-202611200630"
+    },
+    {
+     "titre": "BNN Bloomberg (AP) · les Bourses mondiales montent lundi",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/"
+    },
+    {
+     "titre": "Yahoo Finance · Stock market today, lundi 30/11",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html"
     }
    ]
   }
