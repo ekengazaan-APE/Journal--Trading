@@ -1,0 +1,1205 @@
+{
+ "v": 1,
+ "semaine": "2026-W49",
+ "majA": "2026-11-30T14:50:54+01:00",
+ "note": "Pages non ouvertes ce matin (FinancialJuice, Trading Economics) : pas de chiffre réel du PIB canadien, et les réels d'Ueda et de l'inflation allemande viennent de ton rapport du 30/11. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
+ "fiches": [
+  {
+   "t": "BOJ Gov Ueda Speaks",
+   "c": "JPY",
+   "d": "2026-11-29T20:05:00-05:00",
+   "reel": "Ton prudent mais vigilant",
+   "pourquoi": "Le marché cherche un signe de hausse de taux au Japon en décembre. Avec le dollar près de 160 yens, chaque mot d'Ueda peut faire bouger le yen.",
+   "horizons": {
+    "court": "Le yen pourrait bouger dans la nuit, puis l'effet s'effacerait avant ta session NY.",
+    "moyen": "Si la BoJ montait en décembre, les taux japonais monteraient et pourraient tirer un peu les taux mondiaux.",
+    "long": "Des taux japonais plus hauts pourraient pousser des fonds à rapatrier leur argent, ce qui pèserait sur les actions mondiales au fil des mois."
+   },
+   "predictions": [],
+   "mesure": "Le gouverneur de la Banque du Japon (BoJ) explique sa vision des taux.",
+   "contexte": "Taux de la BoJ à 1,25 %. Le 18/11, Ueda a dit qu'il serait « approprié de continuer à monter le taux » (Reuters, via NST). Le dollar valait environ 159,35 yens (FXStreet).",
+   "ecart": "Repère de lecture : pas de chiffre. « Hausse en décembre » serait un ton dur. « Attendre » ou « prudence » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BoJ monterait bientôt ses taux.",
+    "marche": "Le yen pourrait monter. Des taux japonais plus hauts pourraient tirer un peu le 10 ans américain.",
+    "actifs": {
+     "MNQ": "Pourrait baisser si des fonds revendent des actions achetées avec des yens empruntés.",
+     "MES": "Même effet, plus faible.",
+     "MYM": "Même effet, plus faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BoJ attendrait encore.",
+    "marche": "Le yen pourrait baisser, donc le dollar monter face au yen.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Près de 160 yens, le Japon peut intervenir : le yen pourrait alors bondir sans lien avec le discours.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux discours d'Ueda.",
+   "reaction": "Il dit ne pas pouvoir « relâcher la vigilance » sur les prix, sans signal précis sur une hausse en décembre. Pas de réaction propre lue.",
+   "sourceReaction": {
+    "titre": "FinancialJuice (flux RSS), lu par ton rapport du 30/11",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
+   }
+  },
+  {
+   "t": "German Prelim CPI m/m",
+   "c": "EUR",
+   "d": "2026-11-30T02:29:00-05:00",
+   "reel": "-0.5%",
+   "pourquoi": "C'est l'avant-goût de l'inflation de la zone euro de mardi. La BCE a gardé un ton dur, donc un chiffre bas pourrait changer le récit.",
+   "horizons": {
+    "court": "Effet surtout sur l'euro dans la matinée, sans doute oublié à 15h30.",
+    "moyen": "Une inflation allemande plus basse pourrait pousser la BCE à ralentir ses hausses.",
+    "long": "Si la baisse durait, l'écart de taux entre l'Europe et les États-Unis pourrait jouer sur le dollar."
+   },
+   "predictions": [
+    {
+     "valeur": "-0.3%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La hausse des prix en Allemagne sur un mois, avant le chiffre de toute la zone euro.",
+   "contexte": "Octobre : -0,2 % sur un mois (flux). Vendredi, l'Espagne a sorti 4,1 % sur un an pour 4,7 % attendu (Sensei).",
+   "ecart": "Repère de lecture : sur un mois, 0,2 point d'écart avec la prévision serait une vraie surprise.",
+   "siFort": {
+    "pays": "Les prix monteraient plus que prévu : la BCE aurait une raison de plus de monter ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Les prix baisseraient plus que prévu : la BCE pourrait ralentir ses hausses.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Il sort sept heures avant ta session : à 15h30, il serait sans doute oublié.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "Plus bas que prévu : -0,5 % pour -0,3 % attendu, et 2,6 % sur un an pour 2,7 % attendu. Pas de réaction propre lue.",
+   "sourceReaction": {
+    "titre": "FinancialJuice (flux RSS), lu par ton rapport du 30/11",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
+   }
+  },
+  {
+   "t": "GDP m/m",
+   "c": "CAD",
+   "d": "2026-11-30T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "Le PIB du Canada dit si son économie recule. Il compte surtout pour le dollar canadien et peu pour tes indices.",
+   "horizons": {
+    "court": "Effet surtout sur le dollar canadien à 14h30, une heure avant ta session.",
+    "moyen": "Un recul net pourrait pousser la Banque du Canada vers des taux plus bas.",
+    "long": "Le Canada pèse peu sur Wall Street : l'effet sur tes actifs resterait faible."
+   },
+   "predictions": [
+    {
+     "valeur": "-0.1%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La variation de la production du Canada sur un mois.",
+   "contexte": "Mois d'avant : 0,0 % (flux). Prévision : -0,1 % (flux).",
+   "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
+   "siFort": {
+    "pays": "L'économie canadienne tiendrait mieux que prévu.",
+    "marche": "Le dollar canadien pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "L'économie canadienne reculerait plus que prévu.",
+    "marche": "Le dollar canadien pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "Il sort à la même heure que rien d'américain lundi : un mouvement du dollar canadien ne dirait rien sur tes indices.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President Lagarde Speaks",
+   "c": "EUR",
+   "d": "2026-11-30T09:30:00-05:00",
+   "reel": "",
+   "pourquoi": "Après une inflation allemande plus basse que prévu, le marché guette si la BCE adoucit son ton. Elle parle à 15h30, à l'ouverture de ta session.",
+   "horizons": {
+    "court": "L'euro pourrait réagir pendant le discours, et le dollar en miroir.",
+    "moyen": "Un ton plus souple pourrait préparer une pause de la BCE aux prochaines réunions.",
+    "long": "La politique de la BCE jouerait sur le duo euro et dollar, donc un peu sur l'or."
+   },
+   "predictions": [],
+   "mesure": "La présidente de la Banque centrale européenne (BCE) explique sa vision des taux.",
+   "contexte": "Le compte rendu de la dernière réunion de la BCE avait un ton dur (ton rapport du 26/11). Lundi, l'inflation allemande est sortie plus basse que prévu (FinancialJuice). Lagarde quitte la BCE le 07/02/2027 (ton dossier S49).",
+   "ecart": "Repère de lecture : pas de chiffre. « Autres hausses » serait un ton dur. « Inflation qui ralentit » ou « attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BCE pourrait faire une pause.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Elle parle à la minute où New York ouvre : le premier mouvement viendrait surtout de l'ouverture, pas d'elle.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President Lagarde Speaks",
+   "c": "EUR",
+   "d": "2026-11-30T11:30:00-05:00",
+   "reel": "",
+   "pourquoi": "Après une inflation allemande plus basse que prévu, le marché guette si la BCE adoucit son ton. C'est son deuxième discours du jour, à 17h30, après ta session.",
+   "horizons": {
+    "court": "L'euro pourrait réagir pendant le discours, et le dollar en miroir.",
+    "moyen": "Un ton plus souple pourrait préparer une pause de la BCE aux prochaines réunions.",
+    "long": "La politique de la BCE jouerait sur le duo euro et dollar, donc un peu sur l'or."
+   },
+   "predictions": [],
+   "mesure": "La présidente de la Banque centrale européenne (BCE) explique sa vision des taux.",
+   "contexte": "Le compte rendu de la dernière réunion de la BCE avait un ton dur (ton rapport du 26/11). Lundi, l'inflation allemande est sortie plus basse que prévu (FinancialJuice). Lagarde quitte la BCE le 07/02/2027 (ton dossier S49).",
+   "ecart": "Repère de lecture : pas de chiffre. « Autres hausses » serait un ton dur. « Inflation qui ralentit » ou « attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BCE pourrait faire une pause.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Si le premier discours a déjà donné le ton, celui-ci pourrait ne rien ajouter.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President Lagarde Speaks",
+   "c": "EUR",
+   "d": "2026-12-02T03:40:00-05:00",
+   "reel": "",
+   "pourquoi": "Après une inflation allemande plus basse que prévu, le marché guette si la BCE adoucit son ton. Elle parle à 9h40, le lendemain de l'inflation de la zone euro.",
+   "horizons": {
+    "court": "L'euro pourrait réagir pendant le discours, et le dollar en miroir.",
+    "moyen": "Un ton plus souple pourrait préparer une pause de la BCE aux prochaines réunions.",
+    "long": "La politique de la BCE jouerait sur le duo euro et dollar, donc un peu sur l'or."
+   },
+   "predictions": [],
+   "mesure": "La présidente de la Banque centrale européenne (BCE) explique sa vision des taux.",
+   "contexte": "Le compte rendu de la dernière réunion de la BCE avait un ton dur (ton rapport du 26/11). Lundi, l'inflation allemande est sortie plus basse que prévu (FinancialJuice). Lagarde quitte la BCE le 07/02/2027 (ton dossier S49).",
+   "ecart": "Repère de lecture : pas de chiffre. « Autres hausses » serait un ton dur. « Inflation qui ralentit » ou « attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BCE pourrait faire une pause.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Le matin, loin de ta session : l'effet pourrait être digéré avant 15h30.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President Lagarde Speaks",
+   "c": "EUR",
+   "d": "2026-12-03T04:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Après une inflation allemande plus basse que prévu, le marché guette si la BCE adoucit son ton. Elle parle à 10h00, son quatrième discours de la semaine.",
+   "horizons": {
+    "court": "L'euro pourrait réagir pendant le discours, et le dollar en miroir.",
+    "moyen": "Un ton plus souple pourrait préparer une pause de la BCE aux prochaines réunions.",
+    "long": "La politique de la BCE jouerait sur le duo euro et dollar, donc un peu sur l'or."
+   },
+   "predictions": [],
+   "mesure": "La présidente de la Banque centrale européenne (BCE) explique sa vision des taux.",
+   "contexte": "Le compte rendu de la dernière réunion de la BCE avait un ton dur (ton rapport du 26/11). Lundi, l'inflation allemande est sortie plus basse que prévu (FinancialJuice). Lagarde quitte la BCE le 07/02/2027 (ton dossier S49).",
+   "ecart": "Repère de lecture : pas de chiffre. « Autres hausses » serait un ton dur. « Inflation qui ralentit » ou « attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BCE pourrait faire une pause.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Après trois discours, le marché connaîtrait déjà son message : seule une vraie surprise compterait.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Chicago PMI",
+   "c": "USD",
+   "d": "2026-11-30T09:45:00-05:00",
+   "explication": "Activité des entreprises de Chicago, un avant-goût de l'ISM de mardi : il pourrait agiter le prix quelques minutes à 15h45."
+  },
+  {
+   "t": "RBA Gov Bullock Speaks",
+   "c": "AUD",
+   "d": "2026-12-01T03:15:00-05:00",
+   "reel": "",
+   "pourquoi": "La cheffe de la banque centrale australienne parle la veille du PIB australien. Son ton guide surtout le dollar australien.",
+   "horizons": {
+    "court": "Effet surtout sur le dollar australien à 9h15, loin de ta session.",
+    "moyen": "Son ton pourrait orienter les attentes sur les taux australiens des prochains mois.",
+    "long": "Effet faible sur tes actifs, sauf via l'humeur générale sur les matières premières."
+   },
+   "predictions": [],
+   "mesure": "Michele Bullock, gouverneure de la Banque de réserve d'Australie (RBA), explique sa vision.",
+   "contexte": "Le PIB australien sort le soir même à 1h30 (flux). Je n'ai pas lu de source ouverte sur ses derniers propos.",
+   "ecart": "Repère de lecture : pas de chiffre. « Hausse » ou « inflation trop haute » serait un ton dur ; « attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la RBA pourrait monter ses taux.",
+    "marche": "Le dollar australien pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la RBA attendrait.",
+    "marche": "Le dollar australien pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "Six heures avant ta session : son effet pourrait être effacé à 15h30.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "CPI Flash Estimate y/y",
+   "c": "EUR",
+   "d": "2026-12-01T05:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Le chiffre global : il guide la BCE. Après l'Espagne et l'Allemagne plus basses que prévu, le marché se demande si la BCE peut ralentir.",
+   "horizons": {
+    "court": "Effet surtout sur l'euro à 11h00, 4h30 avant ta session.",
+    "moyen": "Un chiffre bas pourrait rapprocher une pause de la BCE.",
+    "long": "L'écart de politique entre la BCE et la Fed jouerait sur le dollar, donc sur l'or."
+   },
+   "predictions": [
+    {
+     "valeur": "3.8%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    },
+    {
+     "valeur": "3.9%",
+     "titre": "Live Trading News : la semaine du 30 novembre 2026",
+     "url": "https://www.livetradingnews.com/the-week-ahead-on-wall-street-30-november-2026-the-bounce-is-under-way",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La hausse des prix sur un an dans les pays de l'euro, en première estimation.",
+   "contexte": "Octobre : 4,0 % (flux). Novembre attendu à 3,8 % (flux) ou 3,9 % (Live Trading News). L'Espagne a déjà sorti 4,1 % pour 4,7 % attendu (Sensei), et l'Allemagne 2,6 % pour 2,7 % (FinancialJuice).",
+   "ecart": "Repère de lecture : un écart de 0,2 point ou plus avec la prévision serait une vraie surprise.",
+   "siFort": {
+    "pays": "L'inflation résisterait : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "L'inflation baisserait plus vite : la BCE pourrait ralentir.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "L'Espagne et l'Allemagne ont déjà surpris à la baisse : une inflation plus basse serait peut-être déjà dans les prix.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Core CPI Flash Estimate y/y",
+   "c": "EUR",
+   "d": "2026-12-01T05:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Le sous-jacent montre l'inflation de fond, celle que la BCE surveille. Après l'Espagne et l'Allemagne plus basses que prévu, le marché se demande si la BCE peut ralentir.",
+   "horizons": {
+    "court": "Effet surtout sur l'euro à 11h00, 4h30 avant ta session.",
+    "moyen": "Un chiffre bas pourrait rapprocher une pause de la BCE.",
+    "long": "L'écart de politique entre la BCE et la Fed jouerait sur le dollar, donc sur l'or."
+   },
+   "predictions": [
+    {
+     "valeur": "2.6%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La hausse des prix sur un an dans les pays de l'euro, en première estimation.",
+   "contexte": "Octobre : 2,5 % (flux). Novembre attendu à 2,6 % (flux). Le sous-jacent enlève l'énergie et l'alimentation, très volatiles.",
+   "ecart": "Repère de lecture : un écart de 0,2 point ou plus avec la prévision serait une vraie surprise.",
+   "siFort": {
+    "pays": "L'inflation résisterait : la BCE monterait encore ses taux.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "L'inflation baisserait plus vite : la BCE pourrait ralentir.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "L'Espagne et l'Allemagne ont déjà surpris à la baisse : une inflation plus basse serait peut-être déjà dans les prix.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Final Manufacturing PMI",
+   "c": "USD",
+   "d": "2026-12-01T09:45:00-05:00",
+   "explication": "Version finale de l'activité des usines (S&P Global) : un chiffre déjà connu, donc un effet faible en général."
+  },
+  {
+   "t": "ISM Manufacturing PMI",
+   "c": "USD",
+   "d": "2026-12-01T10:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Fed est attendue en hausse le 09/12 et se tait cette semaine : ce chiffre parle seul. L'usine et ses prix payés disent si la pression sur l'inflation dure.",
+   "horizons": {
+    "court": "Pendant ta session, à 16h00 : le taux à 10 ans pourrait bouger et entraîner MNQ.",
+    "moyen": "Un ISM fort, avec des prix payés hauts, pourrait faire parier sur d'autres hausses en 2027.",
+    "long": "Il donnerait la tendance de l'industrie, et donc des bénéfices des entreprises, pour les mois suivants."
+   },
+   "predictions": [
+    {
+     "valeur": "55.2",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    },
+    {
+     "valeur": "54.8",
+     "titre": "Live Trading News : la semaine du 30 novembre 2026",
+     "url": "https://www.livetradingnews.com/the-week-ahead-on-wall-street-30-november-2026-the-bounce-is-under-way",
+     "date": "2026-11-30"
+    },
+    {
+     "valeur": "55",
+     "titre": "Longbridge : Marvell et Salesforce testent le thème IA",
+     "url": "https://longbridge.com/en/news/307131187",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Une enquête auprès des directeurs d'achat des usines. Au-dessus de 50, l'activité progresse.",
+   "contexte": "Octobre : 55,5, un niveau haut, avec des prix payés à 75,2 (flux). Une hausse de la Fed de 0,25 point le 09/12 est vue à 99,2 % (CME FedWatch, via Live Trading News).",
+   "ecart": "Repère de lecture : un point d'écart sur le titre serait une surprise.",
+   "siFort": {
+    "pays": "Les usines resteraient fortes : la Fed aurait une raison de monter encore en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "L'activité ralentirait : la Fed pourrait se limiter à la hausse de décembre.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Il sort avec les offres d'emploi (JOLTS) à la même minute. Et si le marché a peur pour la croissance, un chiffre faible pourrait faire baisser les indices au lieu de les aider.",
+   "fiabilite": "Réaction vérifiée pour l'ISM des services, pas celui des usines : le 05/11, titre sous la prévision, et le dollar a quand même remonté un peu (XTB, ton rapport du 05/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "JOLTS Job Openings",
+   "c": "USD",
+   "d": "2026-12-01T10:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Semaine de l'emploi avant la Fed du 09/12 : les offres d'emploi disent si le marché du travail reste tendu. Un marché tendu pousse les salaires, donc l'inflation.",
+   "horizons": {
+    "court": "Pendant ta session à 16h00, mêlé à l'ISM : le premier mouvement mélangerait les deux.",
+    "moyen": "Il préparerait la lecture du rapport sur l'emploi de vendredi.",
+    "long": "Une baisse durable des offres signalerait une économie qui ralentit, ce qui pourrait mener à des taux plus bas."
+   },
+   "predictions": [
+    {
+     "valeur": "7.49M",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Le nombre de postes à pourvoir dans les entreprises américaines, pour octobre.",
+   "contexte": "Septembre : 7,52 millions. Octobre attendu à 7,49 millions (flux, FXEmpire).",
+   "ecart": "Repère de lecture : un écart de 200 000 postes ou plus serait notable.",
+   "siFort": {
+    "pays": "Les entreprises chercheraient toujours du monde : le marché du travail resterait tendu.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter un peu.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Les entreprises embaucheraient moins : un signe de ralentissement.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser un peu.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Il parle d'octobre, un mois plus ancien que l'ISM : l'ISM pèserait souvent plus.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Construction Spending m/m",
+   "c": "USD",
+   "d": "2026-12-01T10:00:00-05:00",
+   "explication": "Dépenses de construction : il sort avec l'ISM à 16h00 et serait noyé."
+  },
+  {
+   "t": "FOMC Member Bowman Speaks",
+   "c": "USD",
+   "d": "2026-12-01T10:00:00-05:00",
+   "explication": "Michelle Bowman (Fed). La Fed est en période de silence jusqu'au 10/12 : elle ne devrait pas parler des taux."
+  },
+  {
+   "t": "ISM Manufacturing Prices",
+   "c": "USD",
+   "d": "2026-12-01T10:00:00-05:00",
+   "explication": "Prix payés par les usines : un signal avancé de l'inflation. À 75,2 en octobre, un niveau très haut. Il peut compter autant que le titre."
+  },
+  {
+   "t": "RCM/TIPP Economic Optimism",
+   "c": "USD",
+   "d": "2026-12-01T10:10:00-05:00",
+   "explication": "Petite enquête sur l'optimisme des ménages, juste après l'ISM : effet attendu faible."
+  },
+  {
+   "t": "Omdia Total Vehicle Sales",
+   "c": "USD",
+   "d": "2026-12-01T10:15:00-05:00",
+   "explication": "Ventes de voitures, un chiffre secondaire sur la consommation : effet attendu faible."
+  },
+  {
+   "t": "API Weekly Statistical Bulletin",
+   "c": "USD",
+   "d": "2026-12-01T16:30:00-05:00",
+   "explication": "Stocks de pétrole privés, après ta session : un avant-goût des chiffres officiels de mercredi."
+  },
+  {
+   "t": "GDP q/q",
+   "c": "AUD",
+   "d": "2026-12-01T19:30:00-05:00",
+   "reel": "",
+   "pourquoi": "La croissance australienne guide la RBA et le dollar australien. Elle dit aussi un peu l'état de la demande asiatique.",
+   "horizons": {
+    "court": "Effet surtout sur le dollar australien à 1h30, avant ta session Asie.",
+    "moyen": "Une croissance forte pourrait garder la RBA sur des taux hauts.",
+    "long": "Effet faible sur tes actifs : l'Australie pèse peu sur Wall Street."
+   },
+   "predictions": [
+    {
+     "valeur": "0.5%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La croissance de l'économie australienne sur un trimestre.",
+   "contexte": "Trimestre d'avant : 0,4 % (flux). Prévision : 0,5 % (flux).",
+   "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
+   "siFort": {
+    "pays": "L'Australie croîtrait plus vite que prévu.",
+    "marche": "Le dollar australien pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "L'Australie ralentirait.",
+    "marche": "Le dollar australien pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "La nuit, peu de volume : le mouvement du dollar australien pourrait s'inverser au matin.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "CPI m/m",
+   "c": "CHF",
+   "d": "2026-12-02T02:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'inflation suisse guide la Banque nationale suisse. Le franc est une valeur refuge, comme l'or.",
+   "horizons": {
+    "court": "Effet surtout sur le franc à 8h30, loin de ta session.",
+    "moyen": "Des prix en baisse pourraient pousser la BNS à garder des taux très bas.",
+    "long": "Effet faible sur tes actifs."
+   },
+   "predictions": [
+    {
+     "valeur": "-0.3%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La hausse des prix en Suisse sur un mois.",
+   "contexte": "Mois d'avant : 0,2 % (flux). Prévision : -0,3 % (flux).",
+   "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
+   "siFort": {
+    "pays": "Les prix suisses monteraient plus que prévu.",
+    "marche": "Le franc pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Les prix suisses baisseraient plus que prévu.",
+    "marche": "Le franc pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "Sept heures avant ta session : il serait sans doute oublié à 15h30.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ADP Non-Farm Employment Change",
+   "c": "USD",
+   "d": "2026-12-02T08:15:00-05:00",
+   "explication": "Emploi privé ADP. Classé faible, mais c'est le dernier chiffre sur l'emploi privé avant vendredi : il pourrait faire bouger le prix à 14h15."
+  },
+  {
+   "t": "Crude Oil Inventories",
+   "c": "USD",
+   "d": "2026-12-02T10:30:00-05:00",
+   "explication": "Stocks de pétrole officiels, pendant ta session. Avec Ormuz sous tension, le pétrole compte plus : il touche l'inflation et l'or."
+  },
+  {
+   "t": "Challenger Job Cuts y/y",
+   "c": "USD",
+   "d": "2026-12-03T05:30:00-05:00",
+   "explication": "Annonces de licenciements : une hausse nourrirait la peur pour l'emploi avant vendredi."
+  },
+  {
+   "t": "Unemployment Claims",
+   "c": "USD",
+   "d": "2026-12-03T08:30:00-05:00",
+   "explication": "Inscriptions hebdomadaires au chômage, une heure avant ta session. Après Thanksgiving, le chiffre peut être faussé par le calendrier."
+  },
+  {
+   "t": "Final Services PMI",
+   "c": "USD",
+   "d": "2026-12-03T09:45:00-05:00",
+   "explication": "Version finale de l'activité des services : un chiffre connu, donc un effet faible en général."
+  },
+  {
+   "t": "ISM Services PMI",
+   "c": "USD",
+   "d": "2026-12-03T10:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Les services sont l'essentiel de l'économie américaine. Avec la Fed silencieuse, ce chiffre et ses prix payés pèseraient sur le pari d'autres hausses.",
+   "horizons": {
+    "court": "Pendant ta session à 16h00, à la même minute que l'audition de Jensen Huang : le mouvement mélangerait les deux.",
+    "moyen": "Des services forts pourraient faire parier sur d'autres hausses de la Fed en 2027.",
+    "long": "Il donnerait la tendance de la consommation, moteur de l'économie américaine."
+   },
+   "predictions": [
+    {
+     "valeur": "54.6",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Une enquête auprès des directeurs d'achat des services. Au-dessus de 50, l'activité progresse.",
+   "contexte": "Octobre : 54,5 pour 54,8 attendu, prix payés à 73,0 (ton rapport du 05/11). Novembre attendu à 54,6 (flux, FXEmpire).",
+   "ecart": "Repère de lecture : un point d'écart sur le titre serait une surprise. Regarde aussi les prix payés.",
+   "siFort": {
+    "pays": "Les services resteraient forts : la Fed aurait une raison de monter encore.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Les services ralentiraient : la Fed pourrait se limiter à la hausse de décembre.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Huang parle à la même minute : une phrase sur Nvidia pourrait faire oublier le chiffre.",
+   "fiabilite": "Réaction vérifiée le 05/11 : titre sous la prévision, mais le dollar a remonté un peu (XTB, ton rapport du 05/11). La réaction peut aller contre le titre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Factory Orders m/m",
+   "c": "USD",
+   "d": "2026-12-03T10:00:00-05:00",
+   "explication": "Commandes à l'industrie : il sort avec l'ISM et l'audition de Huang, il serait noyé."
+  },
+  {
+   "t": "Natural Gas Storage",
+   "c": "USD",
+   "d": "2026-12-03T10:30:00-05:00",
+   "explication": "Stocks de gaz naturel : effet surtout sur le gaz, faible pour tes actifs."
+  },
+  {
+   "t": "Employment Change",
+   "c": "CAD",
+   "d": "2026-12-04T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'emploi canadien sort à la même minute que le NFP américain. Il guide la Banque du Canada, mais le NFP l'écraserait.",
+   "horizons": {
+    "court": "Le dollar canadien bougerait à 14h30, mais le dollar américain suivrait surtout le NFP.",
+    "moyen": "Un emploi faible pourrait pousser la Banque du Canada vers des taux plus bas.",
+    "long": "Effet faible sur tes actifs."
+   },
+   "predictions": [
+    {
+     "valeur": "20.3K",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Le nombre d'emplois créés au Canada sur le mois.",
+   "contexte": "Mois d'avant : -4,7 mille. Prévision : 20,3 mille (flux).",
+   "ecart": "Repère de lecture : un écart de 20 000 emplois serait une surprise.",
+   "siFort": {
+    "pays": "L'emploi canadien serait solide.",
+    "marche": "Le dollar canadien pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "L'emploi canadien ralentirait.",
+    "marche": "Le dollar canadien pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "Même minute que le NFP : tout mouvement de tes actifs viendrait des chiffres américains.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Unemployment Rate",
+   "c": "CAD",
+   "d": "2026-12-04T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'emploi canadien sort à la même minute que le NFP américain. Il guide la Banque du Canada, mais le NFP l'écraserait.",
+   "horizons": {
+    "court": "Le dollar canadien bougerait à 14h30, mais le dollar américain suivrait surtout le NFP.",
+    "moyen": "Un emploi faible pourrait pousser la Banque du Canada vers des taux plus bas.",
+    "long": "Effet faible sur tes actifs."
+   },
+   "predictions": [
+    {
+     "valeur": "6.7%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La part des actifs canadiens sans emploi.",
+   "contexte": "Mois d'avant : 6,7 %. Prévision : 6,7 % (flux).",
+   "ecart": "Repère de lecture : 0,1 point d'écart est déjà une surprise. Ici un chiffre « fort » veut dire plus de chômage.",
+   "siFort": {
+    "pays": "Le chômage canadien monterait.",
+    "marche": "Le dollar canadien pourrait baisser.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Le chômage canadien baisserait.",
+    "marche": "Le dollar canadien pourrait monter.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet indirect et faible."
+    }
+   },
+   "piege": "Même minute que le NFP : tout mouvement de tes actifs viendrait des chiffres américains.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Non-Farm Employment Change",
+   "c": "USD",
+   "d": "2026-12-04T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le chiffre clé de la semaine, le dernier sur l'emploi avant la Fed du 09/12. Il pourrait changer le pari sur une deuxième hausse en janvier.",
+   "horizons": {
+    "court": "Il sort à 14h30, une heure avant ta session : l'ouverture pourrait déjà être lancée dans un sens.",
+    "moyen": "Il fixerait le ton de la réunion de la Fed du 09/12 et du pari sur janvier.",
+    "long": "La tendance de l'emploi dirait si l'économie ralentit, ce qui guiderait les taux sur plusieurs mois."
+   },
+   "predictions": [
+    {
+     "valeur": "92K",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    },
+    {
+     "valeur": "90K",
+     "titre": "Live Trading News : la semaine du 30 novembre 2026",
+     "url": "https://www.livetradingnews.com/the-week-ahead-on-wall-street-30-november-2026-the-bounce-is-under-way",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Le nombre d'emplois créés en novembre aux États-Unis, hors agriculture.",
+   "contexte": "Octobre : 165 000 pour environ 65 000 attendus (ton dossier S46). C'est le dernier rapport sur l'emploi avant la Fed du 09/12 : une hausse de 0,25 point est vue à 99,2 %, une deuxième d'ici fin janvier à 60,1 % (CME FedWatch, via Live Trading News).",
+   "ecart": "Repère de lecture : un écart de 50 000 ou plus serait une vraie surprise. Regarde aussi les révisions des deux mois d'avant.",
+   "siFort": {
+    "pays": "L'emploi resterait solide : la Fed pourrait monter encore en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "L'emploi ralentirait net : la Fed pourrait faire une pause après décembre.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Le 06/11, un chiffre très fort a fait monter les taux, mais le Nasdaq 100 a monté grâce aux puces. Et un chiffre très faible pourrait faire peur pour la croissance et faire baisser les indices.",
+   "fiabilite": "Réaction vérifiée le 06/11 : 165 000 pour 65 000 attendus. Taux à 10 ans +2 points de base, dollar +0,7 % environ, or -0,8 % environ, mais Nasdaq 100 +1,35 % (ton dossier S46). Taux et or ont suivi le scénario, pas le Nasdaq.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Unemployment Rate",
+   "c": "USD",
+   "d": "2026-12-04T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "Le chômage dit si l'emploi casse ou tient. Avec la Fed qui monte ses taux, une hausse du chômage pourrait la faire hésiter.",
+   "horizons": {
+    "court": "Même minute que le NFP : il pourrait confirmer ou contredire le premier mouvement.",
+    "moyen": "Une hausse de 0,1 ou 0,2 point pourrait réduire le pari sur une hausse en janvier.",
+    "long": "Un chômage qui monte sur plusieurs mois annoncerait souvent un ralentissement, puis des taux plus bas."
+   },
+   "predictions": [
+    {
+     "valeur": "4.1%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La part des actifs qui cherchent un emploi sans en trouver.",
+   "contexte": "4,1 % en octobre, attendu stable en novembre (flux, FXEmpire). C'est le dernier rapport sur l'emploi avant la Fed du 09/12 : une hausse de 0,25 point est vue à 99,2 %, une deuxième d'ici fin janvier à 60,1 % (CME FedWatch, via Live Trading News).",
+   "ecart": "Repère de lecture : 0,1 point d'écart est déjà une surprise. Ici un chiffre « fort » veut dire plus de chômage.",
+   "siFort": {
+    "pays": "Chômage plus haut que prévu : l'économie ralentirait.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Chômage plus bas que prévu : le marché du travail resterait tendu.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "piege": "Un chômage en hausse peut venir de plus de gens qui cherchent un emploi, pas seulement de pertes d'emploi. Le marché pourrait corriger son premier mouvement.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Average Hourly Earnings m/m",
+   "c": "USD",
+   "d": "2026-12-04T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est la partie « inflation » du rapport sur l'emploi. Le PCE sous-jacent est au plus haut depuis 2023 : la Fed regarde si les salaires l'alimentent.",
+   "horizons": {
+    "court": "Même minute que le NFP : des salaires forts pourraient faire monter les taux même si les emplois déçoivent.",
+    "moyen": "Des salaires qui accélèrent pourraient pousser la Fed à monter encore en 2027.",
+    "long": "Des salaires hauts sur la durée garderaient l'inflation haute, donc des taux hauts plus longtemps."
+   },
+   "predictions": [
+    {
+     "valeur": "0.3%",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "La hausse du salaire moyen par heure sur un mois.",
+   "contexte": "+0,4 % en octobre, +0,3 % attendu (flux, FXEmpire). Le PCE sous-jacent est à 3,3 % sur un an, au plus haut depuis novembre 2023 (Sensei).",
+   "ecart": "Repère de lecture : 0,1 point d'écart est déjà une surprise.",
+   "siFort": {
+    "pays": "Les salaires pousseraient l'inflation : la Fed pourrait monter encore.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Les salaires se calmeraient : moins de pression sur l'inflation.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Si les emplois créés sont surtout bien payés, le salaire moyen monterait tout seul, sans vraie hausse des salaires.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Prelim UoM Consumer Sentiment",
+   "c": "USD",
+   "d": "2026-12-04T10:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Le moral des ménages annonce leur consommation, moteur de l'économie. Il sort 1h30 après l'emploi, pendant ta session.",
+   "horizons": {
+    "court": "À 16h00, pendant ta session : un écart pourrait relancer le mouvement du NFP ou le corriger.",
+    "moyen": "Un moral bas pourrait annoncer une consommation plus faible pour les fêtes.",
+    "long": "Un moral durablement bas signalerait souvent un ralentissement."
+   },
+   "predictions": [
+    {
+     "valeur": "53.1",
+     "titre": "Calendrier économique (flux ForexFactory)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "2026-11-30"
+    }
+   ],
+   "mesure": "Une enquête de l'université du Michigan sur le moral des ménages.",
+   "contexte": "Précédent : moral 51,0 et attentes 4,3 % selon le flux, mais 51,5 et 3,7 % selon FXEmpire : les sources ne concordent pas, vérifie sur ta plateforme.",
+   "ecart": "Repère de lecture : 2 points d'écart serait une surprise.",
+   "siFort": {
+    "pays": "Les ménages seraient plus confiants et dépenseraient.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter un peu.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Les ménages seraient plus inquiets.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser un peu.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Il sort 1h30 après le rapport sur l'emploi : le marché pourrait encore être occupé par le NFP.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Prelim UoM Inflation Expectations",
+   "c": "USD",
+   "d": "2026-12-04T10:00:00-05:00",
+   "reel": "",
+   "pourquoi": "Les attentes d'inflation des ménages comptent pour la Fed : si elles montent, l'inflation peut s'installer. Elles sortent pendant ta session.",
+   "horizons": {
+    "court": "À 16h00, pendant ta session : un écart pourrait relancer le mouvement du NFP ou le corriger.",
+    "moyen": "Des attentes qui montent pourraient pousser la Fed à rester dure.",
+    "long": "Des attentes ancrées haut rendraient la baisse de l'inflation plus lente."
+   },
+   "predictions": [],
+   "mesure": "La hausse des prix que les ménages attendent sur un an (université du Michigan).",
+   "contexte": "Précédent : moral 51,0 et attentes 4,3 % selon le flux, mais 51,5 et 3,7 % selon FXEmpire : les sources ne concordent pas, vérifie sur ta plateforme.",
+   "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise. Le flux ne donne pas de prévision.",
+   "siFort": {
+    "pays": "Les ménages attendraient plus d'inflation.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter un peu.",
+    "actifs": {
+     "MNQ": "Pourrait baisser : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser, un peu moins que MNQ.",
+     "MYM": "Pourrait mieux résister que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Les ménages attendraient moins d'inflation.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser un peu.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, souvent moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Il sort 1h30 après le rapport sur l'emploi : le marché pourrait encore être occupé par le NFP.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  }
+ ],
+ "entreprises": [
+  {
+   "nom": "Marvell Technology",
+   "ticker": "MRVL",
+   "d": "2026-12-01T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "1,10 $ par action (moyenne de 32 analystes)",
+   "caAttendu": "3,15 milliards de dollars (moyenne de 31 analystes) ; l'entreprise a guidé environ 3,15 milliards à 5 % près (StockTitan)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Marvell fait des puces pour les centres de données IA : un bon chiffre pourrait soutenir MNQ la nuit, un mauvais raviverait la peur sur l'IA. L'effet sur MYM serait faible.",
+   "reel": "",
+   "reaction": ""
+  },
+  {
+   "nom": "Salesforce",
+   "ticker": "CRM",
+   "d": "2026-12-02T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "3,45 $ par action (moyenne de 42 analystes)",
+   "caAttendu": "11,46 milliards de dollars (moyenne de 40 analystes) ; l'entreprise a guidé 11,42 à 11,5 milliards (StockTitan)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Salesforce est dans le Dow et le Nasdaq 100 : sa réaction pourrait toucher MYM autant que MNQ. Une prévision décevante raviverait la peur que l'IA remplace le logiciel.",
+   "reel": "",
+   "reaction": ""
+  }
+ ]
+}
