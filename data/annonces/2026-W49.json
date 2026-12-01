@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W49",
- "majA": "2026-11-30T14:50:54+01:00",
- "note": "Pages non ouvertes ce matin (FinancialJuice, Trading Economics) : pas de chiffre réel du PIB canadien, et les réels d'Ueda et de l'inflation allemande viennent de ton rapport du 30/11. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
+ "majA": "2026-12-01T14:50:00+01:00",
+ "note": "Mise à jour du 01/12 à 14h50 : réels lus pour l'inflation de la zone euro, le discours de Bullock et le Chicago PMI. Le PIB mensuel du Canada et les discours de Lagarde du 30/11 n'ont pas de chiffre ou de propos lus dans une source ouverte. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
  "fiches": [
   {
    "t": "BOJ Gov Ueda Speaks",
@@ -117,7 +117,7 @@
     }
    ],
    "mesure": "La variation de la production du Canada sur un mois.",
-   "contexte": "Mois d'avant : 0,0 % (flux). Prévision : -0,1 % (flux).",
+   "contexte": "Mois d'avant : 0,0 % (flux). Prévision : -0,1 % (flux). Le PIB du 3e trimestre, publié le même jour, a progressé de 0,5 % pour 0,4 % attendu (Trading Economics). Le chiffre mensuel lui-même n'a pas été lu.",
    "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
    "siFort": {
     "pays": "L'économie canadienne tiendrait mieux que prévu.",
@@ -323,13 +323,14 @@
    "t": "Chicago PMI",
    "c": "USD",
    "d": "2026-11-30T09:45:00-05:00",
-   "explication": "Activité des entreprises de Chicago, un avant-goût de l'ISM de mardi : il pourrait agiter le prix quelques minutes à 15h45."
+   "explication": "Activité des entreprises de Chicago, un avant-goût de l'ISM de mardi : il pourrait agiter le prix quelques minutes à 15h45.",
+   "reel": "57.4"
   },
   {
    "t": "RBA Gov Bullock Speaks",
    "c": "AUD",
    "d": "2026-12-01T03:15:00-05:00",
-   "reel": "",
+   "reel": "Ton plutôt dur : l'inflation reste trop haute, octobre « trop haut », la politique est jugée restrictive, et la RBA ne s'interdit pas de surprendre les marchés.",
    "pourquoi": "La cheffe de la banque centrale australienne parle la veille du PIB australien. Son ton guide surtout le dollar australien.",
    "horizons": {
     "court": "Effet surtout sur le dollar australien à 9h15, loin de ta session.",
@@ -362,17 +363,17 @@
    },
    "piege": "Six heures avant ta session : son effet pourrait être effacé à 15h30.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
-   "reaction": "",
+   "reaction": "Le dollar australien était la devise la plus forte à 9h01 (tableau de force des devises FinancialJuice). Pas d'effet propre lu sur tes actifs.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS)",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "CPI Flash Estimate y/y",
    "c": "EUR",
    "d": "2026-12-01T05:00:00-05:00",
-   "reel": "",
+   "reel": "3.7%",
    "pourquoi": "Le chiffre global : il guide la BCE. Après l'Espagne et l'Allemagne plus basses que prévu, le marché se demande si la BCE peut ralentir.",
    "horizons": {
     "court": "Effet surtout sur l'euro à 11h00, 4h30 avant ta session.",
@@ -418,17 +419,17 @@
    },
    "piege": "L'Espagne et l'Allemagne ont déjà surpris à la baisse : une inflation plus basse serait peut-être déjà dans les prix.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Plus bas que prévu (3,8 %). Moins de pression sur la BCE pour monter ses taux. Pas de réaction chiffrée de l'euro ou de tes actifs lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS)",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "Core CPI Flash Estimate y/y",
    "c": "EUR",
    "d": "2026-12-01T05:00:00-05:00",
-   "reel": "",
+   "reel": "2.4%",
    "pourquoi": "Le sous-jacent montre l'inflation de fond, celle que la BCE surveille. Après l'Espagne et l'Allemagne plus basses que prévu, le marché se demande si la BCE peut ralentir.",
    "horizons": {
     "court": "Effet surtout sur l'euro à 11h00, 4h30 avant ta session.",
@@ -468,10 +469,10 @@
    },
    "piege": "L'Espagne et l'Allemagne ont déjà surpris à la baisse : une inflation plus basse serait peut-être déjà dans les prix.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Nettement plus bas que prévu (2,6 %) : l'inflation de fond ralentirait. Pas de réaction chiffrée de l'euro ou de tes actifs lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS)",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
@@ -493,10 +494,10 @@
    },
    "predictions": [
     {
-     "valeur": "55.2",
+     "valeur": "55.0",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     },
     {
      "valeur": "54.8",
@@ -509,10 +510,16 @@
      "titre": "Longbridge : Marvell et Salesforce testent le thème IA",
      "url": "https://longbridge.com/en/news/307131187",
      "date": "2026-11-30"
+    },
+    {
+     "valeur": "54.9",
+     "titre": "Yahoo Finance · Stock market today, 1er décembre",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-1-dow-sp-500-nasdaq-nvidia-091513322.html",
+     "date": "2026-12-01"
     }
    ],
    "mesure": "Une enquête auprès des directeurs d'achat des usines. Au-dessus de 50, l'activité progresse.",
-   "contexte": "Octobre : 55,5, un niveau haut, avec des prix payés à 75,2 (flux). Une hausse de la Fed de 0,25 point le 09/12 est vue à 99,2 % (CME FedWatch, via Live Trading News).",
+   "contexte": "Octobre : 55,5, un niveau haut, avec des prix payés à 75,2 (flux). Prévision : 55,0 (flux) ou 54,9 (Yahoo Finance). Lundi, le Chicago PMI, son avant-goût, est sorti à 57,4 pour 55,0 attendu (Investrade) : un signe que les usines tiendraient. Une hausse de la Fed de 0,25 point le 09/12 est vue à 99,2 % (CME FedWatch, via Live Trading News).",
    "ecart": "Repère de lecture : un point d'écart sur le titre serait une surprise.",
    "siFort": {
     "pays": "Les usines resteraient fortes : la Fed aurait une raison de monter encore en 2027.",
@@ -535,7 +542,7 @@
     }
    },
    "piege": "Il sort avec les offres d'emploi (JOLTS) à la même minute. Et si le marché a peur pour la croissance, un chiffre faible pourrait faire baisser les indices au lieu de les aider.",
-   "fiabilite": "Réaction vérifiée pour l'ISM des services, pas celui des usines : le 05/11, titre sous la prévision, et le dollar a quand même remonté un peu (XTB, ton rapport du 05/11).",
+   "fiabilite": "Réaction vérifiée sur un cas proche, lundi : Chicago PMI fort (57,4 pour 55,0), et le Nasdaq a quand même fini à +1,45 % avec un 10 ans presque stable (Investrade). Pour l'ISM des usines lui-même, je n'ai pas lu de réaction passée vérifiée.",
    "reaction": "",
    "sourceReaction": {
     "titre": "",
@@ -555,14 +562,14 @@
    },
    "predictions": [
     {
-     "valeur": "7.49M",
+     "valeur": "7.44M",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     }
    ],
    "mesure": "Le nombre de postes à pourvoir dans les entreprises américaines, pour octobre.",
-   "contexte": "Septembre : 7,52 millions. Octobre attendu à 7,49 millions (flux, FXEmpire).",
+   "contexte": "Septembre : 7,52 millions. Octobre attendu à 7,44 millions (flux du 01/12) ; le flux disait 7,49 millions la veille, comme FXEmpire.",
    "ecart": "Repère de lecture : un écart de 200 000 postes ou plus serait notable.",
    "siFort": {
     "pays": "Les entreprises chercheraient toujours du monde : le marché du travail resterait tendu.",
@@ -691,14 +698,14 @@
    },
    "predictions": [
     {
-     "valeur": "-0.3%",
+     "valeur": "-0.2%",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     }
    ],
    "mesure": "La hausse des prix en Suisse sur un mois.",
-   "contexte": "Mois d'avant : 0,2 % (flux). Prévision : -0,3 % (flux).",
+   "contexte": "Mois d'avant : 0,2 % (flux). Prévision : -0,2 % (flux du 01/12 ; -0,3 % la veille).",
    "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
    "siFort": {
     "pays": "Les prix suisses monteraient plus que prévu.",
@@ -833,14 +840,14 @@
    },
    "predictions": [
     {
-     "valeur": "20.3K",
+     "valeur": "19.2K",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     }
    ],
    "mesure": "Le nombre d'emplois créés au Canada sur le mois.",
-   "contexte": "Mois d'avant : -4,7 mille. Prévision : 20,3 mille (flux).",
+   "contexte": "Mois d'avant : -4,7 mille. Prévision : 19,2 mille (flux du 01/12 ; 20,3 mille la veille).",
    "ecart": "Repère de lecture : un écart de 20 000 emplois serait une surprise.",
    "siFort": {
     "pays": "L'emploi canadien serait solide.",
@@ -933,10 +940,10 @@
    },
    "predictions": [
     {
-     "valeur": "92K",
+     "valeur": "94K",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     },
     {
      "valeur": "90K",
@@ -1089,10 +1096,10 @@
    },
    "predictions": [
     {
-     "valeur": "53.1",
+     "valeur": "53.4",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-11-30"
+     "date": "2026-12-01"
     }
    ],
    "mesure": "Une enquête de l'université du Michigan sur le moral des ménages.",
