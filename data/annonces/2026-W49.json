@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W49",
- "majA": "2026-12-01T14:50:00+01:00",
- "note": "Mise à jour du 01/12 à 14h50 : réels lus pour l'inflation de la zone euro, le discours de Bullock et le Chicago PMI. Le PIB mensuel du Canada et les discours de Lagarde du 30/11 n'ont pas de chiffre ou de propos lus dans une source ouverte. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
+ "majA": "2026-12-02T14:50:12+01:00",
+ "note": "Mise à jour du 02/12 à 15h00 : réels lus pour l'ISM des usines, les JOLTS, l'ADP, le PIB australien et l'inflation suisse. Pas de chiffre lu dans une source ouverte pour les résultats de Marvell, les discours de Bowman et de Lagarde, les dépenses de construction et le PMI final des usines. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
  "fiches": [
   {
    "t": "BOJ Gov Ueda Speaks",
@@ -485,7 +485,7 @@
    "t": "ISM Manufacturing PMI",
    "c": "USD",
    "d": "2026-12-01T10:00:00-05:00",
-   "reel": "",
+   "reel": "55.4",
    "pourquoi": "La Fed est attendue en hausse le 09/12 et se tait cette semaine : ce chiffre parle seul. L'usine et ses prix payés disent si la pression sur l'inflation dure.",
    "horizons": {
     "court": "Pendant ta session, à 16h00 : le taux à 10 ans pourrait bouger et entraîner MNQ.",
@@ -543,17 +543,17 @@
    },
    "piege": "Il sort avec les offres d'emploi (JOLTS) à la même minute. Et si le marché a peur pour la croissance, un chiffre faible pourrait faire baisser les indices au lieu de les aider.",
    "fiabilite": "Réaction vérifiée sur un cas proche, lundi : Chicago PMI fort (57,4 pour 55,0), et le Nasdaq a quand même fini à +1,45 % avec un 10 ans presque stable (Investrade). Pour l'ISM des usines lui-même, je n'ai pas lu de réaction passée vérifiée.",
-   "reaction": "",
+   "reaction": "Un peu au-dessus de la prévision, avec des prix payés en baisse à 70,2 (Saxo, Kitco). Le 10 ans est passé au-dessus de 5,05 % en fin de séance, mais le Nasdaq Composite a fini à +1,31 % grâce à la tech (Kitco).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Kitco · Gold retreats toward $3,600 as yields rise, 1er décembre",
+    "url": "https://www.kitco.com/news/article/2026-12-01/gold-retreats-toward-3600-yields-rise-silver-holds-gains-amid-wall-street"
    }
   },
   {
    "t": "JOLTS Job Openings",
    "c": "USD",
    "d": "2026-12-01T10:00:00-05:00",
-   "reel": "",
+   "reel": "7.739M",
    "pourquoi": "Semaine de l'emploi avant la Fed du 09/12 : les offres d'emploi disent si le marché du travail reste tendu. Un marché tendu pousse les salaires, donc l'inflation.",
    "horizons": {
     "court": "Pendant ta session à 16h00, mêlé à l'ISM : le premier mouvement mélangerait les deux.",
@@ -593,10 +593,10 @@
    },
    "piege": "Il parle d'octobre, un mois plus ancien que l'ISM : l'ISM pèserait souvent plus.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Nettement au-dessus de la prévision, au plus haut depuis mai 2024 (Saxo). Le dollar est monté vers ses plus hauts et les paris sur une hausse de 0,50 point de la Fed ont augmenté (Kitco).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Saxo · Market Quick Take, 2 décembre 2026",
+    "url": "https://www.home.saxo/en-mena/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
    }
   },
   {
@@ -615,12 +615,13 @@
    "t": "ISM Manufacturing Prices",
    "c": "USD",
    "d": "2026-12-01T10:00:00-05:00",
-   "explication": "Prix payés par les usines : un signal avancé de l'inflation. À 75,2 en octobre, un niveau très haut. Il peut compter autant que le titre."
+   "explication": "Prix payés par les usines : un signal avancé de l'inflation. À 75,2 en octobre, un niveau très haut. Il peut compter autant que le titre.",
+   "reel": "70.2"
   },
   {
    "t": "RCM/TIPP Economic Optimism",
    "c": "USD",
-   "d": "2026-12-01T10:10:00-05:00",
+   "d": "2026-12-01T10:02:00-05:00",
    "explication": "Petite enquête sur l'optimisme des ménages, juste après l'ISM : effet attendu faible."
   },
   {
@@ -639,7 +640,7 @@
    "t": "GDP q/q",
    "c": "AUD",
    "d": "2026-12-01T19:30:00-05:00",
-   "reel": "",
+   "reel": "0.3%",
    "pourquoi": "La croissance australienne guide la RBA et le dollar australien. Elle dit aussi un peu l'état de la demande asiatique.",
    "horizons": {
     "court": "Effet surtout sur le dollar australien à 1h30, avant ta session Asie.",
@@ -679,17 +680,17 @@
    },
    "piege": "La nuit, peu de volume : le mouvement du dollar australien pourrait s'inverser au matin.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Sous la prévision de 0,5 % du flux. Sur un an, la croissance ralentit à 1,9 %, après cinq hausses de taux de la RBA. Pas de réaction lue sur le dollar australien ni sur tes actifs.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "The Private Banker · Australia's Economy Grows 0.3% in September Quarter",
+    "url": "https://leprivatebanker.com/2026/12/02/australias-economy-grows-0-3-in-september-quarter-as-annual-growth-slows-to-1-9-after-five-rba-hikes/"
    }
   },
   {
    "t": "CPI m/m",
    "c": "CHF",
    "d": "2026-12-02T02:30:00-05:00",
-   "reel": "",
+   "reel": "-0.3%",
    "pourquoi": "L'inflation suisse guide la Banque nationale suisse. Le franc est une valeur refuge, comme l'or.",
    "horizons": {
     "court": "Effet surtout sur le franc à 8h30, loin de ta session.",
@@ -705,7 +706,7 @@
     }
    ],
    "mesure": "La hausse des prix en Suisse sur un mois.",
-   "contexte": "Mois d'avant : 0,2 % (flux). Prévision : -0,2 % (flux du 01/12 ; -0,3 % la veille).",
+   "contexte": "Mois d'avant : 0,2 % (flux). Prévision : -0,2 % (flux du 01/12 ; -0,3 % la veille). Novembre : -0,3 % sur le mois et +1,4 % sur un an, contre 1,5 % en octobre (Office fédéral de la statistique). Sur un an, c'est le chiffre attendu par Bloomberg (swissinfo).",
    "ecart": "Repère de lecture : 0,2 point d'écart serait une surprise.",
    "siFort": {
     "pays": "Les prix suisses monteraient plus que prévu.",
@@ -729,17 +730,18 @@
    },
    "piege": "Sept heures avant ta session : il serait sans doute oublié à 15h30.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Un peu plus bas que la prévision de -0,2 %, à cause des hôtels, de l'essence et des voyages à forfait. C'est le dernier chiffre avant la réunion de la BNS du 10/12 ; la plupart des économistes la voient garder son taux à zéro (swissinfo). Pas de réaction lue sur le franc.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Office fédéral de la statistique · Consumer prices fell by 0.3% in November",
+    "url": "https://www.admin.ch/en/newnsb/ahdpI2kd9Lw7"
    }
   },
   {
    "t": "ADP Non-Farm Employment Change",
    "c": "USD",
    "d": "2026-12-02T08:15:00-05:00",
-   "explication": "Emploi privé ADP. Classé faible, mais c'est le dernier chiffre sur l'emploi privé avant vendredi : il pourrait faire bouger le prix à 14h15."
+   "explication": "Emploi privé ADP. Classé faible, mais c'est le dernier chiffre sur l'emploi privé avant vendredi : il pourrait faire bouger le prix à 14h15.",
+   "reel": "76K"
   },
   {
    "t": "Crude Oil Inventories",
