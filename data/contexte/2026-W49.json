@@ -2,86 +2,86 @@
  "v": 1,
  "semaine": "2026-W49",
  "periode": "du lundi 30/11 au vendredi 04/12",
- "majA": "2026-12-01T13:55:50+01:00",
+ "majA": "2026-12-02T13:54:18+01:00",
  "mode": "quotidien",
- "note": "Peur et cupidité non trouvée. ISM et JOLTS sortent à 16h00, après cette mise à jour.",
+ "note": "Peur et cupidité non trouvée. Résultats de Marvell, Okta et MongoDB non lus. ADP sort à 14h15, après cette mise à jour.",
  "marqueurs": [
   {
    "id": "dxy",
    "nom": "Dollar (DXY)",
-   "valeur": "104,43",
-   "variation": "+0,41 % sur la veille",
-   "sens": "hausse",
-   "lecture": "Le dollar monte encore, près de son plus haut depuis 20 mois : cela pourrait freiner MGC tant que la Fed reste en mode hausse.",
-   "date": "clôture du 30/11",
+   "valeur": "104,18",
+   "variation": "−0,23 % sur la veille",
+   "sens": "baisse",
+   "lecture": "Le dollar recule un peu sous son plus haut de 20 mois (104,59) : une pause qui pourrait laisser respirer MGC avant le NFP.",
+   "date": "01/12 vers 14h25",
    "source": {
-    "titre": "CappNotes · Closing Look, lundi 30/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
+    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
    }
   },
   {
    "id": "us10y",
    "nom": "Taux à 10 ans US",
-   "valeur": "4,93 %",
-   "variation": "−0,01 pt sur la veille",
-   "sens": "stable",
-   "lecture": "Le 10 ans se calme sous 5 % : tant qu'il ne repart pas, MNQ pourrait garder de l'air pour rebondir.",
-   "date": "clôture du 30/11",
+   "valeur": "5,054 %",
+   "variation": "+0,13 pt sur la veille",
+   "sens": "hausse",
+   "lecture": "Le 10 ans repasse au dessus de 5 % après un ISM et des JOLTS forts : s'il tient là, MNQ pourrait avoir plus de mal à prolonger son rebond.",
+   "date": "clôture du 01/12",
    "source": {
-    "titre": "CappNotes · Closing Look, lundi 30/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
+    "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+    "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
    }
   },
   {
    "id": "us02y",
    "nom": "Taux à 2 ans US",
-   "valeur": "4,74 %",
-   "variation": "+0,05 pt sur la veille",
+   "valeur": "4,78 %",
+   "variation": "près de +0,04 pt sur la veille",
    "sens": "hausse",
-   "lecture": "Le 2 ans monte encore avec la Fed : l'écart 2 ans 10 ans se resserre à 19 pb, ce qui pourrait peser sur MES et MYM si l'emploi surprend.",
-   "date": "clôture du 30/11",
+   "lecture": "Le 2 ans monte encore avec la hausse attendue le 09/12 : un NFP fort pourrait le pousser plus haut et peser sur MES et MYM.",
+   "date": "01/12 vers 14h25",
    "source": {
-    "titre": "CappNotes · Closing Look, lundi 30/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
+    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
    }
   },
   {
    "id": "vix",
    "nom": "VIX",
-   "valeur": "21,96",
-   "variation": "−7,77 % sur la veille",
+   "valeur": "19,26",
+   "variation": "−12,3 % sur la veille",
    "sens": "baisse",
-   "lecture": "Le VIX baisse vers 22, et 20,56 avant l'ouverture du 01/12 : la peur recule, mais les ranges de MNQ pourraient rester larges jusqu'au NFP.",
-   "date": "clôture du 30/11",
+   "lecture": "Le VIX repasse sous 20 : la peur recule, mais un NFP surprise vendredi pourrait vite rouvrir de grands ranges sur MNQ.",
+   "date": "clôture du 01/12",
    "source": {
-    "titre": "CappNotes · Closing Look, lundi 30/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
+    "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+    "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
    }
   },
   {
    "id": "fedwatch",
    "nom": "Probabilités Fed (FedWatch)",
-   "valeur": "hausse de 0,25 pt pleinement pricée le 09/12 · 0,50 pt à 1,6 %",
+   "valeur": "hausse de 0,25 pt pleinement pricée le 09/12 · 0,50 pt à 5,7 %",
    "variation": "",
    "sens": "stable",
-   "lecture": "La hausse semble déjà dans les prix : la surprise viendrait du ton et des projections, ce qui pourrait faire bouger MNQ et MGC.",
-   "date": "30/11",
+   "lecture": "La hausse est dans les prix, mais le pari d'une hausse de 0,50 pt monte : un emploi fort vendredi pourrait le gonfler et peser sur MNQ.",
+   "date": "01/12",
    "source": {
-    "titre": "CappNotes · Closing Look, lundi 30/11/2026",
-    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
+    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
    }
   },
   {
    "id": "wti",
    "nom": "Pétrole WTI",
-   "valeur": "83,85 $",
-   "variation": "+1,45 $ sur la veille (+1,76 %)",
+   "valeur": "87,62 $",
+   "variation": "+1,40 % sur la veille",
    "sens": "hausse",
-   "lecture": "Le pétrole rebondit après la pire baisse mensuelle depuis mars 2020 : un rebond durable pourrait relancer la peur de l'inflation et peser sur MNQ.",
-   "date": "01/12 vers 12h45",
+   "lecture": "Le pétrole a pris plus de 4 $ mardi avec les mines à Ormuz : un baril qui monte pourrait relancer la peur d'inflation et peser sur MNQ.",
+   "date": "02/12 vers 11h40",
    "source": {
-    "titre": "Yahoo Finance · Stock market today, mardi 01/12",
-    "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-1-dow-sp-500-nasdaq-nvidia-091513322.html"
+    "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
+    "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
    }
   },
   {
@@ -100,14 +100,22 @@
  ],
  "eco": {
   "points": [
+   "Mer. 02/12 : 10 ans à 5,054 % (+13 pb) après un ISM à 55,4 et des JOLTS à 7,74 M, tous deux au dessus des attentes.",
    "Mar. 01/12 : le marché price pleinement +0,25 pt le 09/12. Le 2 ans monte à 4,74 %, le 10 ans reste à 4,93 %.",
-   "Fed : selon CME FedWatch via Reuters, +0,25 pt le 09/12 est pleinement pricé. Une hausse de 0,50 pt est à 1,6 %.",
+   "Cette semaine : ADP mer. 02/12 à 14h15, attendu 75 000. ISM services jeu. 03/12, NFP ven. 04/12 à 14h30.",
+   "Fed : selon CME FedWatch via Reuters, +0,25 pt le 09/12 est pleinement pricé. Une hausse de 0,50 pt monte à 5,7 %.",
    "Le PCE cœur à 3,3 % et le PIB T3 à 4,3 % ont rendu cette hausse presque certaine pour le marché.",
-   "Taux lundi : 2 ans +5 pb à 4,74 %, 10 ans −1 pb à 4,93 %. L'écart 2 ans 10 ans se resserre à 19 pb.",
-   "Emploi : NFP de novembre ven. 04/12 à 14h30. Attendu 94 000 après 165 000, chômage attendu à 4,1 %.",
-   "Aujourd'hui 16h00 : ISM manufacturier attendu 55,0 et JOLTS 7,44 M. Puis ADP mer. 02/12, ISM services jeu. 03/12."
+   "Taux lundi : 2 ans +5 pb à 4,74 %, 10 ans −1 pb à 4,93 %. L'écart 2 ans 10 ans se resserre à 19 pb."
   ],
   "sources": [
+   {
+    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
+   },
+   {
+    "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+    "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+   },
    {
     "titre": "CappNotes · Closing Look, lundi 30/11/2026",
     "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -136,14 +144,22 @@
  },
  "fonda": {
   "points": [
+   "Mer. 02/12 : futures Nasdaq 100 −1,08 % vers 12h, Nvidia −2,4 % avant l'ouverture. Mardi : Nasdaq +1,31 %, S&P 500 +0,81 %.",
+   "Warren Buffett est mort à 96 ans, annonce Berkshire le 01/12. Salesforce et Snowflake publient ce soir.",
    "Mar. 01/12 : futures Nasdaq +0,80 % et S&P +0,56 % avant l'ouverture. Marvell, Okta et MongoDB publient ce soir.",
    "Lun. 30/11 : Nasdaq 100 +1,27 %, S&P 500 +0,65 %, Dow +0,10 %. Micron +6,73 %, Nvidia +1,37 %, semis +2,7 %.",
    "Novembre finit en baisse : S&P 500 −3,1 %, troisième mois de baisse de suite. Le rebond de la semaine dernière reste fragile.",
-   "Résultats : Marvell mar. 01/12, Salesforce et Snowflake mer. 02/12, après la clôture. Ils testent la demande IA.",
-   "Nvidia : GTC Washington du 30/11 au 03/12. Huang entendu au Sénat jeu. 03/12 à 16h00 sur les exportations de puces.",
-   "Le doute reste : la question du financement de l'IA et du retour sur les data centers n'est pas tranchée."
+   "Nvidia : GTC Washington du 30/11 au 03/12. Huang entendu au Sénat jeu. 03/12 à 16h00 sur les exportations de puces."
   ],
   "sources": [
+   {
+    "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
+    "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
+   },
+   {
+    "titre": "FXEmpire · E-mini Nasdaq 100 et S&P 500 reculent avant l'ADP",
+    "url": "https://fxempire.com/forecasts/article/nasdaq-100-and-sp500-e-mini-futures-slip-as-traders-await-adp-jobs-report-1649094"
+   },
    {
     "titre": "CappNotes · Closing Look, lundi 30/11/2026",
     "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -168,14 +184,22 @@
  },
  "geo": {
   "points": [
+   "Mer. 02/12 : selon les Gardiens de la révolution, trois pétroliers ont touché des mines à Ormuz mardi. WTI +4,6 % à 86,20 $.",
+   "Iran : Qalibaf menace les pétroliers, terminaux et pipelines du Golfe si les US bloquent le brut iranien.",
    "Mar. 01/12 : l'OPEP+ reste sans accord, l'Irak conteste la revue des capacités. Le pétrole remonte avec les attaques à Ormuz.",
    "Lun. 30/11 : selon les Gardiens de la révolution, un troisième pétrolier a touché une mine à Ormuz. Le CENTCOM dit les routes ouvertes.",
    "Guerre US Iran : exportations du Golfe perturbées. Attaques houthies et raffinerie de Jazan touchée le 27/11.",
-   "Espagne : le PP et Vox obtiennent ensemble la majorité, Sánchez est écarté. Effet limité sur les indices US.",
-   "WTI −21 % en novembre, pire mois depuis mars 2020. L'AIE voit un surplus de pétrole dès le T4 2026.",
-   "BoJ : hausse attendue à 1,50 % mi décembre. Probabilité 56 % le 27/11 selon centralbank.watch."
+   "Espagne : le PP et Vox obtiennent ensemble la majorité, Sánchez est écarté. Effet limité sur les indices US."
   ],
   "sources": [
+   {
+    "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+    "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+   },
+   {
+    "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
+    "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
+   },
    {
     "titre": "CappNotes · Closing Look, lundi 30/11/2026",
     "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -202,14 +226,33 @@
    }
   ]
  },
- "sorties": [],
+ "sorties": [
+  {
+   "jour": "mar. 01/12",
+   "heure": "16:00",
+   "titre": "ISM Manufacturing PMI",
+   "titreFr": "Indice ISM manufacturier",
+   "reel": "55,4",
+   "prevision": "55,0",
+   "reaction": "Avec les JOLTS forts, le 10 ans a pris 13 pb au dessus de 5 %, mais le Nasdaq a quand même fini à +1,31 % et l'or a reculé de 0,96 %."
+  },
+  {
+   "jour": "mar. 01/12",
+   "heure": "16:00",
+   "titre": "JOLTS Job Openings",
+   "titreFr": "Offres d'emploi JOLTS",
+   "reel": "7,74 M",
+   "prevision": "7,44 M",
+   "reaction": "Plus haut niveau depuis près de 2 ans et demi : les taux ont monté, les indices US sont restés en hausse portés par la tech."
+  }
+ ],
  "dossiers": [
   {
    "id": "fed-hausse",
    "theme": "Banques centrales",
    "titre": "La Fed repasse en mode hausse",
-   "maj": "01/12",
-   "resume": "Le marché price pleinement une hausse de 0,25 pt le 09/12, selon CME FedWatch via Reuters. Le PCE cœur à 3,3 % et le PIB T3 à 4,3 % ont fermé la porte à une pause. Le 2 ans monte encore à 4,74 %.",
+   "maj": "02/12",
+   "resume": "Le marché price pleinement une hausse de 0,25 pt le 09/12, selon CME FedWatch. Le pari d'une hausse de 0,50 pt monte à 5,7 %. Le 10 ans repasse au dessus de 5 % après un ISM et des JOLTS forts.",
    "pourquoi": "Des taux plus hauts rendent l'argent plus cher et pèsent sur les actions de croissance. Ils soutiennent aussi le dollar, souvent mauvais pour l'or.",
    "horizons": {
     "court": "Le NFP du 04/12 pourrait changer le ton : un emploi fort pousserait les taux et pourrait freiner MNQ.",
@@ -223,12 +266,16 @@
     "MGC": "Un dollar et des taux en hausse pourraient freiner l'or."
    },
    "surveiller": [
-    "ISM manufacturier le 01/12 à 16h00",
+    "ADP le 02/12 à 14h15, attendu 75 000",
     "NFP et salaires le 04/12 à 14h30",
-    "CPI le 10/12 à 14h30",
-    "Décision de la Fed et projections le 09/12"
+    "Décision de la Fed et projections le 09/12",
+    "CPI le 10/12 à 14h30"
    ],
    "historique": [
+    {
+     "date": "01/12",
+     "fait": "ISM 55,4 et JOLTS 7,74 M au dessus des attentes. 10 ans +13 pb à 5,054 %, 2 ans vers 4,78 %. FedWatch : 0,50 pt à 5,7 %. Nasdaq +1,31 % quand même."
+    },
     {
      "date": "30/11",
      "fait": "2 ans +5 pb à 4,74 %, 10 ans −1 pb à 4,93 %. Hausse de 0,50 pt à 1,6 %. Les indices montent, le Nasdaq +1,45 %."
@@ -256,13 +303,17 @@
     {
      "date": "17/11",
      "fait": "Ventes au détail +0,2 % contre +0,1 % attendu. FedWatch à 96,8 % pour +0,25 pt. 10 ans 5,109 % (−2,2 pb), 2 ans 4,804 % (−2,5 pb)."
-    },
-    {
-     "date": "16/11",
-     "fait": "Warsh parle d'IA et d'emploi sans signal sur les taux. 10 ans 5,12 % (−3 pb), 2 ans 4,83 % (−5 pb). FedWatch à 97,4 % mardi matin pour +0,25 pt."
     }
    ],
    "sources": [
+    {
+     "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+    },
+    {
+     "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
+    },
     {
      "titre": "CappNotes · Closing Look, lundi 30/11/2026",
      "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -289,7 +340,7 @@
    "id": "ia-tech",
    "theme": "Entreprises",
    "titre": "La tech rebondit, Huang revient chez Nvidia",
-   "maj": "01/12",
+   "maj": "02/12",
    "resume": "Jensen Huang a démissionné le 12/11 puis a été réintégré le 23/11. Nvidia a pris plus de 30 % ce jour là, à 165,05 $. Les enquêtes de la SEC et du DOJ continuent, et Huang témoigne au Sénat le 03/12.",
    "pourquoi": "Nvidia et les semis pèsent lourd dans le Nasdaq 100. Leur humeur décide souvent de la direction de MNQ.",
    "horizons": {
@@ -304,12 +355,15 @@
     "MGC": "Peu de lien direct, sauf en cas de fuite vers la sécurité."
    },
    "surveiller": [
-    "Huang devant trois commissions de la Chambre le 01/12, à huis clos",
-    "Marvell le 01/12 après la clôture",
     "Salesforce et Snowflake le 02/12 après la clôture",
-    "Audition de Huang au Sénat le 03/12 à 16h00"
+    "Audition publique de Huang au Sénat le 03/12 à 16h00",
+    "Suite des enquêtes SEC et DOJ"
    ],
    "historique": [
+    {
+     "date": "01/12",
+     "fait": "Huang interrogé à huis clos par la Chambre. Nvidia +2,70 % à 156,67 $, Nasdaq +1,31 %. Le 02/12 au matin, Nvidia −2,4 % et futures Nasdaq 100 −1,08 %."
+    },
     {
      "date": "30/11",
      "fait": "Nasdaq 100 +1,27 %. Micron +6,73 %, Alphabet +7,35 %, Nvidia +1,37 %. Rubrik bat les attentes mais perd 10 % après la clôture."
@@ -337,13 +391,21 @@
     {
      "date": "20/11",
      "fait": "Futures Nasdaq 100 −1,52 % vers 12h45. Intuit −10 %, AMD −6 %, Broadcom −3 % avant l'ouverture. Nikkei −5,06 %."
-    },
-    {
-     "date": "19/11",
-     "fait": "Anthropic ouvre à 111,50 $, finit à 97,17 $ (+17 %). Nasdaq passe de +2 % à −2,25 %. AMD −7,72 %, Nvidia −3,30 %."
     }
    ],
    "sources": [
+    {
+     "titre": "FXEmpire · E-mini Nasdaq 100 et S&P 500 reculent avant l'ADP",
+     "url": "https://fxempire.com/forecasts/article/nasdaq-100-and-sp500-e-mini-futures-slip-as-traders-await-adp-jobs-report-1649094"
+    },
+    {
+     "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+    },
+    {
+     "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
+     "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
+    },
     {
      "titre": "CappNotes · Closing Look, lundi 30/11/2026",
      "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -382,11 +444,11 @@
    "id": "iran-ormuz",
    "theme": "Géopolitique",
    "titre": "Iran, Ormuz et le pétrole",
-   "maj": "01/12",
-   "resume": "La guerre US Iran perturbe toujours le Golfe : un troisième pétrolier aurait touché une mine à Ormuz. Pourtant le WTI a perdu 21 % en novembre. L'OPEP+ n'a pas trouvé d'accord sur ses capacités.",
+   "maj": "02/12",
+   "resume": "La guerre US Iran perturbe toujours le Golfe : trois pétroliers ont touché des mines à Ormuz le 01/12 selon l'Iran. Le WTI a repris plus de 4 $ en une séance après un mois de novembre à −21 %.",
    "pourquoi": "Un pétrole cher fait monter l'inflation, donc les taux, ce qui pèse sur MNQ. Une escalade peut aussi pousser l'or comme valeur refuge.",
    "horizons": {
-    "court": "La décision de l'OPEP+ du 29/11 pourrait faire bouger le pétrole à l'ouverture de dimanche soir.",
+    "court": "Les attaques à Ormuz pourraient garder le pétrole nerveux jusqu'à vendredi : un baril vers 90 $ pourrait relancer la peur d'inflation.",
     "moyen": "Les désaccords sur les quotas, Irak et Kazakhstan, pourraient affaiblir la discipline du groupe.",
     "long": "Rystad voit un surplus de 5 millions de barils par jour en 2027 : la pression sur les prix pourrait rester baissière hors choc."
    },
@@ -398,10 +460,14 @@
    },
    "surveiller": [
     "Nouvelles attaques dans le Golfe ou à Ormuz",
-    "Stocks API ce soir, stocks officiels mercredi",
+    "Stocks officiels de pétrole le 02/12",
     "Accord de l'OPEP+ sur les capacités, prévu d'ici fin mars"
    ],
    "historique": [
+    {
+     "date": "01/12",
+     "fait": "Trois pétroliers touchés par des mines à Ormuz selon l'Iran, Qalibaf menace les installations du Golfe. WTI +4,6 % à 86,20 $, puis 87,62 $ le 02/12 au matin."
+    },
     {
      "date": "30/11",
      "fait": "Troisième pétrolier touché par une mine à Ormuz selon l'Iran. WTI −0,82 % à 82,40 $, puis 83,85 $ le 01/12 au matin."
@@ -429,13 +495,17 @@
     {
      "date": "20/11",
      "fait": "Missiles houthis sur Riyad et incidents de pétroliers à Ormuz. WTI +0,93 % à 83,98 $, Brent +0,64 % à 92,57 $."
-    },
-    {
-     "date": "19/11",
-     "fait": "L'Iran intensifie ses attaques sur les pétroliers, Trump se dit « pas pressé ». WTI stable à 83,25 $, Brent 91,98 $."
     }
    ],
    "sources": [
+    {
+     "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
+     "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
+    },
+    {
+     "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
+     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+    },
     {
      "titre": "CappNotes · Closing Look, lundi 30/11/2026",
      "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
@@ -466,8 +536,8 @@
    "id": "dollar-yen",
    "theme": "Macro",
    "titre": "Dollar ferme, l'or rebondit",
-   "maj": "01/12",
-   "resume": "Le DXY monte à 104,43, près de son plus haut depuis 20 mois, et gagne 2,4 % en novembre. L'or reste vers 3 640 $ à 3 690 $. Le dollar yen à 159,57 frôle 160, zone d'intervention possible de Tokyo.",
+   "maj": "02/12",
+   "resume": "Le DXY a touché 104,59 le 30/11, son plus haut depuis 20 mois, puis recule à 104,18. L'or reste vers 3 630 $. Le dollar yen à 159,78 frôle 160, zone d'intervention possible de Tokyo.",
    "pourquoi": "L'or et le dollar vont souvent en sens inverse : MGC est donc sensible au DXY. Une hausse de la BoJ peut faire monter le yen et secouer les marchés.",
    "horizons": {
     "court": "Le NFP du 04/12 pourrait faire bouger le dollar, donc MGC, à 14h30.",
@@ -487,6 +557,10 @@
     "Dollar yen vers 160, zone où Tokyo menace d'intervenir"
    ],
    "historique": [
+    {
+     "date": "01/12",
+     "fait": "DXY −0,23 % à 104,18 sous le plus haut de 20 mois (104,59). Dollar yen 159,78. Or −0,96 % à 3 630,50 $ à la clôture. Ueda reste ferme."
+    },
     {
      "date": "30/11",
      "fait": "DXY +0,41 % à 104,43. Or −0,05 % à 3 637,70 $, puis +0,69 % à 3 691,20 $ le 01/12 au matin. Dollar yen à 159,57."
@@ -514,13 +588,21 @@
     {
      "date": "19/11",
      "fait": "DXY +0,08 % à 103,95. Yen −0,22 % face au dollar, Tokyo fermé. Argent −2,60 %, mines d'or (GDX) −3,77 %."
-    },
-    {
-     "date": "18/11",
-     "fait": "Minutes dures de la Fed : DXY +0,29 % à 103,80, or −3,50 % à 3 728,80 $, dollar yen 159,31 (−0,13 %)."
     }
    ],
    "sources": [
+    {
+     "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
+    },
+    {
+     "titre": "Business Recorder (Reuters) · le dollar près de son plus haut de 20 mois",
+     "url": "https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data"
+    },
+    {
+     "titre": "FXEmpire · DXY près de son plus haut de 20 mois",
+     "url": "https://www.fxempire.com/forecasts/article/us-dollar-price-forecast-dxy-holds-104-09-near-20-month-high-as-eur-usd-gbp-usd-slip-1648737"
+    },
     {
      "titre": "CappNotes · Closing Look, lundi 30/11/2026",
      "url": "https://cappnotes.substack.com/p/closing-look-monday-november-30-2026"
