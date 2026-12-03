@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W49",
- "majA": "2026-12-02T14:50:12+01:00",
- "note": "Mise à jour du 02/12 à 15h00 : réels lus pour l'ISM des usines, les JOLTS, l'ADP, le PIB australien et l'inflation suisse. Pas de chiffre lu dans une source ouverte pour les résultats de Marvell, les discours de Bowman et de Lagarde, les dépenses de construction et le PMI final des usines. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
+ "majA": "2026-12-03T14:55:00+01:00",
+ "note": "Mise à jour du 03/12 à 14h55 : réels lus pour les inscriptions au chômage (181K, plus bas depuis 1969), les licenciements Challenger, le discours de Lagarde et les bénéfices de Marvell et Salesforce (Alpha Vantage). Le PMI final des services, l'ISM des services, les commandes à l'industrie et le gaz sortent après cette mise à jour. Pas de chiffre lu dans une source ouverte pour la réaction à Marvell et Salesforce, les dépenses de construction, le PMI final des usines et le discours de Bowman. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
  "fiches": [
   {
    "t": "BOJ Gov Ueda Speaks",
@@ -280,7 +280,7 @@
    "t": "ECB President Lagarde Speaks",
    "c": "EUR",
    "d": "2026-12-03T04:00:00-05:00",
-   "reel": "",
+   "reel": "Elle a parlé de l'euro numérique : l'accord serait proche. Rien lu sur les taux (FinancialJuice, 11h05).",
    "pourquoi": "Après une inflation allemande plus basse que prévu, le marché guette si la BCE adoucit son ton. Elle parle à 10h00, son quatrième discours de la semaine.",
    "horizons": {
     "court": "L'euro pourrait réagir pendant le discours, et le dollar en miroir.",
@@ -753,13 +753,15 @@
    "t": "Challenger Job Cuts y/y",
    "c": "USD",
    "d": "2026-12-03T05:30:00-05:00",
-   "explication": "Annonces de licenciements : une hausse nourrirait la peur pour l'emploi avant vendredi."
+   "explication": "Annonces de licenciements : une hausse nourrirait la peur pour l'emploi avant vendredi.",
+   "reel": "75 321 licenciements annoncés en novembre, contre 43 994 en octobre (FinancialJuice). Le flux ne donne pas le chiffre sur un an."
   },
   {
    "t": "Unemployment Claims",
    "c": "USD",
    "d": "2026-12-03T08:30:00-05:00",
-   "explication": "Inscriptions hebdomadaires au chômage, une heure avant ta session. Après Thanksgiving, le chiffre peut être faussé par le calendrier."
+   "explication": "Inscriptions hebdomadaires au chômage, une heure avant ta session. Après Thanksgiving, le chiffre peut être faussé par le calendrier.",
+   "reel": "181K (prévu 191,5K, précédent révisé 191K). Plus bas depuis 1969 selon FinancialJuice."
   },
   {
    "t": "Final Services PMI",
@@ -1192,7 +1194,7 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Marvell fait des puces pour les centres de données IA : un bon chiffre pourrait soutenir MNQ la nuit, un mauvais raviverait la peur sur l'IA. L'effet sur MYM serait faible.",
-   "reel": "",
+   "reel": "Bénéfice 0,85 $ par action. Attention : Alpha Vantage compare à 0,79 $, pas aux 1,10 $ affichés ci-dessus. Chiffre d'affaires non lu.",
    "reaction": ""
   },
   {
@@ -1207,7 +1209,7 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Salesforce est dans le Dow et le Nasdaq 100 : sa réaction pourrait toucher MYM autant que MNQ. Une prévision décevante raviverait la peur que l'IA remplace le logiciel.",
-   "reel": "",
+   "reel": "Bénéfice 4,14 $ par action pour 3,45 $ attendus, soit 20 % de mieux (Alpha Vantage, EARNINGS). Chiffre d'affaires non lu.",
    "reaction": ""
   }
  ]
