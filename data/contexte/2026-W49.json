@@ -2,34 +2,34 @@
  "v": 1,
  "semaine": "2026-W49",
  "periode": "du lundi 30/11 au vendredi 04/12",
- "majA": "2026-12-02T13:54:18+01:00",
+ "majA": "2026-12-03T13:53:18+01:00",
  "mode": "quotidien",
- "note": "Peur et cupidité non trouvée. Résultats de Marvell, Okta et MongoDB non lus. ADP sort à 14h15, après cette mise à jour.",
+ "note": "VIX et taux à 2 ans non trouvés aujourd'hui, valeurs du 01/12 gardées. Peur et cupidité non trouvée. ISM services sort à 16h00, après cette mise à jour.",
  "marqueurs": [
   {
    "id": "dxy",
    "nom": "Dollar (DXY)",
-   "valeur": "104,18",
-   "variation": "−0,23 % sur la veille",
-   "sens": "baisse",
-   "lecture": "Le dollar recule un peu sous son plus haut de 20 mois (104,59) : une pause qui pourrait laisser respirer MGC avant le NFP.",
-   "date": "01/12 vers 14h25",
+   "valeur": "104,88",
+   "variation": "inchangé sur la veille",
+   "sens": "stable",
+   "lecture": "Le dollar reste près de son plus haut de 20 mois : un dollar ferme pourrait continuer de peser sur MGC avant le NFP.",
+   "date": "03/12 à 11h30",
    "source": {
-    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
-    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
+    "titre": "Newsquawk · ouverture US du 03/12/2026",
+    "url": "https://www.newsquawk.com/headlines/newsquawk-daily-us-opening-news---3rd-december-2026"
    }
   },
   {
    "id": "us10y",
    "nom": "Taux à 10 ans US",
-   "valeur": "5,054 %",
-   "variation": "+0,13 pt sur la veille",
+   "valeur": "5,07 %",
+   "variation": "",
    "sens": "hausse",
-   "lecture": "Le 10 ans repasse au dessus de 5 % après un ISM et des JOLTS forts : s'il tient là, MNQ pourrait avoir plus de mal à prolonger son rebond.",
-   "date": "clôture du 01/12",
+   "lecture": "Le 10 ans reste au dessus de 5 % : des taux aussi hauts pourraient continuer de peser sur MNQ plus que sur MYM.",
+   "date": "03/12 vers 12h20",
    "source": {
-    "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
-    "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+    "titre": "TipRanks · les taux au dessus de 5 % testent les actions US avant l'ISM services",
+    "url": "https://www.tipranks.com/news/treasury-yields-above-5-test-u-s-stocks-ahead-of-ism-services-data-and-jobless-claims"
    }
   },
   {
@@ -61,27 +61,27 @@
   {
    "id": "fedwatch",
    "nom": "Probabilités Fed (FedWatch)",
-   "valeur": "hausse de 0,25 pt pleinement pricée le 09/12 · 0,50 pt à 5,7 %",
+   "valeur": "91,5 % hausse de 0,25 pt le 09/12",
    "variation": "",
    "sens": "stable",
-   "lecture": "La hausse est dans les prix, mais le pari d'une hausse de 0,50 pt monte : un emploi fort vendredi pourrait le gonfler et peser sur MNQ.",
-   "date": "01/12",
+   "lecture": "Une hausse le 09/12 reste presque certaine pour le marché : c'est surtout le ton de la Fed qui pourrait faire bouger MNQ et MES.",
+   "date": "03/12 vers 12h20",
    "source": {
-    "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
-    "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
+    "titre": "TipRanks · les taux au dessus de 5 % testent les actions US avant l'ISM services",
+    "url": "https://www.tipranks.com/news/treasury-yields-above-5-test-u-s-stocks-ahead-of-ism-services-data-and-jobless-claims"
    }
   },
   {
    "id": "wti",
    "nom": "Pétrole WTI",
-   "valeur": "87,62 $",
-   "variation": "+1,40 % sur la veille",
+   "valeur": "86,99 $",
+   "variation": "+0,67 % sur la veille",
    "sens": "hausse",
-   "lecture": "Le pétrole a pris plus de 4 $ mardi avec les mines à Ormuz : un baril qui monte pourrait relancer la peur d'inflation et peser sur MNQ.",
-   "date": "02/12 vers 11h40",
+   "lecture": "Le pétrole reste haut avec Ormuz, mais recule de 1,3 % ce matin : un baril qui se calme pourrait soulager les taux et MNQ.",
+   "date": "clôture du 02/12",
    "source": {
-    "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
-    "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
+    "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
    }
   },
   {
@@ -100,14 +100,22 @@
  ],
  "eco": {
   "points": [
+   "Jeu. 03/12 : ADP à 76 000 contre 80 000 attendus, octobre révisé à 67 000. Le 10 ans remonte à 5,07 % ce matin.",
+   "Fed : selon CME FedWatch le 03/12, une hausse de 0,25 pt le 09/12 est à 91,5 %.",
+   "Reste cette semaine : ISM services jeu. 03/12 à 16h00, NFP et salaires ven. 04/12 à 14h30, attendu 92 000.",
    "Mer. 02/12 : 10 ans à 5,054 % (+13 pb) après un ISM à 55,4 et des JOLTS à 7,74 M, tous deux au dessus des attentes.",
-   "Mar. 01/12 : le marché price pleinement +0,25 pt le 09/12. Le 2 ans monte à 4,74 %, le 10 ans reste à 4,93 %.",
-   "Cette semaine : ADP mer. 02/12 à 14h15, attendu 75 000. ISM services jeu. 03/12, NFP ven. 04/12 à 14h30.",
-   "Fed : selon CME FedWatch via Reuters, +0,25 pt le 09/12 est pleinement pricé. Une hausse de 0,50 pt monte à 5,7 %.",
    "Le PCE cœur à 3,3 % et le PIB T3 à 4,3 % ont rendu cette hausse presque certaine pour le marché.",
-   "Taux lundi : 2 ans +5 pb à 4,74 %, 10 ans −1 pb à 4,93 %. L'écart 2 ans 10 ans se resserre à 19 pb."
+   "Mar. 01/12 : le marché price pleinement +0,25 pt le 09/12. Le 2 ans monte à 4,74 %, le 10 ans reste à 4,93 %."
   ],
   "sources": [
+   {
+    "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
+   },
+   {
+    "titre": "TipRanks · les taux au dessus de 5 % testent les actions US avant l'ISM services",
+    "url": "https://www.tipranks.com/news/treasury-yields-above-5-test-u-s-stocks-ahead-of-ism-services-data-and-jobless-claims"
+   },
    {
     "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
     "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
@@ -144,14 +152,30 @@
  },
  "fonda": {
   "points": [
-   "Mer. 02/12 : futures Nasdaq 100 −1,08 % vers 12h, Nvidia −2,4 % avant l'ouverture. Mardi : Nasdaq +1,31 %, S&P 500 +0,81 %.",
-   "Warren Buffett est mort à 96 ans, annonce Berkshire le 01/12. Salesforce et Snowflake publient ce soir.",
-   "Mar. 01/12 : futures Nasdaq +0,80 % et S&P +0,56 % avant l'ouverture. Marvell, Okta et MongoDB publient ce soir.",
-   "Lun. 30/11 : Nasdaq 100 +1,27 %, S&P 500 +0,65 %, Dow +0,10 %. Micron +6,73 %, Nvidia +1,37 %, semis +2,7 %.",
-   "Novembre finit en baisse : S&P 500 −3,1 %, troisième mois de baisse de suite. Le rebond de la semaine dernière reste fragile.",
-   "Nvidia : GTC Washington du 30/11 au 03/12. Huang entendu au Sénat jeu. 03/12 à 16h00 sur les exportations de puces."
+   "Jeu. 03/12 vers 12h25 : futures S&P −0,70 %, Nasdaq 100 −0,57 %, Dow −0,71 %. Salesforce −10 % avant l'ouverture, Snowflake +8,5 %.",
+   "Mer. 02/12 : Dow +0,63 % (7e hausse de suite), S&P 500 −0,04 %, Nasdaq −0,45 %. Nvidia −3,16 %, semis en baisse.",
+   "Salesforce : prévision du T4 sous les attentes, −11 % après la clôture. Snowflake : revenus +43 %, +7 % après la clôture. MongoDB −19,38 %.",
+   "Nvidia : Huang devant la commission bancaire du Sénat jeu. 03/12. La Chambre demande aussi une audition classée secret.",
+   "Warren Buffett est mort à 96 ans, annonce Berkshire le 01/12. Effet direct limité sur les indices.",
+   "Novembre finit en baisse : S&P 500 −3,1 %, troisième mois de baisse de suite. Le rebond de la semaine dernière reste fragile."
   ],
   "sources": [
+   {
+    "titre": "Newsquawk · ouverture US du 03/12/2026",
+    "url": "https://www.newsquawk.com/headlines/newsquawk-daily-us-opening-news---3rd-december-2026"
+   },
+   {
+    "titre": "StockTitan · marché du 02/12/2026",
+    "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026"
+   },
+   {
+    "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
+   },
+   {
+    "titre": "JournalArta · futures US en baisse de 0,7 % avant l'ouverture",
+    "url": "https://journalarta.com/en/2026/12/03/sp-500-risks-break-below-7375-as-us-futures-fall-0-7-ahead-of-open/"
+   },
    {
     "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
     "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
@@ -184,14 +208,18 @@
  },
  "geo": {
   "points": [
+   "Jeu. 03/12 : selon les Gardiens de la révolution, deux autres pétroliers ont explosé près d'Ormuz. Combats US Iran au plus fort depuis l'été, selon le NYT.",
+   "Netanyahou préparerait des frappes sur des sites chimiques et nucléaires iraniens, selon la presse. Risque d'escalade pour le pétrole et l'or.",
+   "Yen : dollar yen à 160,47. Bessent et Katayama se parlent jeu. 03/12 à 15h00, la faiblesse du yen au menu.",
+   "BCE : Rehn juge qu'une hausse en décembre « peut être justifiée ». L'euro touche un plus bas de 20 mois.",
    "Mer. 02/12 : selon les Gardiens de la révolution, trois pétroliers ont touché des mines à Ormuz mardi. WTI +4,6 % à 86,20 $.",
-   "Iran : Qalibaf menace les pétroliers, terminaux et pipelines du Golfe si les US bloquent le brut iranien.",
-   "Mar. 01/12 : l'OPEP+ reste sans accord, l'Irak conteste la revue des capacités. Le pétrole remonte avec les attaques à Ormuz.",
-   "Lun. 30/11 : selon les Gardiens de la révolution, un troisième pétrolier a touché une mine à Ormuz. Le CENTCOM dit les routes ouvertes.",
-   "Guerre US Iran : exportations du Golfe perturbées. Attaques houthies et raffinerie de Jazan touchée le 27/11.",
-   "Espagne : le PP et Vox obtiennent ensemble la majorité, Sánchez est écarté. Effet limité sur les indices US."
+   "Iran : Qalibaf menace les pétroliers, terminaux et pipelines du Golfe si les US bloquent le brut iranien."
   ],
   "sources": [
+   {
+    "titre": "Newsquawk · ouverture US du 03/12/2026",
+    "url": "https://www.newsquawk.com/headlines/newsquawk-daily-us-opening-news---3rd-december-2026"
+   },
    {
     "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
@@ -251,8 +279,8 @@
    "id": "fed-hausse",
    "theme": "Banques centrales",
    "titre": "La Fed repasse en mode hausse",
-   "maj": "02/12",
-   "resume": "Le marché price pleinement une hausse de 0,25 pt le 09/12, selon CME FedWatch. Le pari d'une hausse de 0,50 pt monte à 5,7 %. Le 10 ans repasse au dessus de 5 % après un ISM et des JOLTS forts.",
+   "maj": "03/12",
+   "resume": "Le marché voit une hausse de 0,25 pt le 09/12 à 91,5 %, selon CME FedWatch. Le 10 ans reste au dessus de 5 %, à 5,07 % ce matin. L'ADP sort un peu sous les attentes.",
    "pourquoi": "Des taux plus hauts rendent l'argent plus cher et pèsent sur les actions de croissance. Ils soutiennent aussi le dollar, souvent mauvais pour l'or.",
    "horizons": {
     "court": "Le NFP du 04/12 pourrait changer le ton : un emploi fort pousserait les taux et pourrait freiner MNQ.",
@@ -266,12 +294,16 @@
     "MGC": "Un dollar et des taux en hausse pourraient freiner l'or."
    },
    "surveiller": [
-    "ADP le 02/12 à 14h15, attendu 75 000",
-    "NFP et salaires le 04/12 à 14h30",
+    "ISM services le 03/12 à 16h00",
+    "NFP et salaires le 04/12 à 14h30, attendu 92 000",
     "Décision de la Fed et projections le 09/12",
     "CPI le 10/12 à 14h30"
    ],
    "historique": [
+    {
+     "date": "02/12",
+     "fait": "ADP à 76 000 contre 80 000 attendus. Le 10 ans reste au dessus de 5 %. S&P 500 −0,04 %, Nasdaq −0,45 %."
+    },
     {
      "date": "01/12",
      "fait": "ISM 55,4 et JOLTS 7,74 M au dessus des attentes. 10 ans +13 pb à 5,054 %, 2 ans vers 4,78 %. FedWatch : 0,50 pt à 5,7 %. Nasdaq +1,31 % quand même."
@@ -307,6 +339,14 @@
    ],
    "sources": [
     {
+     "titre": "TipRanks · les taux au dessus de 5 % testent les actions US avant l'ISM services",
+     "url": "https://www.tipranks.com/news/treasury-yields-above-5-test-u-s-stocks-ahead-of-ism-services-data-and-jobless-claims"
+    },
+    {
+     "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
+    },
+    {
      "titre": "The Company Chronicle · clôture du 01/12 : S&P 500 +0,8 %, Nasdaq +1,3 %, 10 ans au dessus de 5 %",
      "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
     },
@@ -340,11 +380,11 @@
    "id": "ia-tech",
    "theme": "Entreprises",
    "titre": "La tech rebondit, Huang revient chez Nvidia",
-   "maj": "02/12",
+   "maj": "03/12",
    "resume": "Jensen Huang a démissionné le 12/11 puis a été réintégré le 23/11. Nvidia a pris plus de 30 % ce jour là, à 165,05 $. Les enquêtes de la SEC et du DOJ continuent, et Huang témoigne au Sénat le 03/12.",
    "pourquoi": "Nvidia et les semis pèsent lourd dans le Nasdaq 100. Leur humeur décide souvent de la direction de MNQ.",
    "horizons": {
-    "court": "L'audition du 03/12 et les résultats de Marvell le 01/12 pourraient relancer ou casser le rebond des semis.",
+    "court": "L'audition de Huang le 03/12 pourrait faire bouger Nvidia, donc MNQ, dès la séance de NY.",
     "moyen": "Le rebond pourrait tenir si les résultats IA restent bons, mais le doute sur le financement des data centers reste.",
     "long": "L'issue des enquêtes et les règles d'export vers la Chine pourraient peser sur Nvidia pendant des mois."
    },
@@ -355,11 +395,16 @@
     "MGC": "Peu de lien direct, sauf en cas de fuite vers la sécurité."
    },
    "surveiller": [
-    "Salesforce et Snowflake le 02/12 après la clôture",
-    "Audition publique de Huang au Sénat le 03/12 à 16h00",
+    "Audition de Huang au Sénat le 03/12",
+    "Demande d'audition secrète par la commission du renseignement de la Chambre",
+    "Réaction de Salesforce et Snowflake à l'ouverture du 03/12",
     "Suite des enquêtes SEC et DOJ"
    ],
    "historique": [
+    {
+     "date": "02/12",
+     "fait": "Nvidia −3,16 %, semis en baisse, Nasdaq −0,45 %. Salesforce −11 % après la clôture sur une prévision faible, Snowflake +7 %. Futures Nasdaq 100 −0,57 % le 03/12 au matin."
+    },
     {
      "date": "01/12",
      "fait": "Huang interrogé à huis clos par la Chambre. Nvidia +2,70 % à 156,67 $, Nasdaq +1,31 %. Le 02/12 au matin, Nvidia −2,4 % et futures Nasdaq 100 −1,08 %."
@@ -394,6 +439,14 @@
     }
    ],
    "sources": [
+    {
+     "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
+    },
+    {
+     "titre": "StockTitan · marché du 02/12/2026",
+     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026"
+    },
     {
      "titre": "FXEmpire · E-mini Nasdaq 100 et S&P 500 reculent avant l'ADP",
      "url": "https://fxempire.com/forecasts/article/nasdaq-100-and-sp500-e-mini-futures-slip-as-traders-await-adp-jobs-report-1649094"
@@ -444,8 +497,8 @@
    "id": "iran-ormuz",
    "theme": "Géopolitique",
    "titre": "Iran, Ormuz et le pétrole",
-   "maj": "02/12",
-   "resume": "La guerre US Iran perturbe toujours le Golfe : trois pétroliers ont touché des mines à Ormuz le 01/12 selon l'Iran. Le WTI a repris plus de 4 $ en une séance après un mois de novembre à −21 %.",
+   "maj": "03/12",
+   "resume": "La guerre US Iran perturbe toujours le Golfe : l'Iran dit que deux autres pétroliers ont explosé près d'Ormuz. Le WTI finit à 86,99 $ le 02/12, puis recule de 1,3 % le 03/12 au matin.",
    "pourquoi": "Un pétrole cher fait monter l'inflation, donc les taux, ce qui pèse sur MNQ. Une escalade peut aussi pousser l'or comme valeur refuge.",
    "horizons": {
     "court": "Les attaques à Ormuz pourraient garder le pétrole nerveux jusqu'à vendredi : un baril vers 90 $ pourrait relancer la peur d'inflation.",
@@ -460,10 +513,14 @@
    },
    "surveiller": [
     "Nouvelles attaques dans le Golfe ou à Ormuz",
-    "Stocks officiels de pétrole le 02/12",
+    "Frappes israéliennes possibles sur des sites iraniens",
     "Accord de l'OPEP+ sur les capacités, prévu d'ici fin mars"
    ],
    "historique": [
+    {
+     "date": "02/12",
+     "fait": "WTI +0,67 % à 86,99 $. Le 03/12, l'Iran annonce deux pétroliers de plus touchés, le NYT parle des combats les plus intenses depuis l'été. WTI −1,3 % le matin."
+    },
     {
      "date": "01/12",
      "fait": "Trois pétroliers touchés par des mines à Ormuz selon l'Iran, Qalibaf menace les installations du Golfe. WTI +4,6 % à 86,20 $, puis 87,62 $ le 02/12 au matin."
@@ -498,6 +555,14 @@
     }
    ],
    "sources": [
+    {
+     "titre": "Newsquawk · ouverture US du 03/12/2026",
+     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-us-opening-news---3rd-december-2026"
+    },
+    {
+     "titre": "TradingKey · bilan du 02/12 : Dow en 7e hausse, Salesforce chute",
+     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332334-market-recap-dow-jensen-huang-gtc-salesforce-plunges-earnings-tradingkey"
+    },
     {
      "titre": "TipRanks · Stock Market Today, 02/12 : Buffett et la hausse du pétrole",
      "url": "https://www.tipranks.com/news/stock-market-today-dec-2-wall-street-weighs-warren-buffetts-passing-and-rising-oil-prices"
@@ -536,8 +601,8 @@
    "id": "dollar-yen",
    "theme": "Macro",
    "titre": "Dollar ferme, l'or rebondit",
-   "maj": "02/12",
-   "resume": "Le DXY a touché 104,59 le 30/11, son plus haut depuis 20 mois, puis recule à 104,18. L'or reste vers 3 630 $. Le dollar yen à 159,78 frôle 160, zone d'intervention possible de Tokyo.",
+   "maj": "03/12",
+   "resume": "Le DXY reste vers 104,88, près de son plus haut de 20 mois. L'or rebondit de 1,8 % le 03/12 au matin. Le dollar yen a passé 160, zone où Tokyo menace d'intervenir.",
    "pourquoi": "L'or et le dollar vont souvent en sens inverse : MGC est donc sensible au DXY. Une hausse de la BoJ peut faire monter le yen et secouer les marchés.",
    "horizons": {
     "court": "Le NFP du 04/12 pourrait faire bouger le dollar, donc MGC, à 14h30.",
@@ -551,12 +616,16 @@
     "MGC": "Le plus exposé : dollar, taux et refuge le tirent dans des sens opposés."
    },
    "surveiller": [
-    "DXY autour de 104",
+    "Appel Bessent Katayama le 03/12 à 15h00",
     "NFP le 04/12 à 14h30",
-    "Décision de la BoJ mi décembre",
-    "Dollar yen vers 160, zone où Tokyo menace d'intervenir"
+    "Décision de la BoJ le 18/12",
+    "Dollar yen au dessus de 160, zone où Tokyo menace d'intervenir"
    ],
    "historique": [
+    {
+     "date": "03/12",
+     "fait": "DXY 104,88, inchangé. Dollar yen 160,47. Or au comptant +1,8 % vers 11h30. Citi baisse sa cible or à 3 mois à 3 700 $. Bessent et Katayama se parlent à 15h00."
+    },
     {
      "date": "01/12",
      "fait": "DXY −0,23 % à 104,18 sous le plus haut de 20 mois (104,59). Dollar yen 159,78. Or −0,96 % à 3 630,50 $ à la clôture. Ueda reste ferme."
@@ -591,6 +660,10 @@
     }
    ],
    "sources": [
+    {
+     "titre": "Newsquawk · ouverture US du 03/12/2026",
+     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-us-opening-news---3rd-december-2026"
+    },
     {
      "titre": "Kitco (Reuters) · les Bourses mondiales démarrent décembre en hausse, le dollar recule",
      "url": "https://www.kitco.com/news/off-the-wire/2026-12-01/world-stocks-kick-december-gains-dollar-eases"
