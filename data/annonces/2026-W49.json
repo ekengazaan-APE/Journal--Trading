@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W49",
- "majA": "2026-12-03T14:55:00+01:00",
- "note": "Mise à jour du 03/12 à 14h55 : réels lus pour les inscriptions au chômage (181K, plus bas depuis 1969), les licenciements Challenger, le discours de Lagarde et les bénéfices de Marvell et Salesforce (Alpha Vantage). Le PMI final des services, l'ISM des services, les commandes à l'industrie et le gaz sortent après cette mise à jour. Pas de chiffre lu dans une source ouverte pour la réaction à Marvell et Salesforce, les dépenses de construction, le PMI final des usines et le discours de Bowman. Les réunions de l'OPEP de dimanche 29/11 sont en semaine 48 : pas de fiche.",
+ "majA": "2026-12-04T14:43:04+01:00",
+ "note": "Mise à jour du 04/12 à 14h43 : réels lus pour le NFP (-6K), le chômage (4,0 %), les salaires (0,2 %), l'emploi canadien et l'ISM des services de jeudi (55,8). Le moral du Michigan et les anticipations d'inflation sortent à 16h00, après cette mise à jour. Pas de chiffre lu dans une source ouverte pour la réaction à Marvell, les dépenses de construction, le PMI final des usines et des services, les commandes à l'industrie, le gaz et le discours de Bowman.",
  "fiches": [
   {
    "t": "BOJ Gov Ueda Speaks",
@@ -773,7 +773,7 @@
    "t": "ISM Services PMI",
    "c": "USD",
    "d": "2026-12-03T10:00:00-05:00",
-   "reel": "",
+   "reel": "55.8 (prévu 54.6), plus haut depuis février. Nouvelles commandes 61,9, prix payés 68,5 pour 70,8 attendus, emploi 48,9 (TheStreet).",
    "pourquoi": "Les services sont l'essentiel de l'économie américaine. Avec la Fed silencieuse, ce chiffre et ses prix payés pèseraient sur le pari d'autres hausses.",
    "horizons": {
     "court": "Pendant ta session à 16h00, à la même minute que l'audition de Jensen Huang : le mouvement mélangerait les deux.",
@@ -813,10 +813,10 @@
    },
    "piege": "Huang parle à la même minute : une phrase sur Nvidia pourrait faire oublier le chiffre.",
    "fiabilite": "Réaction vérifiée le 05/11 : titre sous la prévision, mais le dollar a remonté un peu (XTB, ton rapport du 05/11). La réaction peut aller contre le titre.",
-   "reaction": "",
+   "reaction": "Pas de choc sur les taux : le 10 ans a fini vers 5,07 % (Motley Fool, via Yahoo Finance). Le Nasdaq 100 a fini à +0,89 %, porté par les puces (N環球). Les prix payés en baisse auraient calmé la peur d'inflation.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Yahoo Finance (Motley Fool) · Stock Market Today, Dec. 3",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-3-220555628.html"
    }
   },
   {
@@ -835,7 +835,7 @@
    "t": "Employment Change",
    "c": "CAD",
    "d": "2026-12-04T08:30:00-05:00",
-   "reel": "",
+   "reel": "23.9K (prévu 18K, précédent -4,7K) (FinancialJuice).",
    "pourquoi": "L'emploi canadien sort à la même minute que le NFP américain. Il guide la Banque du Canada, mais le NFP l'écraserait.",
    "horizons": {
     "court": "Le dollar canadien bougerait à 14h30, mais le dollar américain suivrait surtout le NFP.",
@@ -875,7 +875,7 @@
    },
    "piege": "Même minute que le NFP : tout mouvement de tes actifs viendrait des chiffres américains.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Réaction propre non lue : le NFP américain sortait à la même minute.",
    "sourceReaction": {
     "titre": "",
     "url": ""
@@ -885,7 +885,7 @@
    "t": "Unemployment Rate",
    "c": "CAD",
    "d": "2026-12-04T08:30:00-05:00",
-   "reel": "",
+   "reel": "6.4% (prévu 6.7%). Participation 64,7 % pour 64,8 % attendu (FinancialJuice).",
    "pourquoi": "L'emploi canadien sort à la même minute que le NFP américain. Il guide la Banque du Canada, mais le NFP l'écraserait.",
    "horizons": {
     "court": "Le dollar canadien bougerait à 14h30, mais le dollar américain suivrait surtout le NFP.",
@@ -925,7 +925,7 @@
    },
    "piege": "Même minute que le NFP : tout mouvement de tes actifs viendrait des chiffres américains.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Réaction propre non lue : le NFP américain sortait à la même minute.",
    "sourceReaction": {
     "titre": "",
     "url": ""
@@ -935,7 +935,7 @@
    "t": "Non-Farm Employment Change",
    "c": "USD",
    "d": "2026-12-04T08:30:00-05:00",
-   "reel": "",
+   "reel": "-6K (prévu 90K, octobre révisé de 165K à 144K). Emploi privé +6K pour 89K attendus, emploi public -12K (FinancialJuice).",
    "pourquoi": "C'est le chiffre clé de la semaine, le dernier sur l'emploi avant la Fed du 09/12. Il pourrait changer le pari sur une deuxième hausse en janvier.",
    "horizons": {
     "court": "Il sort à 14h30, une heure avant ta session : l'ouverture pourrait déjà être lancée dans un sens.",
@@ -944,10 +944,10 @@
    },
    "predictions": [
     {
-     "valeur": "94K",
+     "valeur": "92K",
      "titre": "Calendrier économique (flux ForexFactory)",
      "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "2026-12-01"
+     "date": "2026-12-04"
     },
     {
      "valeur": "90K",
@@ -981,17 +981,17 @@
    },
    "piege": "Le 06/11, un chiffre très fort a fait monter les taux, mais le Nasdaq 100 a monté grâce aux puces. Et un chiffre très faible pourrait faire peur pour la croissance et faire baisser les indices.",
    "fiabilite": "Réaction vérifiée le 06/11 : 165 000 pour 65 000 attendus. Taux à 10 ans +2 points de base, dollar +0,7 % environ, or -0,8 % environ, mais Nasdaq 100 +1,35 % (ton dossier S46). Taux et or ont suivi le scénario, pas le Nasdaq.",
-   "reaction": "",
+   "reaction": "Juste après le chiffre, les contrats sur taux courts ont bondi : les traders réduiraient leurs paris sur d'autres hausses de la Fed en 2027, mais garderaient le pari d'une hausse la semaine prochaine (FinancialJuice). Réaction des indices pas encore lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS), 04/12 14h32-14h34",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "Unemployment Rate",
    "c": "USD",
    "d": "2026-12-04T08:30:00-05:00",
-   "reel": "",
+   "reel": "4.0% (prévu 4.1%). La participation recule à 61,8 % pour 61,9 % attendu (FinancialJuice) : la baisse viendrait de gens qui sortent du marché du travail, pas d'un emploi meilleur.",
    "pourquoi": "Le chômage dit si l'emploi casse ou tient. Avec la Fed qui monte ses taux, une hausse du chômage pourrait la faire hésiter.",
    "horizons": {
     "court": "Même minute que le NFP : il pourrait confirmer ou contredire le premier mouvement.",
@@ -1031,17 +1031,17 @@
    },
    "piege": "Un chômage en hausse peut venir de plus de gens qui cherchent un emploi, pas seulement de pertes d'emploi. Le marché pourrait corriger son premier mouvement.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Lu avec le NFP : contrats sur taux courts en hausse, paris sur des hausses de la Fed en 2027 réduits (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS), 04/12 14h32-14h34",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "Average Hourly Earnings m/m",
    "c": "USD",
    "d": "2026-12-04T08:30:00-05:00",
-   "reel": "",
+   "reel": "0.2% (prévu 0.3%, précédent 0.4%). Sur un an : 3,0 %, comme attendu (FinancialJuice).",
    "pourquoi": "C'est la partie « inflation » du rapport sur l'emploi. Le PCE sous-jacent est au plus haut depuis 2023 : la Fed regarde si les salaires l'alimentent.",
    "horizons": {
     "court": "Même minute que le NFP : des salaires forts pourraient faire monter les taux même si les emplois déçoivent.",
@@ -1081,10 +1081,10 @@
    },
    "piege": "Si les emplois créés sont surtout bien payés, le salaire moyen monterait tout seul, sans vraie hausse des salaires.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Salaires plus calmes, donc moins de peur sur l'inflation : lu avec le NFP, contrats sur taux courts en hausse (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice (flux RSS), 04/12 14h32-14h34",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
@@ -1209,8 +1209,8 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Salesforce est dans le Dow et le Nasdaq 100 : sa réaction pourrait toucher MYM autant que MNQ. Une prévision décevante raviverait la peur que l'IA remplace le logiciel.",
-   "reel": "Bénéfice 4,14 $ par action pour 3,45 $ attendus, soit 20 % de mieux (Alpha Vantage, EARNINGS). Chiffre d'affaires non lu.",
-   "reaction": ""
+   "reel": "Bénéfice 4,14 $ par action pour 3,45 $ attendus, chiffre d'affaires 11,63 milliards de dollars pour 11,46 attendus. Mais la prévision du trimestre suivant (12,14 à 12,29 milliards) est sous le consensus de 12,34 (Yahoo Finance).",
+   "reaction": "L'action perdait environ 10 % après la clôture (Yahoo Finance, 03/12)."
   }
  ]
 }
