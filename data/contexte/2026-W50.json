@@ -2,44 +2,44 @@
  "v": 1,
  "semaine": "2026-W50",
  "periode": "du lundi 07/12 au vendredi 11/12",
- "majA": "2026-12-06T17:02:18+01:00",
- "mode": "hebdo",
- "note": "Peur et cupidité (CNN) non trouvée. VIX et taux à 2 ans lus en séance le 04/12, pas à la clôture. Variation sur 5 jours des taux et du WTI calculée depuis la clôture du 27/11 (Alpha Vantage).",
+ "majA": "2026-12-07T13:53:38+01:00",
+ "mode": "quotidien",
+ "note": "Taux à 2 ans non relu le 07/12 (valeur du 04/12). Peur et cupidité lue sur un site relais, pas sur CNN. DXY sans heure précise.",
  "marqueurs": [
   {
    "id": "dxy",
    "nom": "Dollar (DXY)",
-   "valeur": "104,86",
-   "variation": "−0,22 % sur la séance · 6e semaine de hausse de suite",
-   "sens": "hausse",
-   "lecture": "Un dollar qui reste fort pourrait freiner MGC ; s'il recule après la Fed, l'or pourrait respirer.",
-   "date": "04/12 vers 23h15",
+   "valeur": "104,95",
+   "variation": "",
+   "sens": "stable",
+   "lecture": "Un dollar collé à 105 avant la Fed pourrait freiner MGC ; un recul après mercredi pourrait aider l'or.",
+   "date": "07/12 matin, heure non précisée",
    "source": {
-    "titre": "Kitco (Reuters) · le dollar recule après l'emploi mais reste en hausse sur la semaine",
-    "url": "https://www.kitco.com/news/off-the-wire/2026-12-04/dollar-drops-after-jobs-report-still-week"
+    "titre": "The Library · Forex London Morning Update du 07/12",
+    "url": "https://thelibraryestate.com/forex-london-morning-update-ecb-hawks-add-pressure-as-yen-intervention-watch-keeps-dollar-in-check-dec-7-2026/"
    }
   },
   {
    "id": "us10y",
    "nom": "Taux à 10 ans US",
-   "valeur": "5,01 %",
-   "variation": "+0,07 pt sur 5 jours",
-   "sens": "hausse",
-   "lecture": "Au dessus de 5 %, le 10 ans pourrait continuer de peser sur MNQ ; un retour sous 5 % pourrait soulager la tech.",
-   "date": "clôture du 04/12",
+   "valeur": "5,02 %",
+   "variation": "",
+   "sens": "stable",
+   "lecture": "Le 10 ans reste vers 5 % : tant qu'il tient ce niveau, il pourrait continuer de peser sur MNQ.",
+   "date": "07/12 vers 12h15",
    "source": {
-    "titre": "AJC (AP) · Nvidia et l'IA effacent la hausse de la semaine, 04/12",
-    "url": "https://www.ajc.com/news/2026/12/sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
+    "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
    }
   },
   {
    "id": "us02y",
    "nom": "Taux à 2 ans US",
    "valeur": "4,81 %",
-   "variation": "+0,12 pt sur 5 jours",
+   "variation": "",
    "sens": "hausse",
    "lecture": "Le 2 ans suit la Fed : s'il remonte après mercredi, le marché croirait à plus de hausses en 2027.",
-   "date": "04/12 vers 15h35",
+   "date": "04/12 vers 15h35, pas de valeur lue le 07/12",
    "source": {
     "titre": "Finimize · les taux reculent après l'emploi de novembre",
     "url": "https://finimize.com/content/treasury-yields-slid-after-a-surprise-november-jobs-dip"
@@ -48,62 +48,63 @@
   {
    "id": "vix",
    "nom": "VIX",
-   "valeur": "20,61",
-   "variation": "+11,65 % sur la veille (18,46)",
+   "valeur": "22,06",
+   "variation": "+0,39 sur la veille (+1,80 %)",
    "sens": "hausse",
-   "lecture": "Un VIX revenu vers 20 pourrait annoncer des séances plus larges sur MNQ et MES autour de la Fed.",
-   "date": "04/12 à 18h37, en séance",
+   "lecture": "Un VIX au dessus de 22 avant la Fed pourrait annoncer des bougies plus larges sur MNQ et MES.",
+   "date": "07/12 vers 12h15",
    "source": {
-    "titre": "Ad-hoc-news · le VIX monte de 11,65 % à 20,61 après l'emploi",
-    "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-rises-11-65-to-20-61-as-payrolls-shock-markets/70641952"
+    "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
    }
   },
   {
    "id": "fedwatch",
    "nom": "Probabilités Fed (FedWatch)",
-   "valeur": "96,9 % hausse de 0,25 pt le 09/12",
-   "variation": "",
-   "sens": "stable",
-   "lecture": "La hausse est dans les prix : la surprise viendrait plutôt des projections pour 2027.",
-   "date": "04/12",
+   "valeur": "95 % hausse de 0,25 pt le 09/12",
+   "variation": "contre 96,9 % le 04/12 · 5 % pour 0,50 pt",
+   "sens": "baisse",
+   "lecture": "La hausse reste dans les prix ; un petit risque de 0,50 pt apparaît, ce qui pourrait surprendre MNQ.",
+   "date": "07/12",
    "source": {
-    "titre": "Fox Business · emploi de novembre : −6 000 postes",
-    "url": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
+    "titre": "FXBrokerTrust · l'or recule, dollar ferme avant la Fed, 07/12",
+    "url": "https://www.fxbrokertrust.com/insights/gold-slips-as-firm-dollar-turns-focus-to-fed-meeting"
    }
   },
   {
    "id": "wti",
    "nom": "Pétrole WTI",
-   "valeur": "83,15 $",
-   "variation": "−0,3 % sur 5 jours",
-   "sens": "baisse",
-   "lecture": "Un pétrole stable malgré Ormuz pourrait calmer la peur d'inflation ; un nouveau choc pourrait la relancer.",
-   "date": "clôture du 04/12",
+   "valeur": "83,62 $",
+   "variation": "+0,57 % sur la veille",
+   "sens": "hausse",
+   "lecture": "Les attaques de pétroliers font remonter le WTI ; un pétrole plus cher pourrait relancer la peur d'inflation.",
+   "date": "07/12 vers 12h15",
    "source": {
-    "titre": "Newsquawk · Crude Wrap du 04/12 : WTI à 83,15 $",
-    "url": "https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-121-lower-at-8315bbl"
+    "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
    }
   },
   {
    "id": "feargreed",
    "nom": "Peur et cupidité (CNN)",
-   "valeur": "n.d.",
+   "valeur": "39,83 · peur",
    "variation": "",
    "sens": "stable",
-   "lecture": "Valeur non trouvée aujourd'hui.",
-   "date": "",
+   "lecture": "Le marché reste dans la peur : des rebonds de MNQ pourraient être vendus vite tant que ça dure.",
+   "date": "clôture du 04/12",
    "source": {
-    "titre": "",
-    "url": ""
+    "titre": "Ideal Investisseur · CNN Fear & Greed Index",
+    "url": "https://www.ideal-investisseur.fr/marches/macro/cnn-fear-greed-index.html"
    }
   }
  ],
  "eco": {
   "points": [
+   "Lun. 07/12 : les futures de taux voient trois hausses de plus d'ici fin juin 2027. Les projections diront si la Fed suit.",
    "Emploi de novembre : −6 000 postes contre +90 000 attendus. Chômage à 4,0 %, salaires +0,2 % sur le mois.",
    "Septembre et octobre révisés de −78 000 au total. Le marché de l'emploi ralentit plus que prévu.",
-   "Fed mer. 09/12 : FedWatch donne 96,9 % pour +0,25 pt, vers 4,00 % à 4,25 %. Projections publiées.",
-   "CPI jeu. 10/12 à 14h30 : attendu 0 % sur le mois et 3,7 % sur un an ; cœur 0,2 % et 2,9 %.",
+   "Fed mer. 09/12 à 20h00, conférence à 20h30 : FedWatch donne 95 % pour +0,25 pt, vers 4,00 % à 4,25 %.",
+   "CPI jeu. 10/12 à 14h30 : attendu entre −0,1 % et 0 % sur le mois ; cœur à 0,2 %.",
    "Le 10 ans retombe à 5,01 % après l'emploi. Les swaps gardent au moins deux hausses de plus en 2027."
   ],
   "sources": [
@@ -126,11 +127,20 @@
    {
     "titre": "Swissinfo (Bloomberg) · Markets Wrap du 04/12 : tech et emploi faible",
     "url": "https://www.swissinfo.ch/eng/stocks-fall%2c-bonds-climb-on-weak-jobs-data%3a-markets-wrap/92485213"
+   },
+   {
+    "titre": "FXBrokerTrust · l'or recule, dollar ferme avant la Fed, 07/12",
+    "url": "https://www.fxbrokertrust.com/insights/gold-slips-as-firm-dollar-turns-focus-to-fed-meeting"
+   },
+   {
+    "titre": "Investing.com (Chandler) · la Fed va monter ses taux avant un CPI doux",
+    "url": "https://www.investing.com/analysis/fed-to-hike-after-economy-loses-jobs-and-before-soft-november-headline-cpi-200692999"
    }
   ]
  },
  "fonda": {
   "points": [
+   "Lun. 07/12 vers 12h15 : futures Nasdaq −0,50 %, Dow +0,16 %. Nvidia −3,5 % avant l'ouverture, Citi baisse son objectif.",
    "Ven. 04/12 : Nasdaq −2,4 %, S&P 500 −1,5 %, Dow −0,8 %. Sur la semaine, S&P 500 et Dow finissent presque à plat.",
    "Nvidia −7,8 % : Huang sous pression sur les puces parties en Chine, dépôt du 10-Q repoussé.",
    "OpenAI serait en retard sur ses revenus du trimestre (WSJ) : Oracle −9,4 %, Broadcom −7,9 %, AMD −8 %.",
@@ -161,16 +171,29 @@
    {
     "titre": "24/7 Wall St · VIX du 03/12 : ce que dit l'indice de la peur",
     "url": "https://247wallst.com/investing/2026/12/03/vix-today-what-wall-streets-fear-gauge-is-telling-investors-after-the-opening-bell/"
+   },
+   {
+    "titre": "KFGO (Reuters) · S&P et Dow hésitent avant la Fed, 07/12",
+    "url": "https://kfgo.com/2026/12/07/sp-dow-futures-drift-as-investors-reassess-ai-trade-before-fed-meet/"
+   },
+   {
+    "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+   },
+   {
+    "titre": "Yahoo (Stocktwits) · futures mitigés avant la Fed : MSFT, NVDA, ORCL",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-mixed-investors-brace-105117723.html"
    }
   ]
  },
  "geo": {
   "points": [
+   "Lun. 07/12 : six attaques de pétroliers possibles au large des Émirats en 48 h. WTI +1,5 % en Asie.",
    "Ormuz : l'Iran dit le détroit fermé, trois pétroliers touchés par des mines. Passages vers 52 % du niveau d'avant guerre.",
    "Diplomatie : le Pakistan propose d'accueillir des pourparlers US Iran. Vance a vu le Qatar et les Émirats le 03/12.",
    "Pétrole : WTI 83,15 $ vendredi. Production US record à 14,09 M b/j, ce qui freine la hausse des prix.",
    "Banques centrales : BoC et RBNZ attendues en hausse mer. 09/12. BCE le 17/12 et BoJ le 18/12 penchent vers une hausse.",
-   "Yen : dollar yen vers 160,64, au dessus du seuil d'intervention. Katayama et Bessent promettent une coordination étroite."
+   "Yen : dollar yen vers 160,75. Lun. 07/12, Katayama se dit prête à une « action décisive »."
   ],
   "sources": [
    {
@@ -196,6 +219,14 @@
    {
     "titre": "Kitco (Reuters) · le dollar recule après l'emploi mais reste en hausse sur la semaine",
     "url": "https://www.kitco.com/news/off-the-wire/2026-12-04/dollar-drops-after-jobs-report-still-week"
+   },
+   {
+    "titre": "The Library · Forex London Morning Update du 07/12",
+    "url": "https://thelibraryestate.com/forex-london-morning-update-ecb-hawks-add-pressure-as-yen-intervention-watch-keeps-dollar-in-check-dec-7-2026/"
+   },
+   {
+    "titre": "AsiaOne (Reuters) · le pétrole prend plus de 1 $, attaques de pétroliers",
+    "url": "https://www.asiaone.com/money/oil-rises-over-us1-barrel-supply-concerns-tanker-attacks"
    }
   ]
  },
@@ -205,7 +236,7 @@
    "id": "fed-hausse",
    "theme": "Banques centrales",
    "titre": "La Fed repasse en mode hausse",
-   "maj": "04/12",
+   "maj": "07/12",
    "resume": "La Fed se réunit les 08/12 et 09/12. Une hausse de 0,25 pt est presque certaine, vers 4,00 % à 4,25 %. Vendredi, l'emploi a déçu : −6 000 postes, mais le chômage baisse à 4,0 %.",
    "pourquoi": "Le niveau des taux décide du prix de la tech et de l'or. Ce n'est plus la hausse de mercredi qui compte, c'est ce que la Fed dira pour 2027.",
    "horizons": {
@@ -226,6 +257,10 @@
     "Le 2 ans : au dessus ou sous 4,86 %"
    ],
    "historique": [
+    {
+     "date": "07/12",
+     "fait": "FedWatch à 95 % pour +0,25 pt et 5 % pour +0,50 pt. Les futures voient trois hausses de plus d'ici fin juin 2027. Le 10 ans reste vers 5,02 %."
+    },
     {
      "date": "04/12",
      "fait": "Emploi −6 000 contre +90 000 attendus, chômage 4,0 %. Le 2 ans perd 4,9 pb à 4,813 %, le 10 ans finit vers 5,01 %. FedWatch : +0,25 pt le 09/12 à 96,9 %."
@@ -291,6 +326,18 @@
     {
      "titre": "Fed · calendrier des réunions du FOMC",
      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+     "titre": "FXBrokerTrust · l'or recule, dollar ferme avant la Fed, 07/12",
+     "url": "https://www.fxbrokertrust.com/insights/gold-slips-as-firm-dollar-turns-focus-to-fed-meeting"
+    },
+    {
+     "titre": "Investing.com (Chandler) · la Fed va monter ses taux avant un CPI doux",
+     "url": "https://www.investing.com/analysis/fed-to-hike-after-economy-loses-jobs-and-before-soft-november-headline-cpi-200692999"
+    },
+    {
+     "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
     }
    ]
   },
@@ -298,7 +345,7 @@
    "id": "ia-tech",
    "theme": "Entreprises",
    "titre": "L'IA vacille : Nvidia, OpenAI et Oracle",
-   "maj": "04/12",
+   "maj": "07/12",
    "resume": "Vendredi, Nvidia a perdu 7,8 % et le Nasdaq 2,4 %. Le WSJ dit qu'OpenAI est en retard sur ses revenus du trimestre. Nvidia repousse son rapport trimestriel (10-Q) après le scandale autour de Huang.",
    "pourquoi": "Nvidia, Broadcom et Oracle pèsent lourd dans le Nasdaq 100. Si le doute sur les profits de l'IA grandit, MNQ pourrait baisser même avec de bons chiffres macro.",
    "horizons": {
@@ -319,6 +366,10 @@
     "Oracle : son risque de crédit est au plus haut"
    ],
    "historique": [
+    {
+     "date": "07/12",
+     "fait": "Nvidia −3,5 % avant l'ouverture, Citi baisse son objectif de 20 %. Futures Nasdaq −0,50 % vers 12h15. Microsoft +0,8 % après un message de Nadella sur une IA moins chère."
+    },
     {
      "date": "04/12",
      "fait": "Nvidia −7,8 %, Broadcom −7,9 %, AMD −8 %, Oracle −9,4 % au plus bas depuis mai 2023. Nasdaq −2,4 % à 24 186,78. Après la clôture, Nvidia repousse son 10-Q."
@@ -376,6 +427,14 @@
     {
      "titre": "CMC Markets · The Week Ahead : Fed, CPI US, Broadcom",
      "url": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings"
+    },
+    {
+     "titre": "KFGO (Reuters) · S&P et Dow hésitent avant la Fed, 07/12",
+     "url": "https://kfgo.com/2026/12/07/sp-dow-futures-drift-as-investors-reassess-ai-trade-before-fed-meet/"
+    },
+    {
+     "titre": "Yahoo (Stocktwits) · futures mitigés avant la Fed : MSFT, NVDA, ORCL",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-mixed-investors-brace-105117723.html"
     }
    ]
   },
@@ -383,7 +442,7 @@
    "id": "iran-ormuz",
    "theme": "Géopolitique",
    "titre": "Iran, Ormuz et le pétrole",
-   "maj": "04/12",
+   "maj": "07/12",
    "resume": "L'Iran dit le détroit d'Ormuz fermé et annonce des pétroliers touchés par des mines. Pourtant le WTI recule à 83,15 $, car la production US bat des records. Le Pakistan propose d'accueillir des pourparlers.",
    "pourquoi": "Le pétrole nourrit l'inflation, donc les taux et la Fed. Une escalade pourrait aussi pousser l'or comme valeur refuge.",
    "horizons": {
@@ -404,6 +463,10 @@
     "Le WTI autour de 81,65 $ à 84,58 $, la plage de vendredi"
    ],
    "historique": [
+    {
+     "date": "07/12",
+     "fait": "Six attaques de pétroliers possibles au large des Émirats en 48 h, les Houthis frappent une centrale saoudienne. Brent +1,55 % à 93,05 $ en Asie."
+    },
     {
      "date": "04/12",
      "fait": "L'Iran redit le détroit fermé, trois pétroliers touchés par des mines. WTI −1,21 $ à 83,15 $. Le Pakistan propose d'accueillir des pourparlers."
@@ -461,6 +524,14 @@
     {
      "titre": "The National · le pétrole recule, l'offre US compense Ormuz, 04/12",
      "url": "https://thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption"
+    },
+    {
+     "titre": "AsiaOne (Reuters) · le pétrole prend plus de 1 $, attaques de pétroliers",
+     "url": "https://www.asiaone.com/money/oil-rises-over-us1-barrel-supply-concerns-tanker-attacks"
+    },
+    {
+     "titre": "Yahoo Finance · Stock market today, lun. 07/12",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
     }
    ]
   },
@@ -468,7 +539,7 @@
    "id": "dollar-yen",
    "theme": "Macro",
    "titre": "Dollar ferme, yen fragile, or en hausse",
-   "maj": "04/12",
+   "maj": "07/12",
    "resume": "Le DXY a touché 105,10 jeudi, au plus haut de l'année. Il finit à 104,86 vendredi mais signe sa sixième hausse hebdo de suite. L'or monte de 1,4 % à 3 785,94 $ après l'emploi.",
    "pourquoi": "Le dollar et les taux réels guident l'or. Le yen faible pourrait pousser Tokyo à intervenir, et la BoJ à monter ses taux le 18/12.",
    "horizons": {
@@ -489,6 +560,10 @@
     "DXY face à 105,10, le plus haut de l'année"
    ],
    "historique": [
+    {
+     "date": "07/12",
+     "fait": "DXY vers 104,95, dollar yen vers 160,75. Katayama se dit prête à une « action décisive ». Or vers 3 766 $, −0,5 %."
+    },
     {
      "date": "04/12",
      "fait": "DXY −0,22 % à 104,86 après l'emploi, 6e semaine de hausse. Dollar yen 160,64. Or +1,4 % à 3 785,94 $."
@@ -558,18 +633,26 @@
     {
      "titre": "TMGM · 03/12 : Stournaras juge une hausse de la BCE en décembre très probable",
      "url": "https://www.tmgm.com/en/analysis/market-insight/morning-brief-2026-12-02"
+    },
+    {
+     "titre": "The Library · Forex London Morning Update du 07/12",
+     "url": "https://thelibraryestate.com/forex-london-morning-update-ecb-hawks-add-pressure-as-yen-intervention-watch-keeps-dollar-in-check-dec-7-2026/"
+    },
+    {
+     "titre": "FXBrokerTrust · l'or recule, dollar ferme avant la Fed, 07/12",
+     "url": "https://www.fxbrokertrust.com/insights/gold-slips-as-firm-dollar-turns-focus-to-fed-meeting"
     }
    ]
   }
  ],
  "aVenir": [
   {
-   "d": "2026-12-09T00:00:00+01:00",
+   "d": "2026-12-09T20:00:00+01:00",
    "t": "Federal Funds Rate",
    "titreFr": "Décision de la Fed et projections",
    "c": "USD",
    "impact": "High",
-   "pourquoi": "La hausse de 0,25 pt est dans les prix ; les projections pour 2027 pourraient surprendre. Heure non lue sur la page de la Fed.",
+   "pourquoi": "La hausse de 0,25 pt est dans les prix ; les projections pour 2027 pourraient surprendre. Conférence de presse à 20h30.",
    "horizons": {
     "court": "Forte volatilité possible en fin de séance NY et à l'ouverture d'Asie.",
     "moyen": "Les projections pourraient fixer le ton des taux jusqu'en janvier.",
