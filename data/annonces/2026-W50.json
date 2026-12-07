@@ -1,0 +1,1512 @@
+{
+ "v": 1,
+ "semaine": "2026-W50",
+ "majA": "2026-12-07T14:45:13+01:00",
+ "note": "Mise à jour du 07/12 vers 14h50. Aucun chiffre réel lu cette semaine : le discours de Bailey (10h15) et celui de de Cos (14h30) n'apparaissent pas dans le flux FinancialJuice lu à 14h41, et le crédit à la consommation sort à 21h00. Prévisions du CPI : Kalshi, la Fed de Cleveland (04/12) et Continuum Economics (20/11) ne concordent pas, les trois sont affichées. Bénéfices attendus : Alpha Vantage et Nasdaq (StockTitan) ne concordent pas, les deux sont affichés. Heures des résultats non confirmées. Lululemon, Toll Brothers, Ciena, GameStop et Chewy sont écartés : poids trop faible sur tes indices. Oracle publie le 14/12. Hors flux : le financement de l'État américain expire vendredi à minuit heure de New York (FXStreet).",
+ "fiches": [
+  {
+   "t": "BOE Gov Bailey Speaks",
+   "c": "GBP",
+   "d": "2026-12-07T04:15:00-05:00",
+   "reel": "",
+   "pourquoi": "La Banque d'Angleterre décide la semaine prochaine. Le marché cherche dans ses mots si une hausse de décembre tient toujours.",
+   "horizons": {
+    "court": "La livre pourrait bouger le matin, puis l'effet s'effacerait avant ta session.",
+    "moyen": "Un ton dur pourrait préparer une hausse le 17/12, ce qui soutiendrait la livre face au dollar.",
+    "long": "Si l'Europe et le Royaume-Uni montaient leurs taux avec la Fed, le dollar aurait moins d'avance, ce qui pourrait aider un peu l'or."
+   },
+   "predictions": [],
+   "mesure": "Le chef de la BoE explique sa vision. Le marché cherche un signe pour la réunion de décembre.",
+   "contexte": "Le 18/11, après une inflation britannique à 3,6 % sur un an, les chances d'une hausse de la BoE en décembre étaient passées de 90 % à 80 % (FinancialJuice, dans ton rapport du 18/11). Je n'ai pas lu de chiffre plus récent. Ce matin à 8h26, la Lloyds annonçait des prix des maisons britanniques en baisse de 0,7 % sur un an (FinancialJuice).",
+   "ecart": "Repère de lecture : pas de chiffre. « Il faut encore monter » serait un ton dur. « On peut attendre » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BoE monterait encore ses taux en décembre.",
+    "marche": "La livre pourrait monter, donc le dollar reculer un peu. Effet faible sur le taux à 10 ans américain.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BoE pourrait faire une pause.",
+    "marche": "La livre pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "À 10h15, les marchés américains sont fermés : le mouvement peut s'effacer avant ta session.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux discours de Bailey.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President-Designate Hernandez de Cos Speaks",
+   "c": "EUR",
+   "d": "2026-12-07T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le futur chef de la BCE, en poste en février. Le marché veut savoir s'il serait plus dur que Lagarde, alors que l'inflation européenne est à 3,7 %.",
+   "horizons": {
+    "court": "L'euro pourrait bouger juste avant ta session. Effet faible sur tes indices.",
+    "moyen": "Un ton dur pourrait faire monter les paris sur une hausse de la BCE la semaine prochaine, donc l'euro.",
+    "long": "Il fixerait le cap de la BCE en 2027 : une BCE dure pourrait affaiblir le dollar sur des mois, ce qui aiderait l'or."
+   },
+   "predictions": [],
+   "mesure": "Le futur chef de la Banque centrale européenne (BCE) dit comment il voit l'inflation et les taux. Le marché cherche s'il sera plus dur ou plus souple que Lagarde.",
+   "contexte": "Nommé par les chefs d'État le 26/11, il prendrait ses fonctions le 08/02/2027, après le départ de Lagarde le 07/02. Il a déjà dit ne pas voir besoin d'une « réponse forte » à ce stade et juge la politique actuelle « appropriée » (investingLive). L'inflation de la zone euro est sortie à 3,7 % sur un an en novembre, sous-jacente à 2,4 % (FinancialJuice, dans ton rapport du 01/12). Ce matin à 11h50, Joachim Nagel (Bundesbank) a dit que les données depuis septembre ne montrent « aucune amélioration des prix » (FinancialJuice) : un ton dur dans la BCE.",
+   "ecart": "Repère de lecture : pas de chiffre. Parler de hausse rapide serait un ton dur. Répéter « approprié » et « réunion par réunion » serait un ton souple, comme avant.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait ses taux plus vite sous sa présidence.",
+    "marche": "L'euro pourrait monter. L'euro pèse lourd dans le dollar index (DXY) : le dollar pourrait donc reculer. Effet faible sur le 10 ans américain.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : il confirmerait son calme, sans urgence.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Il n'est pas encore en poste : le marché peut juger ses mots moins importants que ceux de Lagarde, et réagir très peu malgré l'impact High.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ses discours.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Consumer Credit m/m",
+   "c": "USD",
+   "d": "2026-12-07T15:00:00-05:00",
+   "explication": "Combien les ménages ont emprunté en un mois. Il sort après la clôture et bouge rarement le marché.",
+   "reel": ""
+  },
+  {
+   "t": "Cash Rate",
+   "c": "AUD",
+   "d": "2026-12-07T22:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
+   "horizons": {
+    "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
+    "moyen": "Une pause confirmerait que des banques centrales commencent à s'arrêter, ce qui pourrait calmer un peu les taux mondiaux.",
+    "long": "Si la pause durait et que l'Australie baissait ses taux en 2027, ce serait un signe que le cycle de hausses mondial touche sa fin."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux attendu : 4.85% (précédent 4.85%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Pause attendue : décembre « ne sera pas une réunion active »",
+     "titre": "CommBank · RBA pause increasingly likely after November's split vote",
+     "url": "https://www.commbank.com.au/articles/newsroom/2026/11/rba-rate-pause-split-vote-december-2026.html",
+     "date": "novembre 2026"
+    }
+   ],
+   "mesure": "La RBA fixe son taux directeur. La conférence de presse suit à 5h30.",
+   "contexte": "Taux à 4,85 % après une hausse de 0,25 point en novembre, la cinquième de 2026, votée à 6 contre 3 (CommBank). La CommBank juge que décembre « ne sera pas une réunion active ». FXStreet la voit en pause « pour longtemps », et le marché parie même sur deux baisses au 2e semestre 2027.",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une vraie surprise. Le ton du communiqué compte plus que la décision.",
+   "siFort": {
+    "pays": "Ton dur ou hausse surprise : l'inflation australienne inquiéterait encore.",
+    "marche": "Le dollar australien pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la RBA confirmerait la fin des hausses.",
+    "marche": "Le dollar australien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "RBA Rate Statement",
+   "c": "AUD",
+   "d": "2026-12-07T22:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
+   "horizons": {
+    "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
+    "moyen": "Une pause confirmerait que des banques centrales commencent à s'arrêter, ce qui pourrait calmer un peu les taux mondiaux.",
+    "long": "Si la pause durait et que l'Australie baissait ses taux en 2027, ce serait un signe que le cycle de hausses mondial touche sa fin."
+   },
+   "predictions": [],
+   "mesure": "La RBA fixe son taux directeur. La conférence de presse suit à 5h30.",
+   "contexte": "Taux à 4,85 % après une hausse de 0,25 point en novembre, la cinquième de 2026, votée à 6 contre 3 (CommBank). La CommBank juge que décembre « ne sera pas une réunion active ». FXStreet la voit en pause « pour longtemps », et le marché parie même sur deux baisses au 2e semestre 2027.",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une vraie surprise. Le ton du communiqué compte plus que la décision.",
+   "siFort": {
+    "pays": "Ton dur ou hausse surprise : l'inflation australienne inquiéterait encore.",
+    "marche": "Le dollar australien pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la RBA confirmerait la fin des hausses.",
+    "marche": "Le dollar australien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "RBA Press Conference",
+   "c": "AUD",
+   "d": "2026-12-07T23:30:00-05:00",
+   "reel": "",
+   "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
+   "horizons": {
+    "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
+    "moyen": "Une pause confirmerait que des banques centrales commencent à s'arrêter, ce qui pourrait calmer un peu les taux mondiaux.",
+    "long": "Si la pause durait et que l'Australie baissait ses taux en 2027, ce serait un signe que le cycle de hausses mondial touche sa fin."
+   },
+   "predictions": [],
+   "mesure": "La gouverneure de la RBA explique la décision et répond aux journalistes.",
+   "contexte": "Taux à 4,85 % après une hausse de 0,25 point en novembre, la cinquième de 2026, votée à 6 contre 3 (CommBank). La CommBank juge que décembre « ne sera pas une réunion active ». FXStreet la voit en pause « pour longtemps », et le marché parie même sur deux baisses au 2e semestre 2027.",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une vraie surprise. Le ton du communiqué compte plus que la décision.",
+   "siFort": {
+    "pays": "Ton dur ou hausse surprise : l'inflation australienne inquiéterait encore.",
+    "marche": "Le dollar australien pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la RBA confirmerait la fin des hausses.",
+    "marche": "Le dollar australien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "NFIB Small Business Index",
+   "c": "USD",
+   "d": "2026-12-08T06:00:00-05:00",
+   "explication": "Le moral des petites entreprises. Un signe sur l'emploi, mais il bouge rarement les indices.",
+   "reel": ""
+  },
+  {
+   "t": "ADP Weekly Employment Change",
+   "c": "USD",
+   "d": "2026-12-08T08:15:00-05:00",
+   "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
+   "reel": ""
+  },
+  {
+   "t": "ADP Weekly Employment Change",
+   "c": "USD",
+   "d": "2026-12-08T08:16:00-05:00",
+   "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
+   "reel": ""
+  },
+  {
+   "t": "Revised Nonfarm Productivity q/q",
+   "c": "USD",
+   "d": "2026-12-08T08:30:00-05:00",
+   "explication": "Ce que produit un salarié par heure, version revue. Une productivité forte calmerait un peu la peur d'inflation.",
+   "reel": ""
+  },
+  {
+   "t": "Revised Unit Labor Costs q/q",
+   "c": "USD",
+   "d": "2026-12-08T08:30:00-05:00",
+   "explication": "Le coût du travail par unité produite, version revue. S'il monte, il pourrait nourrir l'inflation.",
+   "reel": ""
+  },
+  {
+   "t": "Trade Balance",
+   "c": "USD",
+   "d": "2026-12-08T08:30:00-05:00",
+   "explication": "L'écart entre ce que les États-Unis vendent et achètent à l'étranger. Il bouge rarement les indices.",
+   "reel": ""
+  },
+  {
+   "t": "10-y Bond Auction",
+   "c": "USD",
+   "d": "2026-12-08T13:01:00-05:00",
+   "explication": "L'État vend du 10 ans aux enchères. Une demande faible pourrait faire monter le taux à 10 ans et peser sur la tech.",
+   "reel": ""
+  },
+  {
+   "t": "API Weekly Statistical Bulletin",
+   "c": "USD",
+   "d": "2026-12-08T16:30:00-05:00",
+   "explication": "Stocks de pétrole selon l'industrie, la veille du chiffre officiel. Effet surtout sur le pétrole.",
+   "reel": ""
+  },
+  {
+   "t": "Official Cash Rate",
+   "c": "NZD",
+   "d": "2026-12-08T20:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
+   "horizons": {
+    "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
+    "moyen": "Une hausse « souple » pourrait être lue comme la fin du cycle et calmer un peu les taux mondiaux.",
+    "long": "Effet surtout local. Il dirait si les petites banques centrales suivent encore la Fed vers le haut."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux attendu : 3.00% (précédent 2.75%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Troisième hausse de 2026 attendue, à 3,00 %",
+     "titre": "FXStreet · Week ahead: five central banks decide but US CPI might steal the show",
+     "url": "https://www.fxstreet.com/analysis/week-ahead-five-central-banks-decide-but-us-cpi-might-steal-the-show-202612041203",
+     "date": "04/12/2026"
+    }
+   ],
+   "mesure": "La RBNZ fixe son taux et publie ses prévisions. Conférence de presse à 3h00.",
+   "contexte": "Le marché attend une troisième hausse en 2026, à 3,00 % (FXStreet). FXStreet évoque une « hausse souple » possible si le vote n'est pas unanime.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause, d'une hausse de 0,50 point, ou d'un vote partagé.",
+   "siFort": {
+    "pays": "Hausse avec un message de hausses à venir : l'inflation inquiéterait.",
+    "marche": "Le dollar néo-zélandais pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Hausse « souple » (vote partagé, fin des hausses en vue).",
+    "marche": "Le dollar néo-zélandais pourrait baisser malgré la hausse.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "RBNZ Monetary Policy Statement",
+   "c": "NZD",
+   "d": "2026-12-08T20:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
+   "horizons": {
+    "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
+    "moyen": "Une hausse « souple » pourrait être lue comme la fin du cycle et calmer un peu les taux mondiaux.",
+    "long": "Effet surtout local. Il dirait si les petites banques centrales suivent encore la Fed vers le haut."
+   },
+   "predictions": [],
+   "mesure": "La RBNZ fixe son taux et publie ses prévisions. Conférence de presse à 3h00.",
+   "contexte": "Le marché attend une troisième hausse en 2026, à 3,00 % (FXStreet). FXStreet évoque une « hausse souple » possible si le vote n'est pas unanime.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause, d'une hausse de 0,50 point, ou d'un vote partagé.",
+   "siFort": {
+    "pays": "Hausse avec un message de hausses à venir : l'inflation inquiéterait.",
+    "marche": "Le dollar néo-zélandais pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Hausse « souple » (vote partagé, fin des hausses en vue).",
+    "marche": "Le dollar néo-zélandais pourrait baisser malgré la hausse.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "RBNZ Rate Statement",
+   "c": "NZD",
+   "d": "2026-12-08T20:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
+   "horizons": {
+    "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
+    "moyen": "Une hausse « souple » pourrait être lue comme la fin du cycle et calmer un peu les taux mondiaux.",
+    "long": "Effet surtout local. Il dirait si les petites banques centrales suivent encore la Fed vers le haut."
+   },
+   "predictions": [],
+   "mesure": "La RBNZ fixe son taux et publie ses prévisions. Conférence de presse à 3h00.",
+   "contexte": "Le marché attend une troisième hausse en 2026, à 3,00 % (FXStreet). FXStreet évoque une « hausse souple » possible si le vote n'est pas unanime.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause, d'une hausse de 0,50 point, ou d'un vote partagé.",
+   "siFort": {
+    "pays": "Hausse avec un message de hausses à venir : l'inflation inquiéterait.",
+    "marche": "Le dollar néo-zélandais pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Hausse « souple » (vote partagé, fin des hausses en vue).",
+    "marche": "Le dollar néo-zélandais pourrait baisser malgré la hausse.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "RBNZ Press Conference",
+   "c": "NZD",
+   "d": "2026-12-08T21:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
+   "horizons": {
+    "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
+    "moyen": "Une hausse « souple » pourrait être lue comme la fin du cycle et calmer un peu les taux mondiaux.",
+    "long": "Effet surtout local. Il dirait si les petites banques centrales suivent encore la Fed vers le haut."
+   },
+   "predictions": [],
+   "mesure": "Le chef de la RBNZ explique la décision, pendant ta session Asie.",
+   "contexte": "Le marché attend une troisième hausse en 2026, à 3,00 % (FXStreet). FXStreet évoque une « hausse souple » possible si le vote n'est pas unanime.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause, d'une hausse de 0,50 point, ou d'un vote partagé.",
+   "siFort": {
+    "pays": "Hausse avec un message de hausses à venir : l'inflation inquiéterait.",
+    "marche": "Le dollar néo-zélandais pourrait monter. Effet faible sur le 10 ans américain et le dollar.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Hausse « souple » (vote partagé, fin des hausses en vue).",
+    "marche": "Le dollar néo-zélandais pourrait baisser malgré la hausse.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "ECB President Lagarde Speaks",
+   "c": "EUR",
+   "d": "2026-12-09T04:10:00-05:00",
+   "reel": "",
+   "pourquoi": "La BCE décide la semaine prochaine, et une hausse est jugée possible. Ses mots le matin de la Fed pourraient donner le ton à l'euro.",
+   "horizons": {
+    "court": "L'euro pourrait bouger le matin. Le jour de la Fed, l'effet serait vite oublié.",
+    "moyen": "Un ton dur pourrait faire monter l'euro avant la réunion de la BCE, donc baisser un peu le dollar.",
+    "long": "Elle part en février : son message compterait surtout pour la transition avec de Cos."
+   },
+   "predictions": [],
+   "mesure": "La présidente de la BCE parle, une semaine avant la réunion de décembre.",
+   "contexte": "Inflation de la zone euro à 3,7 % sur un an en novembre, sous la prévision de 3,8 %, sous-jacente à 2,4 % pour 2,6 % attendus (FinancialJuice, dans ton rapport du 01/12). Le 18/11, Vujcic (BCE) jugeait une hausse en décembre « très probable » (ton rapport du 18/11).",
+   "ecart": "Repère de lecture : pas de chiffre. Confirmer une hausse en décembre serait un ton dur. Insister sur l'inflation plus basse de novembre serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la BCE monterait ses taux en décembre.",
+    "marche": "L'euro pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait monter un peu si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la BCE pourrait attendre.",
+    "marche": "L'euro pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Pourrait baisser un peu si le dollar monte."
+    }
+   },
+   "piege": "Le jour de la Fed, le marché attend 20h00 : un discours le matin peut être vite oublié.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux discours de Lagarde.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "BOC Rate Statement",
+   "c": "CAD",
+   "d": "2026-12-09T09:45:00-05:00",
+   "reel": "",
+   "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
+   "horizons": {
+    "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
+    "moyen": "Une hausse dure pourrait renforcer l'idée que les banques centrales ne sont pas prêtes à s'arrêter, ce qui pèserait sur les taux longs.",
+    "long": "Le Canada et les États-Unis sont liés : des taux hauts des deux côtés pourraient freiner la croissance nord-américaine en 2027."
+   },
+   "predictions": [],
+   "mesure": "La BoC fixe son taux. Conférence de presse à 16h30.",
+   "contexte": "Le flux attend 2,75 % contre 2,50 %. Selon FXStreet, les investisseurs attendent une nouvelle hausse en décembre, après une hausse de 0,25 point en octobre, avec une inflation canadienne au-dessus de 3,0 %.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause ou d'un message sur la suite.",
+   "siFort": {
+    "pays": "Hausse avec d'autres hausses en vue.",
+    "marche": "Le dollar canadien pourrait monter. Effet faible sur le 10 ans américain et le dollar index.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause surprise, ou hausse avec un message de fin du cycle.",
+    "marche": "Le dollar canadien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "À 15h45, l'ouverture de New York est encore récente : le mouvement de tes indices viendra surtout de l'ouverture, pas du Canada.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BoC.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Overnight Rate",
+   "c": "CAD",
+   "d": "2026-12-09T09:45:00-05:00",
+   "reel": "",
+   "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
+   "horizons": {
+    "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
+    "moyen": "Une hausse dure pourrait renforcer l'idée que les banques centrales ne sont pas prêtes à s'arrêter, ce qui pèserait sur les taux longs.",
+    "long": "Le Canada et les États-Unis sont liés : des taux hauts des deux côtés pourraient freiner la croissance nord-américaine en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux attendu : 2.75% (précédent 2.50%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Nouvelle hausse attendue après celle d'octobre",
+     "titre": "FXStreet · Week ahead: five central banks decide but US CPI might steal the show",
+     "url": "https://www.fxstreet.com/analysis/week-ahead-five-central-banks-decide-but-us-cpi-might-steal-the-show-202612041203",
+     "date": "04/12/2026"
+    }
+   ],
+   "mesure": "La BoC fixe son taux. Conférence de presse à 16h30.",
+   "contexte": "Le flux attend 2,75 % contre 2,50 %. Selon FXStreet, les investisseurs attendent une nouvelle hausse en décembre, après une hausse de 0,25 point en octobre, avec une inflation canadienne au-dessus de 3,0 %.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause ou d'un message sur la suite.",
+   "siFort": {
+    "pays": "Hausse avec d'autres hausses en vue.",
+    "marche": "Le dollar canadien pourrait monter. Effet faible sur le 10 ans américain et le dollar index.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause surprise, ou hausse avec un message de fin du cycle.",
+    "marche": "Le dollar canadien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "À 15h45, l'ouverture de New York est encore récente : le mouvement de tes indices viendra surtout de l'ouverture, pas du Canada.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BoC.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Existing Home Sales",
+   "c": "USD",
+   "d": "2026-12-09T10:00:00-05:00",
+   "explication": "Ventes de logements anciens, pendant ta session. Le jour de la Fed, elles bougeraient peu le marché.",
+   "reel": ""
+  },
+  {
+   "t": "Final Wholesale Inventories m/m",
+   "c": "USD",
+   "d": "2026-12-09T10:00:00-05:00",
+   "explication": "Stocks des grossistes, chiffre final. Il bouge rarement le marché.",
+   "reel": ""
+  },
+  {
+   "t": "BOC Press Conference",
+   "c": "CAD",
+   "d": "2026-12-09T10:30:00-05:00",
+   "reel": "",
+   "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
+   "horizons": {
+    "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
+    "moyen": "Une hausse dure pourrait renforcer l'idée que les banques centrales ne sont pas prêtes à s'arrêter, ce qui pèserait sur les taux longs.",
+    "long": "Le Canada et les États-Unis sont liés : des taux hauts des deux côtés pourraient freiner la croissance nord-américaine en 2027."
+   },
+   "predictions": [],
+   "mesure": "Le gouverneur de la Banque du Canada explique la décision, pendant ta session.",
+   "contexte": "Le flux attend 2,75 % contre 2,50 %. Selon FXStreet, les investisseurs attendent une nouvelle hausse en décembre, après une hausse de 0,25 point en octobre, avec une inflation canadienne au-dessus de 3,0 %.",
+   "ecart": "Repère de lecture : la hausse est attendue. La surprise viendrait d'une pause ou d'un message sur la suite.",
+   "siFort": {
+    "pays": "Hausse avec d'autres hausses en vue.",
+    "marche": "Le dollar canadien pourrait monter. Effet faible sur le 10 ans américain et le dollar index.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause surprise, ou hausse avec un message de fin du cycle.",
+    "marche": "Le dollar canadien pourrait baisser. Effet faible sur tes actifs.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "À 15h45, l'ouverture de New York est encore récente : le mouvement de tes indices viendra surtout de l'ouverture, pas du Canada.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BoC.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Crude Oil Inventories",
+   "c": "USD",
+   "d": "2026-12-09T10:30:00-05:00",
+   "explication": "Stocks officiels de pétrole, pendant ta session. Avec Ormuz sous tension, le pétrole compte plus : il touche l'inflation et l'or.",
+   "reel": ""
+  },
+  {
+   "t": "Federal Funds Rate",
+   "c": "USD",
+   "d": "2026-12-09T14:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
+   "horizons": {
+    "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
+    "moyen": "Plus de deux hausses prévues en 2027 pourraient garder le 10 ans au-dessus de 5 % et peser sur la tech pendant des semaines.",
+    "long": "Des taux hauts plus longtemps pourraient ralentir l'emploi et les bénéfices en 2027. Un signal de pause pourrait au contraire relancer les indices."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux haut attendu : 4.25% (précédent 4.00%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Hausse de 0,25 point vue à 96,9 %, de 0,50 point à 3,1 %",
+     "titre": "CME FedWatch, cité par Fox Business · US economy unexpectedly shed 6,000 jobs in November",
+     "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Hausse de 0,25 point vue à 98 %",
+     "titre": "CME FedWatch, cité par 24/7 Wall St.",
+     "url": "https://247wallst.com/cards/the-rate-debate-has-flipped-mold-frames-december-as-a-hike-podcast-episode-01m8f2qge2601b7d44j1bvsqmq",
+     "date": "27/11/2026"
+    },
+    {
+     "valeur": "Les 93 économistes du sondage Reuters attendent 0,25 point",
+     "titre": "The Boston Report · Fed Expected to Raise Rates a Quarter Point Wednesday",
+     "url": "https://thebostonreport.com/2026/12/06/fed-rate-hike-expected-december-9-2026-warsh",
+     "date": "06/12/2026"
+    }
+   ],
+   "mesure": "La Fed (FOMC) fixe sa fourchette de taux. Elle publie aussi ses projections : chaque membre place un point pour le taux qu'il prévoit (dot plot).",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
+   "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
+   "siFort": {
+    "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : 0,25 point avec une ou zéro hausse prévue en 2027. La Fed tiendrait compte des −6 000 emplois.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
+   "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "FOMC Economic Projections",
+   "c": "USD",
+   "d": "2026-12-09T14:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
+   "horizons": {
+    "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
+    "moyen": "Plus de deux hausses prévues en 2027 pourraient garder le 10 ans au-dessus de 5 % et peser sur la tech pendant des semaines.",
+    "long": "Des taux hauts plus longtemps pourraient ralentir l'emploi et les bénéfices en 2027. Un signal de pause pourrait au contraire relancer les indices."
+   },
+   "predictions": [
+    {
+     "valeur": "Le marché parie deux hausses en 2027, contre zéro dans les projections de septembre",
+     "titre": "The Boston Report · Fed Expected to Raise Rates a Quarter Point Wednesday",
+     "url": "https://thebostonreport.com/2026/12/06/fed-rate-hike-expected-december-9-2026-warsh",
+     "date": "06/12/2026"
+    }
+   ],
+   "mesure": "Les prévisions des membres de la Fed : croissance, chômage, inflation, et le taux prévu pour chaque année (dot plot).",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
+   "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
+   "siFort": {
+    "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : 0,25 point avec une ou zéro hausse prévue en 2027. La Fed tiendrait compte des −6 000 emplois.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
+   "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "FOMC Statement",
+   "c": "USD",
+   "d": "2026-12-09T14:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
+   "horizons": {
+    "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
+    "moyen": "Plus de deux hausses prévues en 2027 pourraient garder le 10 ans au-dessus de 5 % et peser sur la tech pendant des semaines.",
+    "long": "Des taux hauts plus longtemps pourraient ralentir l'emploi et les bénéfices en 2027. Un signal de pause pourrait au contraire relancer les indices."
+   },
+   "predictions": [],
+   "mesure": "Le communiqué de la Fed : la décision et les mots choisis pour la suite.",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
+   "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
+   "siFort": {
+    "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : 0,25 point avec une ou zéro hausse prévue en 2027. La Fed tiendrait compte des −6 000 emplois.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
+   "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "FOMC Press Conference",
+   "c": "USD",
+   "d": "2026-12-09T14:30:00-05:00",
+   "reel": "",
+   "pourquoi": "Kevin Warsh explique la décision et parle de 2027. Après un mauvais chiffre de l'emploi, ses mots sur une pause possible pourraient compter plus que la hausse elle-même.",
+   "horizons": {
+    "court": "Ses réponses pourraient effacer ou amplifier le mouvement de 20h00, après ta session. La réaction se verrait en Asie et jeudi.",
+    "moyen": "S'il parlait de hausses quoi qu'il arrive à l'emploi, le 10 ans et le dollar pourraient rester hauts pendant des semaines.",
+    "long": "Il est nouveau à la tête de la Fed : sa façon de peser emploi contre inflation fixerait le cap des taux en 2027."
+   },
+   "predictions": [],
+   "mesure": "Le président de la Fed répond aux journalistes pendant environ une heure.",
+   "contexte": "Waller a dit en novembre qu'une hausse allant jusqu'à 0,50 point pourrait être nécessaire (Boston Report). Le 17/11, Warsh a surtout parlé de l'IA, qui pourrait supprimer des emplois (CappNotes, dans ton rapport du 17/11). Le rapport sur l'emploi a montré −6 000 emplois en novembre (Fox Business).",
+   "ecart": "Repère de lecture : pas de chiffre. « D'autres hausses seront nécessaires » serait un ton dur. « Nous regarderons l'emploi de près » ou « pas de trajectoire fixée » serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : la Fed continuerait de monter en 2027 quoi qu'il arrive à l'emploi.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : la Fed laisserait la porte ouverte à une pause.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Une phrase peut faire bouger le marché en quelques secondes puis s'effacer. Et le CPI sort le lendemain à 14h30 : le marché peut attendre ce chiffre avant de choisir sa direction.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à une conférence de Warsh.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "SNB Monetary Policy Assessment",
+   "c": "CHF",
+   "d": "2026-12-10T03:30:00-05:00",
+   "reel": "",
+   "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
+   "horizons": {
+    "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
+    "moyen": "Une pause longue garderait le franc assez faible face aux autres monnaies qui montent leurs taux.",
+    "long": "Si la Suisse restait à 0 % pendant que les autres montent, l'écart de taux pourrait peser sur le franc en 2027."
+   },
+   "predictions": [],
+   "mesure": "La BNS fixe son taux. Conférence de presse à 10h00.",
+   "contexte": "Le marché donne 24 % de chances à une hausse de 0,25 point. L'inflation suisse est à 1,5 % en octobre et 1,4 % en novembre (FXStreet).",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une surprise.",
+   "siFort": {
+    "pays": "Hausse surprise : la BNS suivrait la vague mondiale de hausses.",
+    "marche": "Le franc suisse pourrait monter, donc le dollar baisser face au franc.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible, un peu à la hausse si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause avec un ton calme, inflation basse.",
+    "marche": "Le franc suisse pourrait baisser un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "SNB Policy Rate",
+   "c": "CHF",
+   "d": "2026-12-10T03:30:00-05:00",
+   "reel": "",
+   "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
+   "horizons": {
+    "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
+    "moyen": "Une pause longue garderait le franc assez faible face aux autres monnaies qui montent leurs taux.",
+    "long": "Si la Suisse restait à 0 % pendant que les autres montent, l'écart de taux pourrait peser sur le franc en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux attendu : 0.00% (précédent 0.00%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "28 économistes sur 29 attendent 0 % ; 16 sur 28 voient 0 % jusqu'à fin 2027",
+     "titre": "FinancialJuice · sondage sur la BNS (flux RSS, 12h54)",
+     "url": "https://www.financialjuice.com/feed.ashx?xy=rss",
+     "date": "07/12/2026"
+    }
+   ],
+   "mesure": "La BNS fixe son taux. Conférence de presse à 10h00.",
+   "contexte": "Le marché donne 24 % de chances à une hausse de 0,25 point. L'inflation suisse est à 1,5 % en octobre et 1,4 % en novembre (FXStreet).",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une surprise.",
+   "siFort": {
+    "pays": "Hausse surprise : la BNS suivrait la vague mondiale de hausses.",
+    "marche": "Le franc suisse pourrait monter, donc le dollar baisser face au franc.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible, un peu à la hausse si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause avec un ton calme, inflation basse.",
+    "marche": "Le franc suisse pourrait baisser un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "SNB Press Conference",
+   "c": "CHF",
+   "d": "2026-12-10T04:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
+   "horizons": {
+    "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
+    "moyen": "Une pause longue garderait le franc assez faible face aux autres monnaies qui montent leurs taux.",
+    "long": "Si la Suisse restait à 0 % pendant que les autres montent, l'écart de taux pourrait peser sur le franc en 2027."
+   },
+   "predictions": [],
+   "mesure": "Le chef de la BNS explique la décision et parle du franc.",
+   "contexte": "Le marché donne 24 % de chances à une hausse de 0,25 point. L'inflation suisse est à 1,5 % en octobre et 1,4 % en novembre (FXStreet).",
+   "ecart": "Repère de lecture : une pause est attendue. Une hausse serait une surprise.",
+   "siFort": {
+    "pays": "Hausse surprise : la BNS suivrait la vague mondiale de hausses.",
+    "marche": "Le franc suisse pourrait monter, donc le dollar baisser face au franc.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible, un peu à la hausse si le dollar recule."
+    }
+   },
+   "siFaible": {
+    "pays": "Pause avec un ton calme, inflation basse.",
+    "marche": "Le franc suisse pourrait baisser un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Core CPI m/m",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 0.2% (précédent 0.3%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "+0,2 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "+0,21 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "+0,3 % (0,28 % avant arrondi)",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Core CPI y/y",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 2.9% (précédent 2.6%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "2,9 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "2,87 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "3,0 %",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid. Sur un an, l'écart entre sources va de 3,7 % à 3,9 % (total) et de 2,9 % à 3,0 % (sous-jacent) : un chiffre dans cette zone serait déjà attendu.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "CPI m/m",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : -0.1% (précédent 0.4%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "−0,1 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "−0,06 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "0,0 % (0,04 % avant arrondi)",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "CPI y/y",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 3.7% (précédent 3.7%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "3,7 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "3,73 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "3,9 %",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid. Sur un an, l'écart entre sources va de 3,7 % à 3,9 % (total) et de 2,9 % à 3,0 % (sous-jacent) : un chiffre dans cette zone serait déjà attendu.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Unemployment Claims",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "explication": "Inscriptions au chômage de la semaine, à la même minute que le CPI. Un bond compterait plus après les −6 000 emplois.",
+   "reel": ""
+  },
+  {
+   "t": "Natural Gas Storage",
+   "c": "USD",
+   "d": "2026-12-10T10:30:00-05:00",
+   "explication": "Stocks de gaz naturel, pendant ta session. Effet faible sur tes actifs.",
+   "reel": ""
+  },
+  {
+   "t": "30-y Bond Auction",
+   "c": "USD",
+   "d": "2026-12-10T13:01:00-05:00",
+   "explication": "L'État vend du 30 ans aux enchères. Une demande faible pourrait faire monter les taux longs.",
+   "reel": ""
+  },
+  {
+   "t": "Federal Budget Balance",
+   "c": "USD",
+   "d": "2026-12-10T14:00:00-05:00",
+   "explication": "Le déficit de l'État sur le mois. Il bouge rarement le marché, sauf surprise forte.",
+   "reel": ""
+  },
+  {
+   "t": "GDP m/m",
+   "c": "GBP",
+   "d": "2026-12-11T02:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La croissance britannique ralentit, juste avant la décision de la Banque d'Angleterre. Un chiffre faible pourrait faire douter d'une hausse.",
+   "horizons": {
+    "court": "La livre pourrait bouger à 8h00. Effet faible sur tes actifs à 15h30.",
+    "moyen": "Un chiffre négatif pourrait pousser la BoE vers une pause, donc faire baisser la livre et monter un peu le dollar.",
+    "long": "Un Royaume-Uni en panne serait un signe que les taux hauts commencent à casser la croissance en Europe."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 0.1% (précédent 0.2%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    }
+   ],
+   "mesure": "Croissance de l'économie britannique sur un mois.",
+   "contexte": "Prévision à 0,1 % après 0,2 % (flux). Je n'ai pas lu de tendance plus large dans une source ouverte. Le 18/11, une hausse de la BoE en décembre était vue à 80 % (FinancialJuice, dans ton rapport du 18/11).",
+   "ecart": "Repère de lecture : un écart de 0,2 point ou plus serait une vraie surprise.",
+   "siFort": {
+    "pays": "Croissance forte : la BoE pourrait monter ses taux sans crainte.",
+    "marche": "La livre pourrait monter, donc le dollar reculer un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "siFaible": {
+    "pays": "Croissance faible ou négative : la BoE pourrait hésiter.",
+    "marche": "La livre pourrait baisser, donc le dollar monter un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect et faible.",
+     "MES": "Effet indirect et faible.",
+     "MYM": "Effet indirect et faible.",
+     "MGC": "Effet faible."
+    }
+   },
+   "piege": "Six chiffres britanniques sortent à 8h00 ensemble : le mouvement mélange tout.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "FOMC Member Barkin Speaks",
+   "c": "USD",
+   "d": "2026-12-11T09:40:00-05:00",
+   "explication": "Un des premiers discours après la Fed, pendant ta session. Il pourrait préciser le message de Warsh.",
+   "reel": ""
+  },
+  {
+   "t": "FOMC Member Goolsbee Speaks",
+   "c": "USD",
+   "d": "2026-12-11T09:40:00-05:00",
+   "explication": "Un des premiers discours après la Fed, pendant ta session. Il est plutôt prudent sur les hausses.",
+   "reel": ""
+  },
+  {
+   "t": "FOMC Member Waller Speaks",
+   "c": "USD",
+   "d": "2026-12-11T14:00:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est un des premiers discours après la réunion. Waller est l'un des plus durs de la Fed et a déjà fait chuter le Nasdaq cet automne.",
+   "horizons": {
+    "court": "Effet possible vendredi soir, après ta session, et à l'ouverture de lundi.",
+    "moyen": "S'il parlait d'une hausse de 0,50 point en janvier, les paris sur 2027 pourraient monter et peser sur MNQ.",
+    "long": "Ses mots montreraient si l'aile dure de la Fed garde la main en 2027."
+   },
+   "predictions": [],
+   "mesure": "Un gouverneur de la Fed, très écouté, parle deux jours après la réunion.",
+   "contexte": "Le 10/11, il a dit qu'une hausse de 0,50 point devrait être envisagée si le sous-jacent est vers 0,3 % (Admirals, dans ton dossier S47). En novembre, il a parlé d'une hausse allant jusqu'à 0,50 point (Boston Report).",
+   "ecart": "Repère de lecture : pas de chiffre. Redire « 0,50 point » serait un ton dur. Accepter un rythme de 0,25 point serait un ton souple.",
+   "siFort": {
+    "pays": "Ton dur : il pousserait pour des hausses plus fortes en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : il se rangerait derrière le rythme de la Fed.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser un peu.",
+    "actifs": {
+     "MNQ": "Pourrait monter un peu.",
+     "MES": "Pourrait monter un peu.",
+     "MYM": "Pourrait monter un peu.",
+     "MGC": "Pourrait monter un peu."
+    }
+   },
+   "piege": "Le financement de l'État expire le soir même : une nouvelle sur un blocage (shutdown) peut écraser le discours.",
+   "fiabilite": "Réaction vérifiée : le 20/11, son ton dur (0,50 point en décembre ou hausses fortes en 2027) a été vu comme un moteur de la chute, Nasdaq −5,28 %, avec aussi Nvidia −14 % (Bloomberg via Swissinfo, Motley Fool, ton rapport du 23/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "FOMC Member Cook Speaks",
+   "c": "USD",
+   "d": "2026-12-11T14:15:00-05:00",
+   "explication": "Elle a voté pour une hausse en octobre. Elle parle après ta session.",
+   "reel": ""
+  }
+ ],
+ "entreprises": [
+  {
+   "nom": "Synopsys",
+   "ticker": "SNPS",
+   "d": "2026-12-08T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "4,13 $ par action (moyenne de 17 analystes) ; Nasdaq attend 3,09 $ (StockTitan) : les sources ne concordent pas",
+   "caAttendu": "2,56 milliards de dollars (moyenne de 16 analystes)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES) ; StockTitan · Earnings Calendar for the Week of December 7, 2026 (date)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Synopsys fait les logiciels qui dessinent les puces : une bonne prévision pourrait soutenir MNQ la nuit. Effet faible sur MYM.",
+   "reel": "",
+   "reaction": ""
+  },
+  {
+   "nom": "Broadcom",
+   "ticker": "AVGO",
+   "d": "2026-12-09T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "3,83 $ par action (moyenne de 40 analystes) ; Nasdaq attend 3,45 $ (StockTitan) : les sources ne concordent pas",
+   "caAttendu": "34,89 milliards de dollars (moyenne de 38 analystes) ; l'entreprise avait guidé environ 34,8 milliards (StockTitan)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES) ; StockTitan · Earnings Calendar for the Week of December 7, 2026 (date)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Broadcom est un des plus gros poids du Nasdaq 100 et des puces pour l'IA : sa prévision pourrait faire bouger MNQ la nuit, deux heures après la Fed. Après la chute des puces vendredi, l'effet pourrait être fort dans un sens ou l'autre.",
+   "reel": "",
+   "reaction": ""
+  },
+  {
+   "nom": "Adobe",
+   "ticker": "ADBE",
+   "d": "2026-12-09T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "6,33 $ par action (moyenne de 29 analystes) ; Nasdaq attend 5,11 $ (StockTitan) : les sources ne concordent pas",
+   "caAttendu": "6,83 milliards de dollars (moyenne de 27 analystes) ; l'entreprise avait guidé 6,80 à 6,85 milliards (StockTitan)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES) ; StockTitan · Earnings Calendar for the Week of December 7, 2026 (date)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Adobe pèse dans le Nasdaq 100 : une prévision faible raviverait la peur que l'IA remplace le logiciel, comme Salesforce le 02/12. Effet surtout sur MNQ, mêlé à la Fed.",
+   "reel": "",
+   "reaction": ""
+  },
+  {
+   "nom": "Costco",
+   "ticker": "COST",
+   "d": "2026-12-10T22:05:00+01:00",
+   "moment": "après la clôture (heure approximative)",
+   "beneficeAttendu": "4,93 $ par action (moyenne de 27 analystes) ; Nasdaq attend 4,89 $ (StockTitan)",
+   "caAttendu": "74,66 milliards de dollars (moyenne de 28 analystes)",
+   "source": {
+    "titre": "Alpha Vantage, estimations des analystes (EARNINGS_ESTIMATES) ; StockTitan · Earnings Calendar for the Week of December 7, 2026 (date)",
+    "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
+   },
+   "impactIndices": "Costco est dans le Nasdaq 100 : ses ventes donneraient un signe sur la consommation. Effet probablement modéré sur MNQ et MES la nuit.",
+   "reel": "",
+   "reaction": ""
+  }
+ ]
+}
