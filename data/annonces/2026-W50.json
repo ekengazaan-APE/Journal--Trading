@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W50",
- "majA": "2026-12-07T14:45:13+01:00",
- "note": "Mise à jour du 07/12 vers 14h50. Aucun chiffre réel lu cette semaine : le discours de Bailey (10h15) et celui de de Cos (14h30) n'apparaissent pas dans le flux FinancialJuice lu à 14h41, et le crédit à la consommation sort à 21h00. Prévisions du CPI : Kalshi, la Fed de Cleveland (04/12) et Continuum Economics (20/11) ne concordent pas, les trois sont affichées. Bénéfices attendus : Alpha Vantage et Nasdaq (StockTitan) ne concordent pas, les deux sont affichés. Heures des résultats non confirmées. Lululemon, Toll Brothers, Ciena, GameStop et Chewy sont écartés : poids trop faible sur tes indices. Oracle publie le 14/12. Hors flux : le financement de l'État américain expire vendredi à minuit heure de New York (FXStreet).",
+ "majA": "2026-12-08T14:42:57+01:00",
+ "note": "Mise à jour du 08/12 vers 14h50. Chiffres réels lus dans FinancialJuice (flux lu à 14h41) : NFIB 95.2, ADP hebdo 9K, productivité 4.9 %, coûts salariaux -2 %, balance commerciale -120.3B. Crédit à la consommation d'octobre : +1,4 % en rythme annuel selon la Fed (G.19 du 07/12) ; le montant en milliards est calculé à partir des encours, pas publié tel quel. RBA : taux maintenu à 4,85 %, déduit des propos de Bullock (« le conseil n'a étudié que le maintien ») et confirmé par Canstar. Discours de Bailey et de Hernandez de Cos (07/12) : toujours aucun propos lu dans une source ouverte. Hors calendrier, ce matin : Lane (BCE) juge qu'une hausse en décembre serait « proportionnée », ce qui pèse sur la fiche Lagarde de demain ; un pétrolier a pris feu à l'est d'Ormuz après une mine, et le Qatar accuse l'Iran d'avoir attaqué un méthanier (FinancialJuice), ce qui pourrait soutenir le pétrole et l'or. Prévisions FOMC, CPI et résultats d'entreprises : reprises de la mise à jour du 07/12, non revérifiées aujourd'hui. Oracle publie le 14/12. Le financement de l'État américain expire vendredi à minuit heure de New York (FXStreet, 07/12).",
  "fiches": [
   {
    "t": "BOE Gov Bailey Speaks",
@@ -95,13 +95,13 @@
    "c": "USD",
    "d": "2026-12-07T15:00:00-05:00",
    "explication": "Combien les ménages ont emprunté en un mois. Il sort après la clôture et bouge rarement le marché.",
-   "reel": ""
+   "reel": "Hausse de 1,4 % en rythme annuel en octobre (Fed, G.19, 07/12). Soit environ +6,2 milliards de dollars, calculé sur les encours publiés."
   },
   {
    "t": "Cash Rate",
    "c": "AUD",
    "d": "2026-12-07T22:30:00-05:00",
-   "reel": "",
+   "reel": "4.85%, inchangé. Bullock : le conseil n'a étudié que le maintien (FinancialJuice). Canstar confirme 4,85 % le 08/12.",
    "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
    "horizons": {
     "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
@@ -147,17 +147,17 @@
    },
    "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
-   "reaction": "",
+   "reaction": "Réaction du dollar australien non chiffrée dans une source ouverte. Le classement des devises de FinancialJuice à 9h00 place l'AUD au milieu, sans mouvement net.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · RBA Governor Bullock: board only considered keeping rates unchanged today",
+    "url": "https://www.financialjuice.com/News/9884242/RBA-Governor-Bullock-board-only-considered-keeping-rates-unchanged-today.aspx?xy=rss"
    }
   },
   {
    "t": "RBA Rate Statement",
    "c": "AUD",
    "d": "2026-12-07T22:30:00-05:00",
-   "reel": "",
+   "reel": "Taux maintenu à 4,85 %. Bullock parle d'une « pause stable », ni dure ni souple (FinancialJuice).",
    "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
    "horizons": {
     "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
@@ -190,17 +190,17 @@
    },
    "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
-   "reaction": "",
+   "reaction": "Réaction du dollar australien non chiffrée dans une source ouverte. Le classement des devises de FinancialJuice à 9h00 place l'AUD au milieu, sans mouvement net.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · RBA Governor Bullock: board only considered keeping rates unchanged today",
+    "url": "https://www.financialjuice.com/News/9884242/RBA-Governor-Bullock-board-only-considered-keeping-rates-unchanged-today.aspx?xy=rss"
    }
   },
   {
    "t": "RBA Press Conference",
    "c": "AUD",
    "d": "2026-12-07T23:30:00-05:00",
-   "reel": "",
+   "reel": "Bullock : politique déjà restrictive, la récession n'est pas le scénario central, le chômage devrait monter, le pétrole inquiète. Pas d'indication sur la suite (FinancialJuice).",
    "pourquoi": "L'Australie a monté ses taux cinq fois en 2026. Une pause est attendue, mais le vote de novembre était partagé.",
    "horizons": {
     "court": "Le dollar australien pourrait bouger pendant la nuit. Effet faible sur tes indices à 15h30.",
@@ -233,10 +233,10 @@
    },
    "piege": "Le vote de novembre était partagé : si plusieurs membres votent encore pour une hausse, une « pause dure » peut faire monter le dollar australien malgré la pause.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBA.",
-   "reaction": "",
+   "reaction": "Réaction du dollar australien non chiffrée dans une source ouverte. Le classement des devises de FinancialJuice à 9h00 place l'AUD au milieu, sans mouvement net.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · RBA Governor Bullock: board only considered keeping rates unchanged today",
+    "url": "https://www.financialjuice.com/News/9884242/RBA-Governor-Bullock-board-only-considered-keeping-rates-unchanged-today.aspx?xy=rss"
    }
   },
   {
@@ -244,42 +244,42 @@
    "c": "USD",
    "d": "2026-12-08T06:00:00-05:00",
    "explication": "Le moral des petites entreprises. Un signe sur l'emploi, mais il bouge rarement les indices.",
-   "reel": ""
+   "reel": "95.2 (prévu 98.2, précédent 97.8), FinancialJuice"
   },
   {
    "t": "ADP Weekly Employment Change",
    "c": "USD",
    "d": "2026-12-08T08:15:00-05:00",
    "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
-   "reel": ""
+   "reel": "9K (précédent 21K), FinancialJuice"
   },
   {
    "t": "ADP Weekly Employment Change",
    "c": "USD",
    "d": "2026-12-08T08:16:00-05:00",
    "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
-   "reel": ""
+   "reel": "9K (précédent 21K), FinancialJuice"
   },
   {
    "t": "Revised Nonfarm Productivity q/q",
    "c": "USD",
    "d": "2026-12-08T08:30:00-05:00",
    "explication": "Ce que produit un salarié par heure, version revue. Une productivité forte calmerait un peu la peur d'inflation.",
-   "reel": ""
+   "reel": "4.9% (prévu 4.5%, précédent 3.6%), FinancialJuice"
   },
   {
    "t": "Revised Unit Labor Costs q/q",
    "c": "USD",
    "d": "2026-12-08T08:30:00-05:00",
    "explication": "Le coût du travail par unité produite, version revue. S'il monte, il pourrait nourrir l'inflation.",
-   "reel": ""
+   "reel": "-2% (prévu -1.45%, précédent -0.7%), FinancialJuice"
   },
   {
    "t": "Trade Balance",
    "c": "USD",
    "d": "2026-12-08T08:30:00-05:00",
    "explication": "L'écart entre ce que les États-Unis vendent et achètent à l'étranger. Il bouge rarement les indices.",
-   "reel": ""
+   "reel": "-120.3B (prévu -119.5B, précédent révisé -104.5B), FinancialJuice"
   },
   {
    "t": "10-y Bond Auction",
