@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W50",
- "majA": "2026-12-08T14:42:57+01:00",
- "note": "Mise à jour du 08/12 vers 14h50. Chiffres réels lus dans FinancialJuice (flux lu à 14h41) : NFIB 95.2, ADP hebdo 9K, productivité 4.9 %, coûts salariaux -2 %, balance commerciale -120.3B. Crédit à la consommation d'octobre : +1,4 % en rythme annuel selon la Fed (G.19 du 07/12) ; le montant en milliards est calculé à partir des encours, pas publié tel quel. RBA : taux maintenu à 4,85 %, déduit des propos de Bullock (« le conseil n'a étudié que le maintien ») et confirmé par Canstar. Discours de Bailey et de Hernandez de Cos (07/12) : toujours aucun propos lu dans une source ouverte. Hors calendrier, ce matin : Lane (BCE) juge qu'une hausse en décembre serait « proportionnée », ce qui pèse sur la fiche Lagarde de demain ; un pétrolier a pris feu à l'est d'Ormuz après une mine, et le Qatar accuse l'Iran d'avoir attaqué un méthanier (FinancialJuice), ce qui pourrait soutenir le pétrole et l'or. Prévisions FOMC, CPI et résultats d'entreprises : reprises de la mise à jour du 07/12, non revérifiées aujourd'hui. Oracle publie le 14/12. Le financement de l'État américain expire vendredi à minuit heure de New York (FXStreet, 07/12).",
+ "majA": "2026-12-09T14:48:19+01:00",
+ "note": "Mise à jour du 09/12 vers 14h55. Le flux FinancialJuice et les pages Yahoo Finance, Kiplinger et PreMarket Daily n'ont pas pu être ouverts aujourd'hui : chiffres repris de ton rapport du 09/12 (14h18). RBNZ : hausse à 3,00 %, vote unanime, sommet prévu relevé à 3,5 % (Business Recorder). Lagarde, Bessent, adjudication du 10 ans et API : aucun chiffre ni propos lu. Synopsys : 4,42 $ par action pour 4,13 $ attendus (Alpha Vantage). Horodatage des deux ADP aligné sur le flux (8h14 et 8h15). Hors calendrier : la Maison-Blanche a écrit aux membres de la Fed pour exiger des baisses ; Nvidia doit déposer son rapport trimestriel avant 23h30. Prévisions FOMC, CPI et des autres résultats : reprises des mises à jour précédentes, non revérifiées aujourd'hui.",
  "fiches": [
   {
    "t": "BOE Gov Bailey Speaks",
@@ -249,14 +249,14 @@
   {
    "t": "ADP Weekly Employment Change",
    "c": "USD",
-   "d": "2026-12-08T08:15:00-05:00",
+   "d": "2026-12-08T08:14:00-05:00",
    "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
    "reel": "9K (précédent 21K), FinancialJuice"
   },
   {
    "t": "ADP Weekly Employment Change",
    "c": "USD",
-   "d": "2026-12-08T08:16:00-05:00",
+   "d": "2026-12-08T08:15:00-05:00",
    "explication": "Une estimation des emplois créés chaque semaine par ADP. Après les −6 000 emplois de novembre, un chiffre faible pourrait compter un peu.",
    "reel": "9K (précédent 21K), FinancialJuice"
   },
@@ -282,6 +282,49 @@
    "reel": "-120.3B (prévu -119.5B, précédent révisé -104.5B), FinancialJuice"
   },
   {
+   "t": "Treasury Sec Bessent Speaks",
+   "c": "USD",
+   "d": "2026-12-08T09:30:00-05:00",
+   "reel": "Aucun propos lu dans une source ouverte.",
+   "pourquoi": "Le secrétaire au Trésor parle la veille de la Fed, avec un 10 ans au-dessus de 5 % et un financement de l'État qui expire vendredi. Ses mots sur la dette ou sur la Fed pourraient faire bouger les taux.",
+   "horizons": {
+    "court": "Le 10 ans et le dollar pourraient réagir pendant ta session si il parle de la Fed ou des émissions de dette.",
+    "moyen": "Une critique de la Fed pourrait nourrir le doute sur son indépendance, ce qui soutiendrait l'or.",
+    "long": "Effet surtout politique : il dirait comment le Trésor gère des taux longs élevés."
+   },
+   "predictions": [],
+   "mesure": "Discours du secrétaire au Trésor des États-Unis. Pas de chiffre.",
+   "contexte": "Taux à 10 ans à 5,03 % en clôture mardi (Eurasia Business News). Le financement de l'État expire vendredi à minuit heure de New York (FXStreet, 07/12). La Maison-Blanche fait pression sur la Fed pour des baisses (Yahoo Finance, d'après le New York Times).",
+   "ecart": "Repère de lecture : pas de chiffre. Un appel à des taux plus bas ou une critique de la Fed serait le signal à surveiller.",
+   "siFort": {
+    "pays": "Ton rassurant sur la dette et le financement de l'État.",
+    "marche": "Le 10 ans pourrait se détendre un peu.",
+    "actifs": {
+     "MNQ": "Effet indirect, sauf annonce forte.",
+     "MES": "Effet indirect, sauf annonce forte.",
+     "MYM": "Effet indirect, sauf annonce forte.",
+     "MGC": "Pourrait bouger si le dollar ou le 10 ans réagissent."
+    }
+   },
+   "siFaible": {
+    "pays": "Critique de la Fed ou inquiétude sur le financement.",
+    "marche": "Le 10 ans et l'or pourraient monter, le dollar hésiter.",
+    "actifs": {
+     "MNQ": "Effet indirect, sauf annonce forte.",
+     "MES": "Effet indirect, sauf annonce forte.",
+     "MYM": "Effet indirect, sauf annonce forte.",
+     "MGC": "Pourrait bouger si le dollar ou le 10 ans réagissent."
+    }
+   },
+   "piege": "La veille de la Fed, le marché attend la décision : un discours peut être vite oublié.",
+   "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux discours de Bessent.",
+   "reaction": "Pas de réaction lue dans une source ouverte.",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
    "t": "10-y Bond Auction",
    "c": "USD",
    "d": "2026-12-08T13:01:00-05:00",
@@ -299,7 +342,7 @@
    "t": "Official Cash Rate",
    "c": "NZD",
    "d": "2026-12-08T20:00:00-05:00",
-   "reel": "",
+   "reel": "3.00%, hausse de 0,25 point, vote unanime",
    "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
    "horizons": {
     "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
@@ -345,17 +388,17 @@
    },
    "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point votée à l'unanimité. La RBNZ relève son sommet prévu à 3,5 % (3,28 % avant) et dit que d'autres hausses seront « probablement nécessaires », mais graduelles. Le dollar néo-zélandais a pris 0,3 %, à 0,5430 $ (Business Recorder, d'après Reuters, repris dans ton rapport du 09/12).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Business Recorder (Reuters) · New Zealand central bank raises cash rate",
+    "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
    }
   },
   {
    "t": "RBNZ Monetary Policy Statement",
    "c": "NZD",
    "d": "2026-12-08T20:00:00-05:00",
-   "reel": "",
+   "reel": "Taux monté à 3,00 %. Sommet prévu relevé à 3,5 % (3,28 % avant).",
    "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
    "horizons": {
     "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
@@ -388,17 +431,17 @@
    },
    "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point votée à l'unanimité. La RBNZ relève son sommet prévu à 3,5 % (3,28 % avant) et dit que d'autres hausses seront « probablement nécessaires », mais graduelles. Le dollar néo-zélandais a pris 0,3 %, à 0,5430 $ (Business Recorder, d'après Reuters, repris dans ton rapport du 09/12).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Business Recorder (Reuters) · New Zealand central bank raises cash rate",
+    "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
    }
   },
   {
    "t": "RBNZ Rate Statement",
    "c": "NZD",
    "d": "2026-12-08T20:00:00-05:00",
-   "reel": "",
+   "reel": "Taux monté à 3,00 %. Sommet prévu relevé à 3,5 % (3,28 % avant).",
    "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
    "horizons": {
     "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
@@ -431,17 +474,17 @@
    },
    "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point votée à l'unanimité. La RBNZ relève son sommet prévu à 3,5 % (3,28 % avant) et dit que d'autres hausses seront « probablement nécessaires », mais graduelles. Le dollar néo-zélandais a pris 0,3 %, à 0,5430 $ (Business Recorder, d'après Reuters, repris dans ton rapport du 09/12).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Business Recorder (Reuters) · New Zealand central bank raises cash rate",
+    "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
    }
   },
   {
    "t": "RBNZ Press Conference",
    "c": "NZD",
    "d": "2026-12-08T21:00:00-05:00",
-   "reel": "",
+   "reel": "Pas de propos de la conférence lus dans une source ouverte. Le communiqué parle de hausses « probablement nécessaires », mais graduelles.",
    "pourquoi": "La Nouvelle-Zélande devrait monter son taux pour la troisième fois en 2026. Le marché regarde surtout si elle annonce la fin des hausses.",
    "horizons": {
     "court": "Le dollar néo-zélandais pourrait bouger pendant ta session Asie de mercredi.",
@@ -474,17 +517,17 @@
    },
    "piege": "Une hausse attendue peut faire baisser la monnaie si le ton annonce la fin du cycle : c'est le message qui compte, pas la décision.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la RBNZ.",
-   "reaction": "",
+   "reaction": "Dollar néo-zélandais +0,3 %, à 0,5430 $, sur l'ensemble de la décision (Business Recorder, d'après Reuters).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Business Recorder (Reuters) · New Zealand central bank raises cash rate",
+    "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
    }
   },
   {
    "t": "ECB President Lagarde Speaks",
    "c": "EUR",
    "d": "2026-12-09T04:10:00-05:00",
-   "reel": "",
+   "reel": "Aucun propos lu dans une source ouverte.",
    "pourquoi": "La BCE décide la semaine prochaine, et une hausse est jugée possible. Ses mots le matin de la Fed pourraient donner le ton à l'euro.",
    "horizons": {
     "court": "L'euro pourrait bouger le matin. Le jour de la Fed, l'effet serait vite oublié.",
@@ -493,7 +536,7 @@
    },
    "predictions": [],
    "mesure": "La présidente de la BCE parle, une semaine avant la réunion de décembre.",
-   "contexte": "Inflation de la zone euro à 3,7 % sur un an en novembre, sous la prévision de 3,8 %, sous-jacente à 2,4 % pour 2,6 % attendus (FinancialJuice, dans ton rapport du 01/12). Le 18/11, Vujcic (BCE) jugeait une hausse en décembre « très probable » (ton rapport du 18/11).",
+   "contexte": "Inflation de la zone euro à 3,7 % sur un an en novembre, sous la prévision de 3,8 %, sous-jacente à 2,4 % pour 2,6 % attendus (FinancialJuice, dans ton rapport du 01/12). Le 18/11, Vujcic (BCE) jugeait une hausse en décembre « très probable » (ton rapport du 18/11). Ce 09/12 : Nagel (Bundesbank) dit que la BCE « devra peut-être agir encore en décembre » (12h52), et un sondage montre que les 73 économistes interrogés attendent une hausse du taux de dépôt à 2,75 % (FinancialJuice, 13h17, repris dans ton rapport du 09/12).",
    "ecart": "Repère de lecture : pas de chiffre. Confirmer une hausse en décembre serait un ton dur. Insister sur l'inflation plus basse de novembre serait un ton souple.",
    "siFort": {
     "pays": "Ton dur : la BCE monterait ses taux en décembre.",
@@ -517,7 +560,7 @@
    },
    "piege": "Le jour de la Fed, le marché attend 20h00 : un discours le matin peut être vite oublié.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux discours de Lagarde.",
-   "reaction": "",
+   "reaction": "Pas de réaction propre à ce discours lue. Le ton dur de la BCE ce jour viendrait plutôt de Nagel et du sondage.",
    "sourceReaction": {
     "titre": "",
     "url": ""
@@ -687,74 +730,6 @@
    "reel": ""
   },
   {
-   "t": "Federal Funds Rate",
-   "c": "USD",
-   "d": "2026-12-09T14:00:00-05:00",
-   "reel": "",
-   "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
-   "horizons": {
-    "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
-    "moyen": "Plus de deux hausses prévues en 2027 pourraient garder le 10 ans au-dessus de 5 % et peser sur la tech pendant des semaines.",
-    "long": "Des taux hauts plus longtemps pourraient ralentir l'emploi et les bénéfices en 2027. Un signal de pause pourrait au contraire relancer les indices."
-   },
-   "predictions": [
-    {
-     "valeur": "Taux haut attendu : 4.25% (précédent 4.00%)",
-     "titre": "Calendrier ForexFactory (prévision du flux)",
-     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "Hausse de 0,25 point vue à 96,9 %, de 0,50 point à 3,1 %",
-     "titre": "CME FedWatch, cité par Fox Business · US economy unexpectedly shed 6,000 jobs in November",
-     "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "Hausse de 0,25 point vue à 98 %",
-     "titre": "CME FedWatch, cité par 24/7 Wall St.",
-     "url": "https://247wallst.com/cards/the-rate-debate-has-flipped-mold-frames-december-as-a-hike-podcast-episode-01m8f2qge2601b7d44j1bvsqmq",
-     "date": "27/11/2026"
-    },
-    {
-     "valeur": "Les 93 économistes du sondage Reuters attendent 0,25 point",
-     "titre": "The Boston Report · Fed Expected to Raise Rates a Quarter Point Wednesday",
-     "url": "https://thebostonreport.com/2026/12/06/fed-rate-hike-expected-december-9-2026-warsh",
-     "date": "06/12/2026"
-    }
-   ],
-   "mesure": "La Fed (FOMC) fixe sa fourchette de taux. Elle publie aussi ses projections : chaque membre place un point pour le taux qu'il prévoit (dot plot).",
-   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
-   "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
-   "siFort": {
-    "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
-    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
-    "actifs": {
-     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
-     "MES": "Pourrait baisser.",
-     "MYM": "Pourrait baisser moins que MNQ.",
-     "MGC": "Pourrait baisser si le dollar monte."
-    }
-   },
-   "siFaible": {
-    "pays": "Ton souple : 0,25 point avec une ou zéro hausse prévue en 2027. La Fed tiendrait compte des −6 000 emplois.",
-    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
-    "actifs": {
-     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
-     "MES": "Pourrait monter.",
-     "MYM": "Pourrait monter, moins que MNQ.",
-     "MGC": "Pourrait monter si le dollar recule."
-    }
-   },
-   "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
-   "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
-   "reaction": "",
-   "sourceReaction": {
-    "titre": "",
-    "url": ""
-   }
-  },
-  {
    "t": "FOMC Economic Projections",
    "c": "USD",
    "d": "2026-12-09T14:00:00-05:00",
@@ -774,7 +749,7 @@
     }
    ],
    "mesure": "Les prévisions des membres de la Fed : croissance, chômage, inflation, et le taux prévu pour chaque année (dot plot).",
-   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert). Mardi, une collaboratrice de Trump a écrit aux membres de la Fed pour exiger des baisses de taux (Yahoo Finance, d'après le New York Times).",
    "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
    "siFort": {
     "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
@@ -817,7 +792,75 @@
    },
    "predictions": [],
    "mesure": "Le communiqué de la Fed : la décision et les mots choisis pour la suite.",
-   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert).",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert). Mardi, une collaboratrice de Trump a écrit aux membres de la Fed pour exiger des baisses de taux (Yahoo Finance, d'après le New York Times).",
+   "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
+   "siFort": {
+    "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar monte."
+    }
+   },
+   "siFaible": {
+    "pays": "Ton souple : 0,25 point avec une ou zéro hausse prévue en 2027. La Fed tiendrait compte des −6 000 emplois.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
+   "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Federal Funds Rate",
+   "c": "USD",
+   "d": "2026-12-09T14:00:00-05:00",
+   "reel": "",
+   "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
+   "horizons": {
+    "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
+    "moyen": "Plus de deux hausses prévues en 2027 pourraient garder le 10 ans au-dessus de 5 % et peser sur la tech pendant des semaines.",
+    "long": "Des taux hauts plus longtemps pourraient ralentir l'emploi et les bénéfices en 2027. Un signal de pause pourrait au contraire relancer les indices."
+   },
+   "predictions": [
+    {
+     "valeur": "Taux haut attendu : 4.25% (précédent 4.00%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Hausse de 0,25 point vue à 96,9 %, de 0,50 point à 3,1 %",
+     "titre": "CME FedWatch, cité par Fox Business · US economy unexpectedly shed 6,000 jobs in November",
+     "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "Hausse de 0,25 point vue à 98 %",
+     "titre": "CME FedWatch, cité par 24/7 Wall St.",
+     "url": "https://247wallst.com/cards/the-rate-debate-has-flipped-mold-frames-december-as-a-hike-podcast-episode-01m8f2qge2601b7d44j1bvsqmq",
+     "date": "27/11/2026"
+    },
+    {
+     "valeur": "Les 93 économistes du sondage Reuters attendent 0,25 point",
+     "titre": "The Boston Report · Fed Expected to Raise Rates a Quarter Point Wednesday",
+     "url": "https://thebostonreport.com/2026/12/06/fed-rate-hike-expected-december-9-2026-warsh",
+     "date": "06/12/2026"
+    }
+   ],
+   "mesure": "La Fed (FOMC) fixe sa fourchette de taux. Elle publie aussi ses projections : chaque membre place un point pour le taux qu'il prévoit (dot plot).",
+   "contexte": "Fourchette à 3,75 % à 4,00 % depuis la hausse de septembre, gardée en octobre, où Cook et Hammack ont voté pour une hausse (Boston Report). Une hausse de 0,25 point est vue à 96,9 %, de 0,50 point à 3,1 % (CME FedWatch, via Fox Business). Les 93 économistes d'un sondage Reuters attendent 0,25 point (Boston Report). En septembre, les projections montraient zéro hausse en 2027. Le marché en parie maintenant deux (Boston Report), et JPMorgan voit 4,50 % à 4,75 % en mars (Discovery Alert). Mardi, une collaboratrice de Trump a écrit aux membres de la Fed pour exiger des baisses de taux (Yahoo Finance, d'après le New York Times).",
    "ecart": "Repère de lecture : la hausse de 0,25 point est déjà dans les prix. Compte le nombre de hausses prévues en 2027 : plus de deux serait un ton dur, une ou zéro un ton souple. Une hausse de 0,50 point serait un choc.",
    "siFort": {
     "pays": "Ton dur : hausse de 0,50 point, ou plus de deux hausses prévues en 2027. La Fed jugerait l'inflation plus importante que l'emploi qui recule.",
@@ -860,7 +903,7 @@
    },
    "predictions": [],
    "mesure": "Le président de la Fed répond aux journalistes pendant environ une heure.",
-   "contexte": "Waller a dit en novembre qu'une hausse allant jusqu'à 0,50 point pourrait être nécessaire (Boston Report). Le 17/11, Warsh a surtout parlé de l'IA, qui pourrait supprimer des emplois (CappNotes, dans ton rapport du 17/11). Le rapport sur l'emploi a montré −6 000 emplois en novembre (Fox Business).",
+   "contexte": "Waller a dit en novembre qu'une hausse allant jusqu'à 0,50 point pourrait être nécessaire (Boston Report). Le 17/11, Warsh a surtout parlé de l'IA, qui pourrait supprimer des emplois (CappNotes, dans ton rapport du 17/11). Le rapport sur l'emploi a montré −6 000 emplois en novembre (Fox Business). Mardi, une collaboratrice de Trump a écrit aux membres de la Fed pour exiger des baisses de taux (Yahoo Finance, d'après le New York Times).",
    "ecart": "Repère de lecture : pas de chiffre. « D'autres hausses seront nécessaires » serait un ton dur. « Nous regarderons l'emploi de près » ou « pas de trajectoire fixée » serait un ton souple.",
    "siFort": {
     "pays": "Ton dur : la Fed continuerait de monter en 2027 quoi qu'il arrive à l'emploi.",
@@ -1033,142 +1076,6 @@
    }
   },
   {
-   "t": "Core CPI m/m",
-   "c": "USD",
-   "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
-   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
-   "horizons": {
-    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
-    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
-    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
-   },
-   "predictions": [
-    {
-     "valeur": "Prévision : 0.2% (précédent 0.3%)",
-     "titre": "Calendrier ForexFactory (prévision du flux)",
-     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "+0,2 %",
-     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
-     "url": "https://kalshi.com/economics/cpi-predictions",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "+0,21 %",
-     "titre": "Fed de Cleveland · Inflation Nowcasting",
-     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "date": "mis à jour le 04/12/2026"
-    },
-    {
-     "valeur": "+0,3 % (0,28 % avant arrondi)",
-     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
-     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
-     "date": "20/11/2026"
-    }
-   ],
-   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
-   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
-   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid.",
-   "siFort": {
-    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
-    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
-    "actifs": {
-     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
-     "MES": "Pourrait baisser.",
-     "MYM": "Pourrait baisser moins que MNQ.",
-     "MGC": "Pourrait baisser si le dollar et les taux montent."
-    }
-   },
-   "siFaible": {
-    "pays": "Inflation froide : moins de hausses en 2027.",
-    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
-    "actifs": {
-     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
-     "MES": "Pourrait monter.",
-     "MYM": "Pourrait monter, moins que MNQ.",
-     "MGC": "Pourrait monter si le dollar recule."
-    }
-   },
-   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
-   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
-   "sourceReaction": {
-    "titre": "",
-    "url": ""
-   }
-  },
-  {
-   "t": "Core CPI y/y",
-   "c": "USD",
-   "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
-   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
-   "horizons": {
-    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
-    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
-    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
-   },
-   "predictions": [
-    {
-     "valeur": "Prévision : 2.9% (précédent 2.6%)",
-     "titre": "Calendrier ForexFactory (prévision du flux)",
-     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "2,9 %",
-     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
-     "url": "https://kalshi.com/economics/cpi-predictions",
-     "date": "lu le 07/12/2026"
-    },
-    {
-     "valeur": "2,87 %",
-     "titre": "Fed de Cleveland · Inflation Nowcasting",
-     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "date": "mis à jour le 04/12/2026"
-    },
-    {
-     "valeur": "3,0 %",
-     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
-     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
-     "date": "20/11/2026"
-    }
-   ],
-   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
-   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
-   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid. Sur un an, l'écart entre sources va de 3,7 % à 3,9 % (total) et de 2,9 % à 3,0 % (sous-jacent) : un chiffre dans cette zone serait déjà attendu.",
-   "siFort": {
-    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
-    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
-    "actifs": {
-     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
-     "MES": "Pourrait baisser.",
-     "MYM": "Pourrait baisser moins que MNQ.",
-     "MGC": "Pourrait baisser si le dollar et les taux montent."
-    }
-   },
-   "siFaible": {
-    "pays": "Inflation froide : moins de hausses en 2027.",
-    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
-    "actifs": {
-     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
-     "MES": "Pourrait monter.",
-     "MYM": "Pourrait monter, moins que MNQ.",
-     "MGC": "Pourrait monter si le dollar recule."
-    }
-   },
-   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
-   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
-   "sourceReaction": {
-    "titre": "",
-    "url": ""
-   }
-  },
-  {
    "t": "CPI m/m",
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
@@ -1268,6 +1175,142 @@
     },
     {
      "valeur": "3,9 %",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid. Sur un an, l'écart entre sources va de 3,7 % à 3,9 % (total) et de 2,9 % à 3,0 % (sous-jacent) : un chiffre dans cette zone serait déjà attendu.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Core CPI m/m",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 0.2% (précédent 0.3%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "+0,2 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "+0,21 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "+0,3 % (0,28 % avant arrondi)",
+     "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
+     "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+     "date": "20/11/2026"
+    }
+   ],
+   "mesure": "Hausse des prix payés par les ménages en novembre. Le sous-jacent (core) retire l'énergie et l'alimentation.",
+   "contexte": "Le marché attend −0,1 % sur un mois et 3,7 % sur un an, sous-jacent +0,2 % sur un mois et 2,9 % sur un an (Kalshi). Le chiffre total serait tiré vers le bas par l'essence (BFC). Le Nowcast de la Fed de Cleveland voyait 0,0 % et +0,21 % pour le sous-jacent (BFC, au 25/11). En octobre : +0,4 % et +0,3 % sous-jacent, au-dessus des prévisions (BFC).",
+   "ecart": "Repère de lecture : un écart de 0,1 point sur le sous-jacent sur un mois suffit à faire bouger le marché. +0,3 % ou plus serait chaud, +0,1 % ou moins serait froid.",
+   "siFort": {
+    "pays": "Inflation chaude : la Fed devrait monter encore en janvier ou mars, et peut-être plus fort.",
+    "marche": "Le taux à 10 ans et le dollar pourraient monter.",
+    "actifs": {
+     "MNQ": "Pourrait baisser, plus que les autres : la tech est la plus sensible aux taux.",
+     "MES": "Pourrait baisser.",
+     "MYM": "Pourrait baisser moins que MNQ.",
+     "MGC": "Pourrait baisser si le dollar et les taux montent."
+    }
+   },
+   "siFaible": {
+    "pays": "Inflation froide : moins de hausses en 2027.",
+    "marche": "Le taux à 10 ans et le dollar pourraient baisser.",
+    "actifs": {
+     "MNQ": "Pourrait monter : la tech profite le plus d'une baisse des taux.",
+     "MES": "Pourrait monter.",
+     "MYM": "Pourrait monter, moins que MNQ.",
+     "MGC": "Pourrait monter si le dollar recule."
+    }
+   },
+   "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
+   "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
+   "reaction": "",
+   "sourceReaction": {
+    "titre": "",
+    "url": ""
+   }
+  },
+  {
+   "t": "Core CPI y/y",
+   "c": "USD",
+   "d": "2026-12-10T08:30:00-05:00",
+   "reel": "",
+   "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
+   "horizons": {
+    "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
+    "moyen": "Un sous-jacent à 0,3 % ou plus pourrait installer l'idée de plusieurs hausses en 2027 et peser sur la tech pendant des semaines.",
+    "long": "Si l'inflation sous-jacente restait proche de 3 % sur un an, les taux hauts dureraient et freineraient les bénéfices des entreprises en 2027."
+   },
+   "predictions": [
+    {
+     "valeur": "Prévision : 2.9% (précédent 2.6%)",
+     "titre": "Calendrier ForexFactory (prévision du flux)",
+     "url": "https://radiant-puppy-883b29.netlify.app/api/calendar",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "2,9 %",
+     "titre": "Kalshi · CPI predictions (marché de paris), repris dans ton dossier S50",
+     "url": "https://kalshi.com/economics/cpi-predictions",
+     "date": "lu le 07/12/2026"
+    },
+    {
+     "valeur": "2,87 %",
+     "titre": "Fed de Cleveland · Inflation Nowcasting",
+     "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "date": "mis à jour le 04/12/2026"
+    },
+    {
+     "valeur": "3,0 %",
      "titre": "Continuum Economics · Preview: November CPI, gasoline to slip but core rate to remain firm",
      "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
      "date": "20/11/2026"
@@ -1460,8 +1503,8 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Synopsys fait les logiciels qui dessinent les puces : une bonne prévision pourrait soutenir MNQ la nuit. Effet faible sur MYM.",
-   "reel": "",
-   "reaction": ""
+   "reel": "4,42 $ par action pour 4,13 $ attendus (+7 %), publié le 08/12 après la clôture (Alpha Vantage, EARNINGS). Chiffre d'affaires non lu.",
+   "reaction": "Pas de réaction du titre lue dans une source ouverte."
   },
   {
    "nom": "Broadcom",
