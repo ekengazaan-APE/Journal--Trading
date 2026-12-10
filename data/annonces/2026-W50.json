@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W50",
- "majA": "2026-12-09T14:48:19+01:00",
- "note": "Mise à jour du 09/12 vers 14h55. Le flux FinancialJuice et les pages Yahoo Finance, Kiplinger et PreMarket Daily n'ont pas pu être ouverts aujourd'hui : chiffres repris de ton rapport du 09/12 (14h18). RBNZ : hausse à 3,00 %, vote unanime, sommet prévu relevé à 3,5 % (Business Recorder). Lagarde, Bessent, adjudication du 10 ans et API : aucun chiffre ni propos lu. Synopsys : 4,42 $ par action pour 4,13 $ attendus (Alpha Vantage). Horodatage des deux ADP aligné sur le flux (8h14 et 8h15). Hors calendrier : la Maison-Blanche a écrit aux membres de la Fed pour exiger des baisses ; Nvidia doit déposer son rapport trimestriel avant 23h30. Prévisions FOMC, CPI et des autres résultats : reprises des mises à jour précédentes, non revérifiées aujourd'hui.",
+ "majA": "2026-12-10T14:48:00+01:00",
+ "note": "Mise à jour du 10/12 vers 14h55. CPI, inscriptions au chômage et BNS lus dans le flux FinancialJuice. Fed et conférence de Warsh : chiffres repris de ton rapport du 10/12 (XTB, Yahoo Finance, GSM Global), pages non rouvertes aujourd'hui. BoC : hausse à 2,75 % lue sur le communiqué de la Banque du Canada ; conférence non lue. Ventes de logements anciens : 3,49 M (NAR). Stocks des grossistes, pétrole brut, adjudication du 10 ans, API, Bessent et Lagarde : aucun chiffre fiable lu. Broadcom et Adobe : repris de ton rapport et d'Alpha Vantage. Costco publie ce soir, estimations non revérifiées. Hors calendrier : Nvidia prévient d'amendes « importantes » liées aux contrôles à l'export, et Jensen Huang est entendu aujourd'hui à huis clos.",
  "fiches": [
   {
    "t": "BOE Gov Bailey Speaks",
@@ -570,7 +570,7 @@
    "t": "BOC Rate Statement",
    "c": "CAD",
    "d": "2026-12-09T09:45:00-05:00",
-   "reel": "",
+   "reel": "Hausse à 2,75 %. La suite dépendra « des données à venir » : pas de promesse de nouvelle hausse.",
    "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
    "horizons": {
     "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
@@ -603,17 +603,17 @@
    },
    "piege": "À 15h45, l'ouverture de New York est encore récente : le mouvement de tes indices viendra surtout de l'ouverture, pas du Canada.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BoC.",
-   "reaction": "",
+   "reaction": "Pas de réaction chiffrée lue dans une source ouverte.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Banque du Canada · Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+    "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
    }
   },
   {
    "t": "Overnight Rate",
    "c": "CAD",
    "d": "2026-12-09T09:45:00-05:00",
-   "reel": "",
+   "reel": "2,75 % : hausse de 0,25 point. Inflation canadienne à 3,1 % en octobre, 2,2 % hors essence. Prochaine décision le 27/01/2027.",
    "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
    "horizons": {
     "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
@@ -659,10 +659,10 @@
    },
    "piege": "À 15h45, l'ouverture de New York est encore récente : le mouvement de tes indices viendra surtout de l'ouverture, pas du Canada.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BoC.",
-   "reaction": "",
+   "reaction": "La BoC note que le dollar canadien a baissé face à un dollar américain fort. Pas de réaction chiffrée lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "Banque du Canada · Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+    "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
    }
   },
   {
@@ -670,7 +670,7 @@
    "c": "USD",
    "d": "2026-12-09T10:00:00-05:00",
    "explication": "Ventes de logements anciens, pendant ta session. Le jour de la Fed, elles bougeraient peu le marché.",
-   "reel": ""
+   "reel": "3,49 M en rythme annuel (prévu 3,65 M, précédent révisé 3,72 M), plus bas depuis juillet 2010 (NAR)."
   },
   {
    "t": "Final Wholesale Inventories m/m",
@@ -683,7 +683,7 @@
    "t": "BOC Press Conference",
    "c": "CAD",
    "d": "2026-12-09T10:30:00-05:00",
-   "reel": "",
+   "reel": "Aucun propos de la conférence lu dans une source ouverte.",
    "pourquoi": "La Banque du Canada devrait monter son taux pendant ta session, avec une inflation canadienne au-dessus de 3 %. C'est un avant-goût de la Fed le soir même.",
    "horizons": {
     "court": "Le dollar canadien pourrait bouger pendant ta session. Tes indices suivraient surtout l'ouverture et l'attente de la Fed.",
@@ -733,7 +733,7 @@
    "t": "FOMC Economic Projections",
    "c": "USD",
    "d": "2026-12-09T14:00:00-05:00",
-   "reel": "",
+   "reel": "Deux hausses prévues en 2027 (zéro en septembre). Le marché voyait ensuite environ 76 % de chances d'une hausse en janvier (XTB).",
    "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
    "horizons": {
     "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
@@ -773,17 +773,17 @@
    },
    "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
    "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point à l'unanimité, deux hausses prévues en 2027. À 20h28, Dow, S&P 500 et Nasdaq perdaient environ 0,9 %, puis ont presque tout repris à la clôture (Dow −0,01 %). L'or a fini en hausse d'environ 2 % (XTB, repris dans ton rapport du 10/12). Le piège noté a joué.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "XTB · Daily summary: a rollercoaster ride following the Fed's decision (cité dans ton rapport du 10/12)",
+    "url": "https://www.xtb.com/int/market-analysis/news-and-research/daily-summary-a-rollercoaster-ride-following-the-fed-s-decision-wall-street-back-to-square-one-09-12-2026"
    }
   },
   {
    "t": "FOMC Statement",
    "c": "USD",
    "d": "2026-12-09T14:00:00-05:00",
-   "reel": "",
+   "reel": "Hausse de 0,25 point votée à l'unanimité, fourchette à 4,00 % à 4,25 %.",
    "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
    "horizons": {
     "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
@@ -816,17 +816,17 @@
    },
    "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
    "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point à l'unanimité, deux hausses prévues en 2027. À 20h28, Dow, S&P 500 et Nasdaq perdaient environ 0,9 %, puis ont presque tout repris à la clôture (Dow −0,01 %). L'or a fini en hausse d'environ 2 % (XTB, repris dans ton rapport du 10/12). Le piège noté a joué.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "XTB · Daily summary: a rollercoaster ride following the Fed's decision (cité dans ton rapport du 10/12)",
+    "url": "https://www.xtb.com/int/market-analysis/news-and-research/daily-summary-a-rollercoaster-ride-following-the-fed-s-decision-wall-street-back-to-square-one-09-12-2026"
    }
   },
   {
    "t": "Federal Funds Rate",
    "c": "USD",
    "d": "2026-12-09T14:00:00-05:00",
-   "reel": "",
+   "reel": "4,00 % à 4,25 % : hausse de 0,25 point, vote à 12 contre 0 (Yahoo Finance, repris dans ton rapport du 10/12).",
    "pourquoi": "La Fed devrait monter ses taux malgré les −6 000 emplois de novembre, car l'inflation reste haute. La hausse est déjà dans les prix : c'est le nombre de hausses prévues pour 2027 qui ferait bouger le marché.",
    "horizons": {
     "court": "Le mouvement arriverait à 20h00, après ta session, et pourrait se retourner pendant la conférence. Jeudi, ta session réagirait aussi au CPI.",
@@ -884,17 +884,17 @@
    },
    "piege": "Le premier mouvement de 20h00 se retourne souvent pendant la conférence de 20h30. Et une hausse attendue depuis des semaines peut faire monter les indices : le marché « vend la rumeur et rachète le fait ». FXStreet note que 0,25 point avec deux hausses en 2027 « rassurerait » le marché.",
    "fiabilite": "Pas de réaction vérifiée d'une décision de la Fed dans tes rapports. Le cas proche : les minutes du 18/11, ton dur, ont fait monter le dollar (+0,29 %) et baisser l'or (−3,50 %), mais le 10 ans a baissé et le Nasdaq 100 a fini à +0,42 % (CappNotes, ton rapport du 19/11).",
-   "reaction": "",
+   "reaction": "Hausse de 0,25 point à l'unanimité, deux hausses prévues en 2027. À 20h28, Dow, S&P 500 et Nasdaq perdaient environ 0,9 %, puis ont presque tout repris à la clôture (Dow −0,01 %). L'or a fini en hausse d'environ 2 % (XTB, repris dans ton rapport du 10/12). Le piège noté a joué.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "XTB · Daily summary: a rollercoaster ride following the Fed's decision (cité dans ton rapport du 10/12)",
+    "url": "https://www.xtb.com/int/market-analysis/news-and-research/daily-summary-a-rollercoaster-ride-following-the-fed-s-decision-wall-street-back-to-square-one-09-12-2026"
    }
   },
   {
    "t": "FOMC Press Conference",
    "c": "USD",
    "d": "2026-12-09T14:30:00-05:00",
-   "reel": "",
+   "reel": "Warsh : « le comité assurera la stabilité des prix », le resserrement freine la prise de risque excessive, et le dot plot va changer.",
    "pourquoi": "Kevin Warsh explique la décision et parle de 2027. Après un mauvais chiffre de l'emploi, ses mots sur une pause possible pourraient compter plus que la hausse elle-même.",
    "horizons": {
     "court": "Ses réponses pourraient effacer ou amplifier le mouvement de 20h00, après ta session. La réaction se verrait en Asie et jeudi.",
@@ -927,17 +927,17 @@
    },
    "piege": "Une phrase peut faire bouger le marché en quelques secondes puis s'effacer. Et le CPI sort le lendemain à 14h30 : le marché peut attendre ce chiffre avant de choisir sa direction.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à une conférence de Warsh.",
-   "reaction": "",
+   "reaction": "Les indices ont effacé presque toute la baisse de 20h00 pendant et après la conférence. Le 10 ans est retombé vers 4,94 % (GSM Global, d'après Reuters et le WSJ).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "GSM Global News · Warsh says the dot plot will change (cité dans ton rapport du 10/12)",
+    "url": "https://gsmglobalnews.com/article/d20261209-warshqa1.html"
    }
   },
   {
    "t": "SNB Monetary Policy Assessment",
    "c": "CHF",
    "d": "2026-12-10T03:30:00-05:00",
-   "reel": "",
+   "reel": "Taux à 0 %. Inflation vue à 0,7 % en 2026, 0,9 % en 2027 et 2028. Prête à intervenir sur le franc. « Premiers signes d'une dynamique d'inflation plus large ».",
    "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
    "horizons": {
     "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
@@ -970,17 +970,17 @@
    },
    "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
-   "reaction": "",
+   "reaction": "Pas de réaction chiffrée lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "SNB Policy Rate",
    "c": "CHF",
    "d": "2026-12-10T03:30:00-05:00",
-   "reel": "",
+   "reel": "0.00%, inchangé (FinancialJuice).",
    "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
    "horizons": {
     "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
@@ -1026,17 +1026,17 @@
    },
    "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
-   "reaction": "",
+   "reaction": "Conforme. Pas de réaction chiffrée du franc ou de l'or lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "SNB Press Conference",
    "c": "CHF",
    "d": "2026-12-10T04:00:00-05:00",
-   "reel": "",
+   "reel": "Schlegel : le taux actuel est « expansif » ; la BNS agit sur le franc pour les conditions monétaires, pas pour aider les entreprises suisses.",
    "pourquoi": "La Suisse devrait garder son taux à 0 %, avec une inflation faible. Le franc est une valeur refuge comme l'or, donc une surprise pourrait toucher MGC.",
    "horizons": {
     "court": "Le franc pourrait bouger le matin. Le CPI américain de 14h30 effacerait sans doute l'effet.",
@@ -1069,17 +1069,17 @@
    },
    "piege": "Le lendemain de la Fed, le marché est encore occupé par Warsh, et le CPI tombe 5 heures plus tard : la BNS peut passer inaperçue.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs aux décisions de la BNS.",
-   "reaction": "",
+   "reaction": "Pas de réaction chiffrée lue.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "CPI m/m",
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
+   "reel": "-0.1% (prévu -0.1%, précédent 0.4%), FinancialJuice",
    "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
    "horizons": {
     "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
@@ -1137,17 +1137,17 @@
    },
    "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
    "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
+   "reaction": "Pile conforme sur les quatre chiffres. À 14h30, les futures sur taux courts américains baissent : le marché ajouterait un peu de hausses de la Fed. Le « supercore » (services hors logement) monte de 0,45 % sur un mois et 3,79 % sur un an. Pas de réaction chiffrée des indices ou de l'or lue à 14h45 (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "CPI y/y",
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
+   "reel": "3.7% (prévu 3.7%), FinancialJuice",
    "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
    "horizons": {
     "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
@@ -1205,17 +1205,17 @@
    },
    "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
    "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
+   "reaction": "Pile conforme sur les quatre chiffres. À 14h30, les futures sur taux courts américains baissent : le marché ajouterait un peu de hausses de la Fed. Le « supercore » (services hors logement) monte de 0,45 % sur un mois et 3,79 % sur un an. Pas de réaction chiffrée des indices ou de l'or lue à 14h45 (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "Core CPI m/m",
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
+   "reel": "0.2% (prévu 0.2%, précédent 0.3%), FinancialJuice",
    "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
    "horizons": {
     "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
@@ -1273,17 +1273,17 @@
    },
    "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
    "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
+   "reaction": "Pile conforme sur les quatre chiffres. À 14h30, les futures sur taux courts américains baissent : le marché ajouterait un peu de hausses de la Fed. Le « supercore » (services hors logement) monte de 0,45 % sur un mois et 3,79 % sur un an. Pas de réaction chiffrée des indices ou de l'or lue à 14h45 (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
    "t": "Core CPI y/y",
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
-   "reel": "",
+   "reel": "2.9% (prévu 2.9%), FinancialJuice",
    "pourquoi": "C'est le premier chiffre d'inflation après la hausse de la Fed, une heure avant ta session. Il dirait si la Fed devrait encore monter en janvier ou en mars.",
    "horizons": {
     "court": "Gros mouvement possible dès 14h30 sur le 10 ans, le dollar et l'or. Ta session ouvrirait dans cette tendance.",
@@ -1341,10 +1341,10 @@
    },
    "piege": "Un chiffre total négatif à cause de l'essence peut tromper : si le sous-jacent est chaud, le marché suivra le sous-jacent. Et le sous-jacent sur un an peut monter de 2,6 % à 2,9 % même avec un mois calme (effet de base). L'inscription au chômage sort à la même minute.",
    "fiabilite": "Réaction vérifiée : le 10/11, le sous-jacent à +0,3 % pour +0,2 % attendu a fait monter le 10 ans de 10 points de base à 4,98 % et le dollar de 0,58 %, baisser l'or de 2,05 %, le Nasdaq de 0,74 % et le Dow de 0,30 % (CappNotes, ton rapport du 11/11). Le scénario avait joué jusqu'au bout.",
-   "reaction": "",
+   "reaction": "Pile conforme sur les quatre chiffres. À 14h30, les futures sur taux courts américains baissent : le marché ajouterait un peu de hausses de la Fed. Le « supercore » (services hors logement) monte de 0,45 % sur un mois et 3,79 % sur un an. Pas de réaction chiffrée des indices ou de l'or lue à 14h45 (FinancialJuice).",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
@@ -1352,7 +1352,7 @@
    "c": "USD",
    "d": "2026-12-10T08:30:00-05:00",
    "explication": "Inscriptions au chômage de la semaine, à la même minute que le CPI. Un bond compterait plus après les −6 000 emplois.",
-   "reel": ""
+   "reel": "193K (prévu 192K au calendrier, précédent 181K) ; inscriptions continues 1,661 M. FinancialJuice"
   },
   {
    "t": "Natural Gas Storage",
@@ -1518,8 +1518,8 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Broadcom est un des plus gros poids du Nasdaq 100 et des puces pour l'IA : sa prévision pourrait faire bouger MNQ la nuit, deux heures après la Fed. Après la chute des puces vendredi, l'effet pourrait être fort dans un sens ou l'autre.",
-   "reel": "",
-   "reaction": ""
+   "reel": "Chiffre d'affaires 35,44 milliards de dollars et 3,91 $ par action, au-dessus des attentes ; prévision de ventes de puces IA 2027 relevée de 115 à 125 milliards (ton rapport du 10/12, d'après XTB et Reuters).",
+   "reaction": "+1,3 % après la clôture (XTB), environ +2 % avant l'ouverture le 10/12. Wells Fargo et RBC baissent pourtant leur objectif de cours (FinancialJuice)."
   },
   {
    "nom": "Adobe",
@@ -1533,8 +1533,8 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Adobe pèse dans le Nasdaq 100 : une prévision faible raviverait la peur que l'IA remplace le logiciel, comme Salesforce le 02/12. Effet surtout sur MNQ, mêlé à la Fed.",
-   "reel": "",
-   "reaction": ""
+   "reel": "6,38 $ par action pour 6,33 $ attendus (+0,8 %), publié le 09/12 après la clôture (Alpha Vantage, EARNINGS). Chiffre d'affaires non lu.",
+   "reaction": "−5,9 % : le milieu de sa prévision 2027 est sous les attentes (Reuters via Investing.com, ton rapport du 10/12)."
   },
   {
    "nom": "Costco",
