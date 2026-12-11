@@ -1,8 +1,8 @@
 {
  "v": 1,
  "semaine": "2026-W50",
- "majA": "2026-12-10T14:48:00+01:00",
- "note": "Mise à jour du 10/12 vers 14h55. CPI, inscriptions au chômage et BNS lus dans le flux FinancialJuice. Fed et conférence de Warsh : chiffres repris de ton rapport du 10/12 (XTB, Yahoo Finance, GSM Global), pages non rouvertes aujourd'hui. BoC : hausse à 2,75 % lue sur le communiqué de la Banque du Canada ; conférence non lue. Ventes de logements anciens : 3,49 M (NAR). Stocks des grossistes, pétrole brut, adjudication du 10 ans, API, Bessent et Lagarde : aucun chiffre fiable lu. Broadcom et Adobe : repris de ton rapport et d'Alpha Vantage. Costco publie ce soir, estimations non revérifiées. Hors calendrier : Nvidia prévient d'amendes « importantes » liées aux contrôles à l'export, et Jensen Huang est entendu aujourd'hui à huis clos.",
+ "majA": "2026-12-11T14:42:52+01:00",
+ "note": "Mise à jour du 11/12 vers 14h50. PIB britannique et résultats de Costco lus dans le flux FinancialJuice. Budget fédéral : heure corrigée à 19h58 comme dans le flux ; chiffre du Trésor non lu, estimation du CBO à la place (CRFB). Adjudication à 30 ans et stock de gaz : chiffre non lu. Barkin, Goolsbee, Waller et Cook n'avaient pas encore parlé à l'heure de la mise à jour.",
  "fiches": [
   {
    "t": "BOE Gov Bailey Speaks",
@@ -1371,15 +1371,15 @@
   {
    "t": "Federal Budget Balance",
    "c": "USD",
-   "d": "2026-12-10T14:00:00-05:00",
+   "d": "2026-12-10T13:58:00-05:00",
    "explication": "Le déficit de l'État sur le mois. Il bouge rarement le marché, sauf surprise forte.",
-   "reel": ""
+   "reel": "Chiffre du Trésor non lu. Estimation du CBO (08/12) : déficit de 184 milliards de dollars en novembre (CRFB)."
   },
   {
    "t": "GDP m/m",
    "c": "GBP",
    "d": "2026-12-11T02:00:00-05:00",
-   "reel": "",
+   "reel": "0% (prévu 0.1%, précédent 0.2%), FinancialJuice. Sur 3 mois : 0,6 %, conforme.",
    "pourquoi": "La croissance britannique ralentit, juste avant la décision de la Banque d'Angleterre. Un chiffre faible pourrait faire douter d'une hausse.",
    "horizons": {
     "court": "La livre pourrait bouger à 8h00. Effet faible sur tes actifs à 15h30.",
@@ -1419,10 +1419,10 @@
    },
    "piege": "Six chiffres britanniques sortent à 8h00 ensemble : le mouvement mélange tout.",
    "fiabilite": "Raisonnement : je n'ai pas lu de réaction passée vérifiée de tes actifs à ce chiffre.",
-   "reaction": "",
+   "reaction": "Un peu sous la prévision. Pas de réaction chiffrée lue sur tes actifs : l'effet serait surtout sur la livre.",
    "sourceReaction": {
-    "titre": "",
-    "url": ""
+    "titre": "FinancialJuice · flux d'actualités",
+    "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
    }
   },
   {
@@ -1436,7 +1436,7 @@
    "t": "FOMC Member Goolsbee Speaks",
    "c": "USD",
    "d": "2026-12-11T09:40:00-05:00",
-   "explication": "Un des premiers discours après la Fed, pendant ta session. Il est plutôt prudent sur les hausses.",
+   "explication": "Il parle à la même minute que Barkin, pendant ta session. Ce seraient les premiers mots de la Fed après la chute de jeudi.",
    "reel": ""
   },
   {
@@ -1450,9 +1450,16 @@
     "moyen": "S'il parlait d'une hausse de 0,50 point en janvier, les paris sur 2027 pourraient monter et peser sur MNQ.",
     "long": "Ses mots montreraient si l'aile dure de la Fed garde la main en 2027."
    },
-   "predictions": [],
+   "predictions": [
+    {
+     "valeur": "UBS : deux hausses de 0,25 point, en janvier et en mars 2027 (avant : une seule, en mars)",
+     "titre": "FinancialJuice · flux d'actualités (9h19)",
+     "url": "https://www.financialjuice.com/feed.ashx?xy=rss",
+     "date": "11/12/2026"
+    }
+   ],
    "mesure": "Un gouverneur de la Fed, très écouté, parle deux jours après la réunion.",
-   "contexte": "Le 10/11, il a dit qu'une hausse de 0,50 point devrait être envisagée si le sous-jacent est vers 0,3 % (Admirals, dans ton dossier S47). En novembre, il a parlé d'une hausse allant jusqu'à 0,50 point (Boston Report).",
+   "contexte": "Le 10/11, il a dit qu'une hausse de 0,50 point devrait être envisagée si le sous-jacent est vers 0,3 % (Admirals, dans ton dossier S47). Jeudi, le sous-jacent est sorti à 0,2 % sur un mois et le S&P 500 a perdu 2,9 % (Vista Partners, Yahoo Finance). Ce matin, UBS attend deux hausses, en janvier et en mars 2027 (FinancialJuice).",
    "ecart": "Repère de lecture : pas de chiffre. Redire « 0,50 point » serait un ton dur. Accepter un rythme de 0,25 point serait un ton souple.",
    "siFort": {
     "pays": "Ton dur : il pousserait pour des hausses plus fortes en 2027.",
@@ -1474,7 +1481,7 @@
      "MGC": "Pourrait monter un peu."
     }
    },
-   "piege": "Le financement de l'État expire le soir même : une nouvelle sur un blocage (shutdown) peut écraser le discours.",
+   "piege": "Le financement de l'État expire à minuit heure de New York, samedi 6h00 à Paris (Newsquawk) : une nouvelle sur un blocage pourrait écraser le discours.",
    "fiabilite": "Réaction vérifiée : le 20/11, son ton dur (0,50 point en décembre ou hausses fortes en 2027) a été vu comme un moteur de la chute, Nasdaq −5,28 %, avec aussi Nvidia −14 % (Bloomberg via Swissinfo, Motley Fool, ton rapport du 23/11).",
    "reaction": "",
    "sourceReaction": {
@@ -1548,8 +1555,8 @@
     "url": "https://www.alphavantage.co/documentation/#earnings-estimates"
    },
    "impactIndices": "Costco est dans le Nasdaq 100 : ses ventes donneraient un signe sur la consommation. Effet probablement modéré sur MNQ et MES la nuit.",
-   "reel": "",
-   "reaction": ""
+   "reel": "5,66 $ par action pour 4,96 $ attendus ; chiffre d'affaires 75,77 milliards pour 74,92 attendus. Ventes comparables hors essence et change +7,7 % (+7,07 % attendus). FinancialJuice, 10/12 à 22h15.",
+   "reaction": "Pas de réaction du titre lue dans une source ouverte."
   }
  ]
 }
