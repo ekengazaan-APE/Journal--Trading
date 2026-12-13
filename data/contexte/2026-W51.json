@@ -1,0 +1,590 @@
+{
+ "v": 1,
+ "semaine": "2026-W51",
+ "periode": "du lundi 14/12 au vendredi 18/12",
+ "majA": "2026-12-13T17:01:54+01:00",
+ "mode": "hebdo",
+ "note": "Peur et cupidité (CNN) : valeur du 11/12 non trouvée, page CNN inaccessible.",
+ "marqueurs": [
+  {
+   "id": "dxy",
+   "nom": "Dollar (DXY)",
+   "valeur": "105,51",
+   "variation": "+0,58 % sur 5 jours",
+   "sens": "hausse",
+   "lecture": "Septième semaine de hausse d'affilée. Un dollar fort pèserait sur MGC et freinerait MNQ si la BoJ ou la BCE ne le calment pas.",
+   "date": "clôture du 11/12",
+   "source": {
+    "titre": "The Library · Forex Day Close Report, 11/12",
+    "url": "https://thelibraryestate.com/forex-day-close-report-dollar-extends-weekly-winning-streak-as-oil-plunge-eases-risk-premium-dec-11-2026/"
+   }
+  },
+  {
+   "id": "us10y",
+   "nom": "Taux à 10 ans US",
+   "valeur": "4,88 %",
+   "variation": "−0,13 pt sur 5 jours",
+   "sens": "baisse",
+   "lecture": "Le 10 ans repasse sous 5 %. S'il continuait de baisser, il soulagerait MNQ ; un retour vers 5 % le remettrait sous pression.",
+   "date": "clôture du 11/12",
+   "source": {
+    "titre": "The Glass Desk · Weekly Market Review, 11/12",
+    "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+   }
+  },
+  {
+   "id": "us02y",
+   "nom": "Taux à 2 ans US",
+   "valeur": "4,74 %",
+   "variation": "−0,05 pt sur 5 jours",
+   "sens": "baisse",
+   "lecture": "Le 2 ans reste collé aux hausses attendues de la Fed. Un PPI ou des ventes au détail forts le feraient remonter, négatif pour MNQ et MES.",
+   "date": "clôture du 11/12",
+   "source": {
+    "titre": "The Glass Desk · Weekly Market Review, 11/12",
+    "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+   }
+  },
+  {
+   "id": "vix",
+   "nom": "VIX",
+   "valeur": "23,25",
+   "variation": "+7,3 % sur 5 jours",
+   "sens": "hausse",
+   "lecture": "Au dessus de 20 : ranges plus larges sur MNQ, MES et MYM. Les sweeps de BSL et SSL pourraient être plus violents, surtout vendredi.",
+   "date": "clôture du 11/12",
+   "source": {
+    "titre": "The Glass Desk · Weekly Market Review, 11/12",
+    "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+   }
+  },
+  {
+   "id": "fedwatch",
+   "nom": "Probabilités Fed (FedWatch)",
+   "valeur": "73,5 % hausse de 0,25 pt le 27/01",
+   "variation": "",
+   "sens": "stable",
+   "lecture": "Le marché voit encore une hausse en janvier. Un PPI chaud la confirmerait et pèserait sur MNQ ; un PPI froid la ferait reculer.",
+   "date": "11/12, selon CNBC",
+   "source": {
+    "titre": "The Fed Up Report · Closing Recap, 11/12",
+    "url": "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday"
+   }
+  },
+  {
+   "id": "wti",
+   "nom": "Pétrole WTI",
+   "valeur": "77,20 $",
+   "variation": "−7,16 % sur 5 jours",
+   "sens": "baisse",
+   "lecture": "Plus bas depuis août. Un pétrole en baisse calmerait l'inflation, ce qui aiderait MES et MNQ ; un incident à Ormuz pourrait l'inverser vite.",
+   "date": "clôture du 11/12 (contrat janvier)",
+   "source": {
+    "titre": "Eurasia Business News · Stock Market at Close, 11/12",
+    "url": "https://eurasiabusinessnews.com/2026/12/12/stock-market-at-close-december-11-2026-nasdaq-rebounds-1-1-but-wall-street-ends-a-rough-week/"
+   }
+  },
+  {
+   "id": "feargreed",
+   "nom": "Peur et cupidité (CNN)",
+   "valeur": "n.d.",
+   "variation": "",
+   "sens": "stable",
+   "lecture": "Valeur non trouvée aujourd'hui.",
+   "date": "",
+   "source": {
+    "titre": "",
+    "url": ""
+   }
+  }
+ ],
+ "eco": {
+  "points": [
+   "La Fed a monté à 4,00 % à 4,25 % le 09/12. Médiane fin 2027 à 4,6 % : deux hausses de plus.",
+   "CPI de novembre : 3,7 % sur un an, cœur à 2,9 %, plus haut depuis cinq mois. L'inflation colle.",
+   "Ven. 11/12 : Cook voit deux ou trois hausses de plus, Waller une en janvier. FedWatch à 73,5 % pour le 27/01.",
+   "Le 10 ans perd 13 pb sur la semaine, à 4,88 %. Le 2 ans finit à 4,74 %. Le DXY monte 7 semaines d'affilée.",
+   "Cette semaine : PPI mardi 14h30, ventes au détail mercredi 14h30, Philly Fed et inscriptions au chômage jeudi 14h30. Musalem, Bowman, Williams parlent."
+  ],
+  "sources": [
+   {
+    "titre": "The Glass Desk · Weekly Market Review, 11/12",
+    "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+   },
+   {
+    "titre": "The Fed Up Report · Closing Recap, 11/12",
+    "url": "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday"
+   },
+   {
+    "titre": "FXEmpire · The Week Ahead: Oracle, Micron, Retail Sales",
+    "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-oracle-micron-earnings-and-retail-sales-test-stocks-1651899"
+   },
+   {
+    "titre": "BLS · calendrier de décembre 2026",
+    "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+   }
+  ]
+ },
+ "fonda": {
+  "points": [
+   "Semaine rouge : S&P 500 −3,16 % à 7 066,17, Nasdaq −2,48 %, Dow −3,48 %. Les trois sous leur moyenne 52 semaines.",
+   "Ven. 11/12 : Broadcom +8,72 %, Meta +5,9 %, Micron +6,62 %. Nvidia finit à 127,53 $, −8,13 % sur la semaine.",
+   "Financement de l'IA en doute : Nebius −17,1 %, CoreWeave −14,9 % sur la semaine. CDS 5 ans d'Oracle à 406 pb le 09/12.",
+   "Résultats : Oracle lundi après la clôture, Micron et Nike jeudi après la clôture. Micron vise 61,5 Md$ de chiffre d'affaires.",
+   "Vendredi 18/12 : quatre sorcières et rééquilibrage S&P et Nasdaq 100. Anthropic entre dans le Nasdaq 100 le 21/12."
+  ],
+  "sources": [
+   {
+    "titre": "The Glass Desk · Weekly Market Review, 11/12",
+    "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+   },
+   {
+    "titre": "Motley Fool · Stock Market Today, 11/12",
+    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/"
+   },
+   {
+    "titre": "StockTitan · Earnings calendar, semaine du 14/12",
+    "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-14-2026"
+   },
+   {
+    "titre": "TradingKey · The Week Ahead, 14 au 18/12",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey"
+   }
+  ]
+ },
+ "geo": {
+  "points": [
+   "Dim. 13/12 : les Gardiens de la révolution disent que trois pétroliers ont touché des mines à Ormuz. Ni les États-Unis ni l'UKMTO ne confirment.",
+   "Araghchi dit qu'Ormuz pourrait rouvrir si Washington respecte le mémorandum d'Islamabad. Bessent dit que l'Iran n'a plus de pétrole en mer.",
+   "Shutdown évité : le Sénat vote 82 à 14 un budget provisoire jusqu'au 19/03. Signature de Trump pas encore confirmée.",
+   "Jeudi 17/12 : BoE (13h00) et BCE (14h15) attendues en hausse. BoJ vendredi 18/12, hausse vers 1,5 % attendue.",
+   "Trump et Xi doivent se voir au G20 de Miami. Washington voudrait prolonger la trêve commerciale au delà du 10/01/2027."
+  ],
+  "sources": [
+   {
+    "titre": "LB.ua · Iran says three oil tankers hit mines, 13/12",
+    "url": "https://en.lb.ua/news/2026/12/13/54302_iran_says_three_oil_tankers_hit.html"
+   },
+   {
+    "titre": "Shipping Telegraph · Iran left with no oil at sea, 11/12",
+    "url": "https://shippingtelegraph.com/shipping-reports/us-claims-iran-left-with-no-oil-at-sea-as-hormuz-proposal-still-on-table/"
+   },
+   {
+    "titre": "NPR via WUNC · Le Sénat vote le budget provisoire, 11/12",
+    "url": "https://www.wunc.org/news/2026-12-11/senate-inches-closer-on-vote-to-avoid-an-end-of-day-government-shutdown"
+   },
+   {
+    "titre": "Trading Economics · Week Ahead, 14/12",
+    "url": "https://tradingeconomics.com/articles/12112026162654.htm"
+   },
+   {
+    "titre": "MLQ · Week ahead: Oracle, Micron, retail sales, three rate decisions",
+    "url": "https://mlq.ai/news/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions/"
+   }
+  ]
+ },
+ "sorties": [],
+ "dossiers": [
+  {
+   "id": "fed-hausse",
+   "theme": "Banques centrales",
+   "titre": "La Fed repasse en mode hausse",
+   "maj": "13/12",
+   "resume": "La Fed a monté ses taux de 0,25 pt le 09/12, à 4,00 % à 4,25 %. Le CPI a montré un cœur à 2,9 %, plus haut depuis cinq mois. Vendredi, Cook et Waller ont gardé le ton dur.",
+   "pourquoi": "Des taux plus hauts rendent les actions de croissance moins attractives : MNQ y est le plus sensible. Chaque chiffre d'inflation peut donc déplacer la liquidité de façon brutale.",
+   "horizons": {
+    "court": "Le PPI de mardi et les ventes au détail de mercredi pourraient faire bouger le 2 ans et FedWatch. Un chiffre chaud pèserait sur MNQ pendant la session de NY.",
+    "moyen": "Le PCE du 23/12, puis l'emploi du 08/01 et le CPI du 13/01, diraient si la hausse du 27/01 se confirme.",
+    "long": "Si la médiane de 4,6 % fin 2027 se vérifiait, la pression sur les valorisations du Nasdaq pourrait durer plusieurs mois."
+   },
+   "actifs": {
+    "MNQ": "Le plus exposé : un PPI chaud pourrait accélérer la baisse, un PPI froid provoquer un rebond.",
+    "MES": "Suivrait MNQ mais avec moins d'amplitude, les secteurs défensifs amortissant.",
+    "MYM": "Le Dow a plus baissé que le Nasdaq cette semaine : il pourrait rester fragile si les taux remontent.",
+    "MGC": "Des taux réels en hausse pèseraient sur l'or ; une surprise froide pourrait le soutenir."
+   },
+   "surveiller": [
+    "PPI de novembre, mardi 15/12 à 14h30",
+    "Ventes au détail, mercredi 16/12 à 14h30",
+    "Williams, mardi 15/12 à 19h15",
+    "PCE de novembre, mercredi 23/12 à 14h30"
+   ],
+   "historique": [
+    {
+     "date": "11/12",
+     "fait": "Cook voit « deux ou trois » hausses de plus, Waller parle d'une hausse en janvier. Le 10 ans remonte vers 4,90 % l'après-midi puis finit la semaine à 4,88 %."
+    },
+    {
+     "date": "10/12",
+     "fait": "CPI conforme, cœur à 2,9 % sur un an. FedWatch monte à 76 % pour janvier. S&P 500 −2,91 %, DXY +1,06 %."
+    },
+    {
+     "date": "09/12",
+     "fait": "Hausse de 0,25 pt à 4,00 % à 4,25 %, unanime. Médiane 2027 à 4,6 %. Aller-retour puis S&P 500 +0,01 %, 10 ans −0,07 pt à 4,94 %."
+    },
+    {
+     "date": "09/12",
+     "fait": "FedWatch vers 95 % pour +0,25 pt. Le 08/12, Trump écrit aux membres de la Fed. Le 2 ans finit à 4,84 % (+0,05 pt), le 10 ans à 5,00 %."
+    },
+    {
+     "date": "08/12",
+     "fait": "FedWatch : 94,9 % pour +0,25 pt, 5,1 % pour +0,50 pt. Les futures voient deux hausses en 2027 au lieu de trois. 2 ans à 4,82 %, 10 ans à 5,00 %."
+    }
+   ],
+   "sources": [
+    {
+     "titre": "The Fed Up Report · Closing Recap, 11/12",
+     "url": "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday"
+    },
+    {
+     "titre": "The Glass Desk · Weekly Market Review, 11/12",
+     "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+    },
+    {
+     "titre": "FXEmpire · The Week Ahead: Oracle, Micron, Retail Sales",
+     "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-oracle-micron-earnings-and-retail-sales-test-stocks-1651899"
+    },
+    {
+     "titre": "BLS · calendrier de décembre 2026",
+     "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+   ]
+  },
+  {
+   "id": "ia-tech",
+   "theme": "Entreprises",
+   "titre": "L'IA vacille : financement, Oracle et Micron",
+   "maj": "13/12",
+   "resume": "Le doute sur le financement des data centers a fait chuter Nvidia de 8,13 % sur la semaine. Broadcom a fait exception avec +10,60 %. Oracle publie lundi et Micron jeudi.",
+   "pourquoi": "Les valeurs de l'IA pèsent lourd dans le Nasdaq 100 et le S&P 500. Leurs résultats peuvent déplacer MNQ de plusieurs centaines de points en une nuit.",
+   "horizons": {
+    "court": "Oracle lundi soir donnerait le ton pour mardi. Micron jeudi soir pourrait créer un gap sur MNQ vendredi, jour des quatre sorcières.",
+    "moyen": "Si Oracle et Micron rassuraient sur la demande, la tech pourrait se stabiliser vers les fêtes. Sinon, la baisse pourrait s'étendre.",
+    "long": "Tant que le financement des data centers reste en doute, les rebonds de la tech pourraient rester fragiles."
+   },
+   "actifs": {
+    "MNQ": "Directement exposé à Oracle, Micron et Nvidia : volatilité possible après chaque publication.",
+    "MES": "Exposé via le poids de la tech, mais moins que MNQ.",
+    "MYM": "Moins exposé à l'IA, il pourrait mieux résister si seule la tech baisse.",
+    "MGC": "Peu lié directement ; une forte panique pourrait toutefois soutenir l'or comme refuge."
+   },
+   "surveiller": [
+    "Résultats d'Oracle, lundi 14/12 après la clôture (appel à 23h00)",
+    "Résultats de Micron, jeudi 17/12 après la clôture (appel à 22h30)",
+    "Audition de Lutnick sur les exportations de puces, jeudi 17/12",
+    "Entrée d'Anthropic dans le Nasdaq 100, lundi 21/12"
+   ],
+   "historique": [
+    {
+     "date": "11/12",
+     "fait": "Broadcom +8,72 %, Meta +5,9 %, Micron +6,62 %. Nasdaq +1,09 % mais −2,48 % sur la semaine. Nebius −17,1 % et CoreWeave −14,9 % sur la semaine."
+    },
+    {
+     "date": "10/12",
+     "fait": "Nscale suspend un data center faute de financement. Nasdaq −3,03 %, Nebius −10 %, Nvidia à 125,57 $ près de son plus bas 2026."
+    },
+    {
+     "date": "09/12",
+     "fait": "Nvidia +2,28 %, Micron +11,13 %, Nasdaq +0,16 %. Broadcom bat les attentes (35,44 Md$), environ +4 % après la clôture. Le 10/12, Adobe environ −5 % et futures Nasdaq 100 −0,95 %."
+    },
+    {
+     "date": "09/12",
+     "fait": "Futures Nasdaq 100 −1,11 % le matin, Nvidia −1 % avant l'ouverture, 10-Q attendu ce jour. Le 08/12, Nasdaq +0,84 %, Microsoft +3,99 % ; le DOJ inculpe trois personnes pour un détournement de GPU Nvidia vers la Chine."
+    },
+    {
+     "date": "07/12",
+     "fait": "Nvidia −5,76 % à 130,82 $, 10-Q repoussé. Tesla −10,37 %, fin des discussions de fusion avec SpaceX. Nasdaq −1,49 %, plus bas depuis le 25/11. Futures Nasdaq 100 +0,9 % le 08/12 au matin."
+    }
+   ],
+   "sources": [
+    {
+     "titre": "The Glass Desk · Weekly Market Review, 11/12",
+     "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-11-2026"
+    },
+    {
+     "titre": "Motley Fool · Stock Market Today, 11/12",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/"
+    },
+    {
+     "titre": "StockTitan · Earnings calendar, semaine du 14/12",
+     "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-14-2026"
+    },
+    {
+     "titre": "MLQ · Week ahead: Oracle, Micron, retail sales, three rate decisions",
+     "url": "https://mlq.ai/news/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions/"
+    }
+   ]
+  },
+  {
+   "id": "iran-ormuz",
+   "theme": "Géopolitique",
+   "titre": "Iran, Ormuz et le pétrole",
+   "maj": "13/12",
+   "resume": "Le WTI a perdu 7,16 % sur la semaine, à 77,20 $, sur l'espoir d'une réouverture d'Ormuz. Dimanche, l'Iran dit que trois pétroliers ont touché des mines, sans confirmation américaine. Araghchi pose ses conditions pour rouvrir le détroit.",
+   "pourquoi": "Le pétrole nourrit l'inflation, donc les décisions de la Fed. Un choc à Ormuz pourrait aussi faire fuir vers l'or.",
+   "horizons": {
+    "court": "L'incident de dimanche pourrait faire rebondir le pétrole à l'ouverture d'Asie. Un gap sur MGC ou les indices serait possible.",
+    "moyen": "Une vraie réouverture ferait baisser le pétrole et l'inflation, ce qui aiderait les indices. Un échec la ferait remonter.",
+    "long": "Tant qu'Ormuz reste fermé, la prime de risque sur le pétrole pourrait revenir à chaque incident."
+   },
+   "actifs": {
+    "MNQ": "Un pétrole en hausse relancerait la peur de l'inflation, négatif pour MNQ.",
+    "MES": "Les pétrolières amortiraient en partie, mais l'effet taux resterait négatif.",
+    "MYM": "Chevron et les industrielles rendent MYM sensible aux deux sens du pétrole.",
+    "MGC": "Une escalade soutiendrait l'or comme refuge ; une paix réduirait cette prime."
+   },
+   "surveiller": [
+    "Confirmation ou non des pétroliers touchés le 13/12",
+    "Réponse de Washington à l'offre iranienne sur Ormuz",
+    "Stocks de pétrole EIA, mercredi 16/12 à 16h30"
+   ],
+   "historique": [
+    {
+     "date": "13/12",
+     "fait": "Les Gardiens de la révolution disent que trois pétroliers ont touché des mines à Ormuz. Ni les forces US ni l'UKMTO ne confirment."
+    },
+    {
+     "date": "11/12",
+     "fait": "WTI à 77,20 $, −7,16 % sur la semaine, plus bas depuis août. Brent vers 84,77 $. Araghchi évoque une réouverture si le mémorandum d'Islamabad est respecté."
+    },
+    {
+     "date": "11/12",
+     "fait": "L'Iran transmet une offre pour rouvrir Ormuz. La Chambre vote 213 à 208 contre une action militaire sans le Congrès. WTI −4,6 % à 78,13 $."
+    },
+    {
+     "date": "09/12",
+     "fait": "WTI −0,13 % à 82,18 $. Stocks EIA +2,4 M de barils. Attaque houthie sur un site gazier saoudien. Le 10/12, Trump parle de « gagner la guerre » avec l'Iran."
+    },
+    {
+     "date": "08/12",
+     "fait": "WTI +0,86 % à 82,29 $, fin de trois baisses de suite. Bessent dit l'Iran en dépression. 82,17 $ le 09/12 au matin, sans nouvel incident vérifié."
+    }
+   ],
+   "sources": [
+    {
+     "titre": "LB.ua · Iran says three oil tankers hit mines, 13/12",
+     "url": "https://en.lb.ua/news/2026/12/13/54302_iran_says_three_oil_tankers_hit.html"
+    },
+    {
+     "titre": "Shipping Telegraph · Iran left with no oil at sea, 11/12",
+     "url": "https://shippingtelegraph.com/shipping-reports/us-claims-iran-left-with-no-oil-at-sea-as-hormuz-proposal-still-on-table/"
+    },
+    {
+     "titre": "Eurasia Business News · Stock Market at Close, 11/12",
+     "url": "https://eurasiabusinessnews.com/2026/12/12/stock-market-at-close-december-11-2026-nasdaq-rebounds-1-1-but-wall-street-ends-a-rough-week/"
+    },
+    {
+     "titre": "The Library · Forex Day Close Report, 11/12",
+     "url": "https://thelibraryestate.com/forex-day-close-report-dollar-extends-weekly-winning-streak-as-oil-plunge-eases-risk-premium-dec-11-2026/"
+    }
+   ]
+  },
+  {
+   "id": "dollar-yen",
+   "theme": "Macro",
+   "titre": "Dollar fort, BoJ et BCE en hausse, or hésitant",
+   "maj": "13/12",
+   "resume": "Le DXY finit à 105,51, septième semaine de hausse. La BoE, la BCE et la BoJ pourraient monter leurs taux cette semaine. L'or finit vers 3 745 $, en baisse sur la semaine.",
+   "pourquoi": "Si les autres banques centrales montent aussi, le dollar pourrait se calmer. Une hausse de la BoJ peut aussi forcer des ventes sur les actifs financés en yen.",
+   "horizons": {
+    "court": "Jeudi (BoE et BCE) et la nuit de jeudi à vendredi (BoJ) pourraient faire bouger le dollar, l'or et les futures en session d'Asie.",
+    "moyen": "Un dollar qui se retourne soutiendrait l'or et les indices ; un dollar qui monte encore les freinerait.",
+    "long": "Un resserrement « synchrone » des banques centrales pourrait réduire la liquidité mondiale pendant des mois."
+   },
+   "actifs": {
+    "MNQ": "Un yen qui monte brutalement pourrait forcer des ventes sur la tech.",
+    "MES": "Même risque que MNQ, en plus amorti.",
+    "MYM": "Un dollar fort pèse sur les multinationales du Dow.",
+    "MGC": "Très sensible au dollar : un DXY en baisse après la BCE ou la BoJ l'aiderait."
+   },
+   "surveiller": [
+    "BoE jeudi 17/12 à 13h00",
+    "BCE jeudi 17/12 à 14h15",
+    "BoJ vendredi 18/12, heure de Tokyo",
+    "Dollar yen autour de 161"
+   ],
+   "historique": [
+    {
+     "date": "11/12",
+     "fait": "DXY à 105,51 (−0,15 %), +0,58 % sur la semaine. Dollar yen à 161,39. Or vers 3 745 $, environ −1,4 % sur la semaine selon Reuters."
+    },
+    {
+     "date": "10/12",
+     "fait": "Le DXY finit à son plus haut, 105,76 (+1,06 %). L'or recule de 2,29 % à 3 714,9 $."
+    },
+    {
+     "date": "09/12",
+     "fait": "DXY au plus haut à 105,24 après la Fed, puis 104,61 (−0,14 %). Or +1,79 % à 3 864,90 $. Le 10/12 au matin, DXY vers 104,77 et or vers 3 772 $."
+    },
+    {
+     "date": "08/12",
+     "fait": "DXY +0,10 % à 104,74. Or vers 3 794 $ le 09/12 au matin (−0,07 %). Nikkei −1,10 % mercredi."
+    },
+    {
+     "date": "07/12",
+     "fait": "DXY −0,26 % à 104,30. Yen vers 161 pour un dollar. Or au comptant −0,44 % à 3 777,30 $ ; futures or +0,43 % à 3 801,10 $ le 08/12 au matin."
+    }
+   ],
+   "sources": [
+    {
+     "titre": "The Library · Forex Day Close Report, 11/12",
+     "url": "https://thelibraryestate.com/forex-day-close-report-dollar-extends-weekly-winning-streak-as-oil-plunge-eases-risk-premium-dec-11-2026/"
+    },
+    {
+     "titre": "Eurasia Business News · Stock Market at Close, 11/12",
+     "url": "https://eurasiabusinessnews.com/2026/12/12/stock-market-at-close-december-11-2026-nasdaq-rebounds-1-1-but-wall-street-ends-a-rough-week/"
+    },
+    {
+     "titre": "Trading Economics · Week Ahead, 14/12",
+     "url": "https://tradingeconomics.com/articles/12112026162654.htm"
+    },
+    {
+     "titre": "MLQ · Week ahead: Oracle, Micron, retail sales, three rate decisions",
+     "url": "https://mlq.ai/news/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions/"
+    }
+   ]
+  }
+ ],
+ "aVenir": [
+  {
+   "d": "2026-12-23T14:30:00+01:00",
+   "t": "Core PCE Price Index m/m",
+   "titreFr": "Inflation PCE de novembre",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "La mesure d'inflation préférée de la Fed. Un chiffre chaud renforcerait la hausse attendue le 27/01."
+  },
+  {
+   "d": "2026-12-23T14:30:00+01:00",
+   "t": "Final GDP q/q",
+   "titreFr": "PIB du 3e trimestre, troisième estimation",
+   "c": "USD",
+   "impact": "Medium",
+   "pourquoi": "Dernière lecture de la croissance d'été : une révision forte appuierait la Fed dure."
+  },
+  {
+   "d": "2027-01-05T16:00:00+01:00",
+   "t": "JOLTS Job Openings",
+   "titreFr": "Offres d'emploi JOLTS de novembre",
+   "c": "USD",
+   "impact": "Medium",
+   "pourquoi": "Après un emploi de novembre négatif, il dirait si le marché du travail ralentit vraiment."
+  },
+  {
+   "d": "2027-01-08T14:30:00+01:00",
+   "t": "Non-Farm Employment Change",
+   "titreFr": "Emploi de décembre (NFP)",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "Le dernier emploi avant le FOMC. Un deuxième mois négatif pourrait faire douter de la hausse de janvier."
+  },
+  {
+   "d": "2027-01-13T14:30:00+01:00",
+   "t": "CPI m/m",
+   "titreFr": "Inflation CPI de décembre",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "Le cœur est à 2,9 % : une nouvelle hausse rendrait la hausse du 27/01 très probable."
+  },
+  {
+   "d": "2027-01-14T14:30:00+01:00",
+   "t": "PPI m/m",
+   "titreFr": "Prix à la production de décembre",
+   "c": "USD",
+   "impact": "Medium",
+   "pourquoi": "Les prix des producteurs annoncent parfois ceux des consommateurs."
+  },
+  {
+   "d": "2027-01-27T00:00:00+01:00",
+   "t": "Federal Funds Rate",
+   "titreFr": "Décision de la Fed (FOMC)",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "Le marché y voit une hausse de 0,25 pt. Réunion les 26 et 27/01, sans projections ; heure de la décision non lue sur la source."
+  },
+  {
+   "d": "2027-01-28T14:30:00+01:00",
+   "t": "Advance GDP q/q",
+   "titreFr": "PIB du 4e trimestre, première estimation",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "La croissance du trimestre de la guerre et de la hausse du pétrole : un chiffre faible relancerait la peur de récession."
+  },
+  {
+   "d": "2027-01-28T14:30:00+01:00",
+   "t": "Core PCE Price Index m/m",
+   "titreFr": "Inflation PCE de décembre",
+   "c": "USD",
+   "impact": "High",
+   "pourquoi": "Publiée le lendemain du FOMC : elle pourrait changer le ton pour la réunion de mars."
+  }
+ ],
+ "comprendre": [
+  {
+   "titre": "Pourquoi le vendredi des quatre sorcières peut être agité",
+   "texte": "Le 18/12, des options et des futures sur actions et indices expirent en même temps. Les grands acteurs ferment ou roulent d'énormes positions. Le S&P 500 et le Nasdaq 100 se rééquilibrent aussi à la clôture. Les volumes peuvent donc exploser, surtout en fin de séance. Les prix peuvent être attirés vers des niveaux où beaucoup d'options se concentrent. Les mouvements de ce jour ne disent pas toujours la vraie direction."
+  },
+  {
+   "titre": "Pourquoi une hausse de la BoJ peut secouer le Nasdaq",
+   "texte": "Pendant des années, des fonds ont emprunté en yen, peu cher, pour acheter des actifs qui rapportent plus, comme la tech US. Si la BoJ monte ses taux, emprunter en yen coûte plus cher. Le yen peut alors monter vite. Ces fonds doivent parfois vendre leurs actifs pour rembourser. Cela peut provoquer une baisse rapide du Nasdaq, souvent pendant la session d'Asie."
+  },
+  {
+   "titre": "Pourquoi un pétrole en baisse peut aider les indices",
+   "texte": "Le pétrole entre dans le prix de l'essence, des transports et de nombreux produits. S'il baisse, l'inflation des mois suivants pourrait ralentir. La Fed aurait alors moins besoin de monter ses taux. Des taux attendus plus bas rendent les actions plus attractives. Mais si le pétrole baisse à cause d'une récession, l'effet peut être inverse."
+  }
+ ],
+ "glossaire": [
+  {
+   "terme": "FOMC",
+   "definition": "Le comité de la Fed qui décide du taux directeur américain."
+  },
+  {
+   "terme": "FedWatch",
+   "definition": "Outil du CME qui traduit les prix des futures en probabilité de décision de la Fed."
+  },
+  {
+   "terme": "PPI",
+   "definition": "Indice des prix à la production : l'inflation côté entreprises."
+  },
+  {
+   "terme": "PCE",
+   "definition": "Mesure d'inflation des dépenses des ménages, préférée par la Fed."
+  },
+  {
+   "terme": "Inflation cœur",
+   "definition": "L'inflation sans l'énergie ni l'alimentation, plus stable."
+  },
+  {
+   "terme": "Quatre sorcières",
+   "definition": "Expiration simultanée d'options et de futures, chaque trimestre, un vendredi."
+  },
+  {
+   "terme": "Rééquilibrage d'indice",
+   "definition": "Ajustement du poids des actions dans un indice, qui force des achats et des ventes."
+  },
+  {
+   "terme": "CDS",
+   "definition": "Assurance contre le défaut d'une entreprise ; plus il monte, plus le risque perçu est élevé."
+  },
+  {
+   "terme": "BoJ",
+   "definition": "La banque centrale du Japon."
+  },
+  {
+   "terme": "Carry trade",
+   "definition": "Emprunter dans une devise peu chère, comme le yen, pour placer ailleurs à meilleur rendement."
+  },
+  {
+   "terme": "DXY",
+   "definition": "Indice du dollar face à six grandes devises, dont l'euro et le yen."
+  },
+  {
+   "terme": "VIX",
+   "definition": "Indice de la volatilité attendue sur le S&P 500 ; il monte quand la peur monte."
+  },
+  {
+   "terme": "Budget provisoire",
+   "definition": "Loi qui finance l'État pour une courte durée afin d'éviter un shutdown."
+  }
+ ]
+}
