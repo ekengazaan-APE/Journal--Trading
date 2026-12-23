@@ -1011,7 +1011,7 @@ function syncSetCode(c){try{c?localStorage.setItem('sync_code',c):localStorage.r
 // ── SÉCURITÉ DU CODE DE SYNCHRO (étape 0) ──────────────────────────────────
 // Le code est la seule clé d'accès au journal : get_journal et save_journal
 // acceptent n'importe quel code avec la clé publique présente dans ce fichier.
-var APP_BUILD='v2.12 · synthèse proposée et rubrique Contexte · 09/11/2026';
+var APP_BUILD='v2.13 · alarmes retirées · 23/12/2026';
 var SYNC_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 symboles : 256 % 32 = 0, aucun biais
 var SYNC_MASK='•••• •••• •••• ••••';                  // longueur fixe : ne révèle rien du code
 var _syncWriteSeq=0;      // compteur d'écritures locales (détecte une saisie pendant un changement de code)
@@ -4300,17 +4300,7 @@ function formeSave(){
   r.verdict=formeVerdict(r,S);
   DB._s('tj_forme',formeList().filter(function(x){return x.key!==r.key;}).concat([r]).slice(-400));
   _forme={};var m=FORME_TXT[r.verdict];toast('Check de forme : '+m[1]);
-  speakFR(r.verdict==='vert'?'Forme correcte. Bonne session.':r.verdict==='orange'?'Forme moyenne. Demi-taille, A plus uniquement, un trade maximum.':'Forme basse. La session est déconseillée aujourd’hui.');
   formeRefresh();
-}
-function formeBannerHTML(t){
-  var S=getSettings();if(!formeOn(S))return '';
-  var ms=zonedToMs(t.entryAt,PARIS),se=sessionOf(ms,S);if(!se)return '';
-  var e=formeFor(formeKey(ms,se,S));
-  if(!e)return '<div class="v2-warn" style="font-size:13px">Check de forme pas fait pour la session '+esc(se.label)+'. <button class="v2-link" onclick="closeModal();nav(\'dashboard\')">Le faire maintenant</button></div>';
-  if(e.verdict==='orange')return '<div class="v2-warn" style="font-size:13px"><b style="color:var(--yellow)">Forme moyenne.</b> Demi-taille, A+ uniquement, un trade maximum.</div>';
-  if(e.verdict==='rouge')return '<div class="v2-warn" style="font-size:13px;border-color:rgba(155,93,229,0.5);background:rgba(155,93,229,0.08)"><b style="color:var(--red)">Forme basse : session déconseillée.</b> Un trade pris maintenant sera noté en écart.</div>';
-  return '';
 }
 function planReminderHTML(a,st){
   var S=getSettings(),C=v2Compute();
@@ -4319,7 +4309,7 @@ function planReminderHTML(a,st){
     +(st.stopAmt>0?' ou '+fmtUSD(-st.stopAmt):'')+' · '+S.maxTradesDay+' trades max · '+win
     +'<br><b>Aujourd’hui sur '+esc(a.name)+'</b> · '+st.todayTrades+' trade'+(st.todayTrades>1?'s':'')+', '+st.todayLosses+' perte'+(st.todayLosses>1?'s':'')+', '+fmtUSD(st.todayNet,true)+'</div>';
 }
-// ── Pause après perte : bandeau, compte à rebours, voix ────────────────────
+// ── Pause après perte : bandeau, compte à rebours ────────────────────
 function fmtCountdown(ms){var s=Math.max(0,Math.ceil(ms/1000));return pad2(Math.floor(s/60))+':'+pad2(s%60);}
 function cooldownBannerHTML(cd,compact){
   return '<div class="v2-cd"><span style="font-size:12px;font-weight:800;letter-spacing:0.3px;color:var(--yellow)">⏳ PAUSE APRÈS PERTE</span>'
@@ -4327,94 +4317,15 @@ function cooldownBannerHTML(cd,compact){
     +'<span class="v2-cd-txt">Ta dernière perte était notée <b>'+esc(cd.label)+'</b> : pause de <b>'+cd.min+' min</b>.'
     +(compact?'':' Tu peux enregistrer un trade, mais il sera marqué en écart <b>revanche</b>.')+'</span></div>';
 }
-var _cdSpoken={};
 function cdTick(){
   var els=document.querySelectorAll('[data-cd-until]');if(!els.length)return;
   els.forEach(function(el){var u=+el.getAttribute('data-cd-until'),left=u-Date.now();
     if(left>0){el.textContent=fmtCountdown(left);return;}
     el.textContent='00:00';var box=el.closest('.v2-cd');
     if(box)box.innerHTML='<span style="font-size:12px;font-weight:800;letter-spacing:0.3px;color:var(--green)">✓ PAUSE TERMINÉE</span><span class="v2-cd-txt">Relis ton plan et ta check-list avant le prochain trade.</span>';
-    if(!_cdSpoken[u]){_cdSpoken[u]=1;speakFR('Pause terminée. Relis ton plan avant de reprendre.');}
   });
 }
 try{setInterval(cdTick,1000);}catch(e){}
-// Voix françaises disponibles sur cet appareil, les plus naturelles en premier
-function frVoices(){
-  try{
-    if(!('speechSynthesis' in window))return [];
-    // Voix « fantaisie » de macOS (Eddy, Flo, Grandma…) : très robotiques, reléguées en fin de liste
-    var robot=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
-    var rank=function(v){var n=v.name||'';if(robot.test(n))return 9;return (/Natural|Neural|Premium|Enhanced|amélioré/i.test(n)?0:/Online|Google/i.test(n)?1:/fr-FR/i.test(v.lang)?2:3);};
-    return window.speechSynthesis.getVoices().filter(function(v){return /^fr/i.test(v.lang);})
-      .sort(function(a,b){return rank(a)-rank(b)||String(a.name).localeCompare(String(b.name));});
-  }catch(e){return [];}
-}
-// Voix choisie : propre à chaque appareil (les voix disponibles diffèrent entre PC et téléphone), donc hors synchro
-function localVoiceName(){try{return localStorage.getItem('ui_voiceName')||'';}catch(e){return '';}}
-// Voix française du navigateur (garde-fous avancés + voix activée). force : bouton de test ; opt : {name, rate} pour essayer avant d'enregistrer
-function speakFR(txt,force,opt){
-  try{
-    var S=getSettings();if(!force&&!(S.guardV3&&S.voiceOn))return;
-    if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
-    var name=opt&&opt.name!==undefined?opt.name:localVoiceName(),rate=num(opt&&opt.rate!==undefined?opt.rate:S.voiceRate)||1;
-    var u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=Math.max(0.5,Math.min(2,rate));
-    var vs=frVoices(),pick=name?vs.find(function(v){return v.name===name;}):null;
-    if(pick||vs.length){u.voice=pick||vs[0];u.lang=u.voice.lang;}
-    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-  }catch(e){}
-}
-// Remplit la liste des voix dans les réglages (les voix arrivent parfois après le chargement de la page)
-function fillVoiceSelect(){
-  var el=document.getElementById('st-voice');if(!el)return;
-  var cur=el.getAttribute('data-cur')||'',vs=frVoices();
-  el.innerHTML='<option value="">Automatique (la plus naturelle trouvée)</option>'+vs.map(function(v){
-    return '<option value="'+esc(v.name)+'"'+(v.name===cur?' selected':'')+'>'+esc(v.name)+(v.localService?'':' · en ligne')+'</option>';}).join('')
-    +(cur&&!vs.some(function(v){return v.name===cur;})?'<option value="'+esc(cur)+'" selected>'+esc(cur)+' (absente sur cet appareil)</option>':'');
-  var n=document.getElementById('st-voice-n');if(n)n.textContent=vs.length?vs.length+' voix françaises sur cet appareil':'Aucune voix française trouvée sur cet appareil';
-}
-try{if('speechSynthesis' in window)window.speechSynthesis.addEventListener('voiceschanged',fillVoiceSelect);}catch(e){}
-function stVoiceTest(){
-  var el=document.getElementById('st-voice'),r=document.querySelector('[data-s="voiceRate"]');
-  speakFR('Perte enregistrée. Pause de cinq minutes avant le prochain trade.',true,{name:el?el.value:'',rate:r?r.value:1});
-}
-// ── Personne de confiance : e-mail via EmailJS quand le stop journée est forcé ──
-// Destinataire fixé dans le modèle EmailJS : aucune adresse n'est stockée dans le journal.
-function trustReady(S){S=S||getSettings();var t=S.trust||{};return !!(S.guardV3&&t.on&&t.svc&&t.tpl&&t.key);}
-function trustSend(cfg,params,cb){
-  try{
-    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({service_id:cfg.svc,template_id:cfg.tpl,user_id:cfg.key,template_params:params})})
-      .then(function(r){return r.text().then(function(x){if(cb)cb(r.ok,x);});})
-      .catch(function(e){if(cb)cb(false,e&&e.message);});
-  }catch(e){if(cb)cb(false,e&&e.message);}
-}
-function trustQueue(){try{return JSON.parse(localStorage.getItem('ui_trustQueue')||'[]');}catch(e){return [];}}
-function trustQueueSet(q){try{localStorage.setItem('ui_trustQueue',JSON.stringify(q.slice(-20)));}catch(e){}}
-// Renvoie les e-mails restés en attente (hors ligne au moment du stop forcé)
-function trustFlush(){
-  var S=getSettings();if(!trustReady(S))return;var q=trustQueue();if(!q.length)return;
-  var p=q.shift();trustQueueSet(q);
-  trustSend(S.trust,p,function(ok){if(!ok){var q2=trustQueue();q2.unshift(p);trustQueueSet(q2);}else if(trustQueue().length)setTimeout(trustFlush,1500);});
-}
-function trustNotifyForce(){
-  var S=getSettings();if(!trustReady(S)||!_tf)return;
-  var a=tfAcc(),st=a?accountState(a,v2Compute()):null;
-  var p={prenom:S.trust.name||'',heure:frDT(parisNow())+' (heure de Paris)',compte:a?a.name:'',motifs:st?st.reasons.join(', '):'',
-    raison:String(_tf.override||'').trim(),pnl_jour:st?fmtUSD(st.todayNet,true):'',pertes:st?String(st.todayLosses):'',trades:st?String(st.todayTrades):''};
-  trustSend(S.trust,p,function(ok){
-    if(ok)toast((S.trust.name||'Ta personne de confiance')+' est prévenue par e-mail');
-    else{var q=trustQueue();q.push(p);trustQueueSet(q);toast('E-mail pas encore parti : nouvel essai automatique','err');}
-  });
-}
-try{window.addEventListener('online',trustFlush);setTimeout(trustFlush,5000);}catch(e){}
-
-// Après l'enregistrement d'un trade : si c'est une perte qui vient de passer à plat, la voix annonce la suite
-function guardAfterSave(it){
-  var C=v2Compute(),S=C.S;if(!S.guardV3||!isDone(it,S)||it.c.outcome!=='Loss')return;
-  var a=C.accById[it.t.accountId];if(!a)return;var st=accountState(a,C);
-  if(st.state==='stop')speakFR('Perte enregistrée. Stop journée : '+st.reasons.join(', ')+'. Ferme Tradovate, ta journée est terminée.');
-  else if(st.cooldown&&st.cooldown.active)speakFR('Perte enregistrée. Trade noté '+st.cooldown.label+'. Pause de '+st.cooldown.min+' minutes avant le prochain trade.');
-}
 // ── Calendrier économique et garde-fou news (actif si garde-fous avancés + news activés) ──
 // Source : /api/calendar, fonction Netlify qui relaie le flux public de la semaine (Forex Factory, non officiel).
 // Le calendrier est gardé en cache sur l'appareil ; le marquage d'un trade est enregistré sur le trade lui-même.
@@ -4517,11 +4428,6 @@ function newsWindowAt(ms,events,before,after){
 }
 function newsWindowFor(ms,S){S=S||getSettings();if(!newsActive(S))return null;return newsWindowAt(ms,calEvents(S),num(S.newsBefore)||0,num(S.newsAfter)||0);}
 function impactDot(i){return '<span title="'+(i==='High'?'Fort impact':i==='Medium'?'Impact moyen':i==='Ent'?'Résultats d’entreprise':'Faible impact')+'" style="display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0;background:'+(i==='High'?'var(--red)':i==='Medium'?'var(--yellow)':i==='Ent'?'var(--accent2)':'var(--muted)')+'"></span>';}
-function newsBannerHTML(w,compact){
-  return '<div class="v2-cd" style="border-color:rgba(155,93,229,0.55);background:rgba(155,93,229,0.10)"><span style="font-size:12px;font-weight:800;letter-spacing:0.3px;color:var(--red)">📰 FENÊTRE NEWS</span>'
-    +'<span class="v2-cd-txt"><b>'+esc(newsLabel(w.ev.t))+'</b> ('+esc(w.ev.c)+') à <b>'+hm(w.ev.ms)+'</b> · pas d’entrée de '+hm(w.start)+' à '+hm(w.end)
-    +(compact?'':'. Un trade pris maintenant sera marqué en écart « entrée pendant une news ».')+'</span></div>';
-}
 function newsRowHTML(e,S,now){
   var past=e.ms<now-(num(S.newsAfter)||0)*60000;
   var inSess=sessionOf(e.ms,S);
@@ -4534,12 +4440,11 @@ function newsRowHTML(e,S,now){
 function calAgendaHTML(){
   var S=getSettings();if(!newsActive(S))return '';
   if(!_cal.events)return '<div class="v2-note">📅 Calendrier économique : '+(_cal.err?esc(_cal.err)+' <button class="v2-link" onclick="calFetch(true)">Réessayer</button>':'chargement…')+'</div>';
-  var ev=annDisplay(),now=Date.now(),dk=dayKeyOf(now,S),w=newsWindowFor(now,S);
+  var ev=annDisplay(),now=Date.now(),dk=dayKeyOf(now,S);
   var today=ev.filter(function(e){return dayKeyOf(e.ms,S)===dk;}),next=ev.find(function(e){return e.ms>now;});
   var nextTxt=next?esc(newsLabel(next.t))+' '+(dayKeyOf(next.ms,S)===dk?'à '+hm(next.ms):'le '+frDate(msToZoned(next.ms,PARIS).slice(0,10)).slice(0,5)+' à '+hm(next.ms)):'aucune cette semaine';
   return '<div style="margin-top:12px"><div class="flex-between" style="margin-bottom:6px;gap:8px;flex-wrap:wrap"><span style="font-size:12px;letter-spacing:0.3px;font-weight:800;color:var(--muted)">📅 ANNONCES DU JOUR · clique pour la fiche</span>'
     +'<span style="font-size:12px;color:var(--muted)">Prochaine : '+nextTxt+'</span></div>'
-    +(w?newsBannerHTML(w,true):'')
     +(today.map(function(e){return newsRowHTML(e,S,now);}).join('')||'<div style="font-size:13px;color:var(--muted);padding:6px 0">Aucune news retenue aujourd’hui.</div>')
     +(_cal.err?'<div style="font-size:12px;color:var(--yellow);margin-top:4px">Dernière mise à jour impossible : '+esc(_cal.err)+'</div>':'')+'</div>';
 }
@@ -4570,14 +4475,11 @@ function mountTVNews(){
   box.appendChild(sc);
 }
 function calRefreshViews(){try{tdAutoPaint();}catch(e){}var a=document.getElementById('cal-agenda');if(a)a.innerHTML=calAgendaHTML();var w=document.getElementById('cal-week');if(w)w.innerHTML=calWeekHTML();var t=document.getElementById('cal-week-td');if(t)t.innerHTML=calWeekHTML();var x=document.getElementById('td-windows');if(x)x.innerHTML=tdWindowsHTML();}
-// Toutes les secondes : annonce vocale à l'ouverture d'une fenêtre news ; toutes les 30 s : agenda rafraîchi
-var _newsSpoken={},_newsTickN=0;
+// Toutes les 30 s : agenda rafraîchi, sans alarme
+var _newsTickN=0;
 function newsTick(){
   if(!newsActive())return;_newsTickN++;
   if(_newsTickN%30===0){calRefreshViews();calFetch(false);}
-  var w=newsWindowFor(Date.now());
-  if(w&&w.phase==='avant'&&!_newsSpoken[w.ev.ms]){_newsSpoken[w.ev.ms]=1;calRefreshViews();
-    speakFR('Attention, news à fort impact à '+hm(w.ev.ms)+' : '+newsLabel(w.ev.t)+'. Pas d’entrée jusqu’à '+hm(w.end)+'.');}
 }
 try{setInterval(newsTick,1000);}catch(e){}
 function cockpitHTML(){
@@ -4657,7 +4559,6 @@ function pxCalc(){
   if(after!==null&&after<=0)al.push('<div class="v2-alert">Si le SL est touché, le compte passe sous le MLL.</div>');
   if(st.tightOn)al.push('<div class="v2-warn">Marge MLL sous '+fmtUSD(st.tight)+' : <b>si ce trade perd, ta journée est finie.</b></div>');
   else if(st.state==='warn')al.push('<div class="v2-warn">'+planReminderHTML(a,st)+'</div>');
-  var nw=newsWindowFor(Date.now(),C.S);if(nw)al.push(newsBannerHTML(nw,false));
   var errs=v.errors.filter(function(e){return ['entry','slInitial','tpInitial','contracts'].indexOf(e.f)>=0;}).map(function(e){return e.m;});
   var ok=!errs.length&&!over&&!(after!==null&&after<=0);
   el.innerHTML=html+al.join('')+(errs.length&&(P.entry!==null||P.sl!==null)?'<div class="v2-note">'+errs.map(esc).join(' · ')+'</div>':'')
@@ -4681,7 +4582,6 @@ function pxResult(id,kind){
   var price=kind==='tp'?t.tpInitial:kind==='sl'?t.slInitial:t.entry;
   t.exits=[{price:price,contracts:num(t.contracts),at:parisNow()}];t.updatedAt=now;
   DB.trades=DB.trades.map(function(x){return x.id===id?t:x;});
-  var it2=v2Compute().byId[id];if(it2)guardAfterSave(it2);
   toast(kind==='tp'?'TP enregistré':kind==='sl'?'Perte enregistrée':'BE enregistré');nav(currentPage);
 }
 // Rattache un trade importé au plan (ou au trade saisi à la main) qui l'annonçait
@@ -5010,8 +4910,6 @@ function tvImportCommit(){
   if(!add.length){toast('Rien de nouveau à importer');return;}
   DB.trades=DB.trades.map(function(x){return x&&merged[x.id]?merged[x.id]:x;}).concat(add.filter(function(t){return !merged[t.id];}));
   closeModal();_tvi=null;
-  var last=add.slice().sort(function(a,b){return zonedToMs(b.entryAt,PARIS)-zonedToMs(a.entryAt,PARIS);})[0],it=v2Compute().byId[last.id];
-  if(it&&isDone(it,getSettings()))guardAfterSave(it);
   toast(add.length+' trade'+(add.length>1?'s':'')+' importé'+(add.length>1?'s':'')+' · à documenter : setup, note, capture, commentaire');
   tvTab='open';nav('trades');
 }
@@ -5243,18 +5141,14 @@ function tfRefresh(){
   if(g&&a&&!_tf.editing){
     var st=accountState(a,C);
     if(st.state==='stop'&&!_tf.forced){
-      if(!_tf.spoke){_tf.spoke=1;speakFR('Stop journée. '+st.reasons.join(', ')+'. Ferme Tradovate.');}
       g.innerHTML='<div class="v2-stop"><div style="font-size:15px;font-weight:900;letter-spacing:0.3px;color:var(--red)">STOP JOURNÉE</div><div style="font-size:13px;margin:6px 0 10px">'+esc(st.reasons.join(' · '))+'</div>'+planReminderHTML(a,st)
         +'<label style="margin-top:10px;display:block">POUR FORCER, ÉCRIS POURQUOI (ENREGISTRÉ COMME ÉCART)</label><textarea id="tf-override" oninput="_tf.override=this.value;document.getElementById(\'tf-force\').disabled=this.value.trim().length<15" placeholder="15 caractères minimum">'+esc(_tf.override)+'</textarea>'
-        +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Fermer, je m’arrête</button><button class="btn btn-danger" id="tf-force" '+(_tf.override.trim().length<15?'disabled':'')+' onclick="_tf.forced=true;trustNotifyForce();tfRefresh()">Forcer</button></div></div>';
+        +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Fermer, je m’arrête</button><button class="btn btn-danger" id="tf-force" '+(_tf.override.trim().length<15?'disabled':'')+' onclick="_tf.forced=true;tfRefresh()">Forcer</button></div></div>';
       document.querySelectorAll('#modal-body .form-grid, #tf-foot').forEach(function(x){x.style.display='none';});return;
     }
     document.querySelectorAll('#modal-body .form-grid, #tf-foot').forEach(function(x){x.style.display='';});
     var cd=st.cooldown&&st.cooldown.active&&!_tf.forced?st.cooldown:null;
-    var nwin=newsWindowFor(zonedToMs(t.entryAt,PARIS),S);
-    if(nwin&&!_tf.spokeNews){_tf.spokeNews=1;speakFR('Attention, news à fort impact à '+hm(nwin.ev.ms)+' : '+newsLabel(nwin.ev.t)+'.');}
-    if(cd&&!_tf.spoke){_tf.spoke=1;speakFR('Pause en cours. Encore '+Math.max(1,Math.ceil((cd.until-Date.now())/60000))+' minutes avant ton prochain trade.');}
-    g.innerHTML=formeBannerHTML(t)+(nwin?newsBannerHTML(nwin,false):'')+(cd?cooldownBannerHTML(cd,false):'')+(st.state==='warn'||_tf.forced?'<div class="v2-warn">'+(_tf.forced?'<b style="color:var(--red)">Stop journée forcé.</b> ':'')+planReminderHTML(a,st)+'</div>':'');
+    g.innerHTML=(cd?cooldownBannerHTML(cd,false):'')+(st.state==='warn'||_tf.forced?'<div class="v2-warn">'+(_tf.forced?'<b style="color:var(--red)">Stop journée forcé.</b> ':'')+planReminderHTML(a,st)+'</div>':'');
   }else if(g)g.innerHTML='';
   // risque et taille
   var I=INSTR[t.instrument]||{},q=num(t.contracts);
@@ -5305,7 +5199,6 @@ function tfSave(close){
   var t=JSON.parse(JSON.stringify(_tf.t)),C=v2Compute(),a=C.accById[t.accountId],v=validateTrade(t,a);
   if(v.errors.length){toast('Corrige les champs en rouge','err');return;}
   if(close&&v.closeErrors.length){toast(v.closeErrors[0],'err');return;}
-  var prevIt=_tf.editing?C.byId[t.id]:null,wasDone=prevIt?isDone(prevIt,C.S):false;
   t.v=2;t.status=close?'closed':'open';t.snap=tfSnap();t.updatedAt=new Date().toISOString();
   t.exits=(t.exits||[]).filter(function(x){return num(x.price)!==null||num(x.contracts)!==null;});
   if(!_tf.editing){t.id=uid();t.createdAt=t.updatedAt;if(_tf.forced)t.overrideReason=_tf.override.trim();
@@ -5321,7 +5214,6 @@ function tfSave(close){
   try{localStorage.setItem('ui_lastTrade',JSON.stringify({accountId:t.accountId,instrument:t.instrument}));}catch(e){}
   closeModal();
   var it=v2Compute().byId[t.id];
-  if(it&&!wasDone)guardAfterSave(it);
   toast((close?'Trade clôturé':'Trade enregistré ouvert')+(list.length>1?' sur '+list.length+' comptes':'')+(it&&it.c.deviations.length?' · '+it.c.deviations.length+' écart'+(it.c.deviations.length>1?'s':''):''));
   nav(currentPage==='dashboard'?'dashboard':'trades');
 }
@@ -5502,24 +5394,16 @@ function settingsPage(){
 }
 // Carte des garde-fous avancés : propre à chaque utilisateur (enregistrée dans ses réglages synchronisés)
 function guardSettingsHTML(S,o,num2){
-  var T=S.trust||{},on=!!S.guardV3;
-  setTimeout(fillVoiceSelect,0);
-  var g=function(k,v,ph){return '<input data-g="'+k+'" value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'" autocomplete="off">';};
+  var on=!!S.guardV3;
   return '<div class="card" style="margin-bottom:14px"><div class="card-title">🛡️ GARDE-FOUS AVANCÉS · PROPRES À TON JOURNAL</div>'
-    +'<div class="v2-note">Une fois activés : un trade à plat compte tout de suite dans tes règles du jour (même avant d’être documenté), la pause après une perte dépend de la note du trade perdant, la voix t’annonce les pauses, le stop et les news à fort impact, et ta personne de confiance est prévenue si tu forces le stop journée. Rien ne bloque ton compte de trading.</div>'
+    +'<div class="v2-note">Une fois activés : un trade à plat compte tout de suite dans tes règles du jour (même avant d’être documenté), et la pause après une perte dépend de la note du trade perdant. Aucune alarme : ni voix, ni e-mail. Rien ne bloque ton compte de trading.</div>'
     +'<div class="form-grid" style="margin-top:10px">'
       +'<div class="form-group"><label>GARDE-FOUS AVANCÉS</label><select data-g="guardV3">'+o([['0','Désactivés'],['1','Activés']],on?'1':'0')+'</select></div>'
       +num2('cdA',S.cdA,'PAUSE APRÈS PERTE A+ OU A (MIN)','Toutes les confluences, aucun écart')
       +num2('cdB',S.cdB,'PAUSE APRÈS PERTE B (MIN)','Aucun écart')
       +num2('cdC',S.cdC,'PAUSE APRÈS PERTE C OU ÉCART (MIN)','Hors playbook, sans note ou avec écart')
-      +'<div class="form-group"><label>ALERTES VOCALES</label><select data-g="voiceOn">'+o([['0','Désactivées'],['1','Activées']],S.voiceOn?'1':'0')+'</select></div>'
-      +'<div class="form-group"><label>VOIX</label><select id="st-voice" data-g="voiceName" data-cur="'+esc(localVoiceName())+'"><option value="">Automatique (la plus naturelle trouvée)</option></select>'
-        +'<div id="st-voice-n" style="font-size:12px;color:var(--muted)"></div></div>'
-      +num2('voiceRate',S.voiceRate,'VITESSE DE LA VOIX','1 = normale · 0,8 plus lente · 1,2 plus rapide')
-      +'<div class="form-group"><label>ESSAI</label><button class="btn btn-ghost btn-sm" onclick="stVoiceTest()">🔊 Écouter cette voix</button>'
-        +'<div style="font-size:12px;color:var(--muted)">La voix est mémorisée sur cet appareil seulement : choisis-la aussi sur ton téléphone.</div></div>'
     +'</div>'
-    +'<div class="card-title" style="margin-top:14px">NEWS ÉCONOMIQUES · CALENDRIER ET FENÊTRE SANS ENTRÉE</div>'
+    +'<div class="card-title" style="margin-top:14px">NEWS ÉCONOMIQUES · CALENDRIER ET ÉCARTS NOTÉS EN SILENCE</div>'
     +'<div class="form-grid">'
       +'<div class="form-group"><label>GARDE-FOU NEWS</label><select data-g="newsOn">'+o([['0','Désactivé'],['1','Activé']],S.newsOn?'1':'0')+'</select></div>'
       +'<div class="form-group"><label>DEVISES SUIVIES</label><input data-g="newsCcy" value="'+esc(S.newsCcy||'USD')+'" placeholder="USD" autocomplete="off"><div style="font-size:12px;color:var(--muted)">Séparées par une virgule · USD pour MNQ, MES, MYM et MGC</div></div>'
@@ -5532,24 +5416,7 @@ function guardSettingsHTML(S,o,num2){
       +'<div class="form-group"><label>CHECK DE FORME</label><select data-g="formeOn">'+o([['1','Activé'],['0','Désactivé']],S.formeOn!==false?'1':'0')+'</select></div>'
       +num2('formeSleepGreen',S.formeSleepGreen,'SOMMEIL POUR UN VERT (H)','En dessous : orange, demi-taille')
       +num2('formeSleepRed',S.formeSleepRed,'SOMMEIL MINIMUM (H)','En dessous : rouge, session déconseillée')
-    +'</div>'
-    +'<div class="card-title" style="margin-top:14px">PERSONNE DE CONFIANCE · E-MAIL SI TU FORCES LE STOP JOURNÉE</div>'
-    +'<div class="form-grid">'
-      +'<div class="form-group"><label>ENVOI</label><select data-g="trust.on">'+o([['0','Désactivé'],['1','Activé']],T.on?'1':'0')+'</select></div>'
-      +'<div class="form-group"><label>PRÉNOM</label>'+g('trust.name',T.name,'Kiara')+'</div>'
-      +'<div class="form-group"><label>EMAILJS · SERVICE ID</label>'+g('trust.svc',T.svc,'service_xxxxxxx')+'</div>'
-      +'<div class="form-group"><label>EMAILJS · TEMPLATE ID</label>'+g('trust.tpl',T.tpl,'template_xxxxxxx')+'</div>'
-      +'<div class="form-group"><label>EMAILJS · PUBLIC KEY</label>'+g('trust.key',T.key,'Clé publique du compte')+'</div>'
-    +'</div>'
-    +'<div class="v2-note">L’adresse de la personne de confiance se règle dans le modèle EmailJS, pas ici. Variables disponibles dans le modèle : {{prenom}}, {{heure}}, {{compte}}, {{motifs}}, {{raison}}, {{pnl_jour}}, {{pertes}}, {{trades}}.</div>'
-    +'<button class="btn btn-ghost btn-sm" onclick="stTrustTest()">✉️ Envoyer un e-mail de test</button></div>';
-}
-function stTrustTest(){
-  var r=stCollect(),T=r.S.trust||{};
-  if(!T.svc||!T.tpl||!T.key){toast('Renseigne Service ID, Template ID et Public Key','err');return;}
-  toast('Envoi du test…');
-  trustSend(T,{prenom:T.name||'',heure:frDT(parisNow())+' (heure de Paris)',compte:'TEST',motifs:'Test',raison:'Ceci est un test du journal de trading : aucune règle n’a été franchie.',pnl_jour:'0 $',pertes:'0',trades:'0'},
-    function(ok,x){toast(ok?'E-mail de test envoyé':'Échec de l’envoi : '+String(x||'').slice(0,80),ok?'':'err');});
+    +'</div></div>';
 }
 function stCollect(){
   var S=getSettings(),CL=getChecklists(),E=[];
@@ -5565,13 +5432,10 @@ function stCollect(){
   document.querySelectorAll('[data-g]').forEach(function(el){
     var k=el.getAttribute('data-g'),v=el.value;
     if(k==='guardV3')S.guardV3=v==='1';
-    else if(k==='voiceOn')S.voiceOn=v==='1';
     else if(k==='newsOn')S.newsOn=v==='1';
     else if(k==='formeOn')S.formeOn=v==='1';
     else if(k==='newsCcy')S.newsCcy=String(v||'').toUpperCase().replace(/[^A-Z,\s]/g,'').trim()||'USD';
     else if(k==='newsImpact')S.newsImpact=v==='Medium'?'Medium':'High';
-    else if(k==='voiceName'){try{localStorage.setItem('ui_voiceName',String(v||''));}catch(e){}}
-    else if(k.indexOf('trust.')===0){S.trust=Object.assign({},S.trust||{});var f=k.slice(6);S.trust[f]=f==='on'?v==='1':String(v).trim();}
   });
   document.querySelectorAll('[data-t]').forEach(function(el){CL.thresholds[el.getAttribute('data-t')]=num(el.value);});
   document.querySelectorAll('[data-p]').forEach(function(el){var q=el.getAttribute('data-p').split('.'),pb=CL.playbooks[+q[0]];if(!pb)return;
@@ -5583,11 +5447,9 @@ function stCollect(){
   S.sessions.forEach(function(se){if(!hm.test(se.start)||!hm.test(se.end))E.push('Session '+se.label+' : heures au format 9:30');if(!se.label)E.push('Une session n’a pas de nom');});
   if(!hm.test(S.dayBoundary.time))E.push('Bascule de journée au format 17:00');
   ['maxLossesDay','maxTradesDay','revengeMin'].forEach(function(k){if(!(S[k]>=1))E.push('Valeur invalide : '+k);});
-  if(!(S.voiceRate>=0.5&&S.voiceRate<=2))E.push('Vitesse de la voix : entre 0,5 et 2');
   if(!(S.newsBefore>=0&&S.newsBefore<=120)||!(S.newsAfter>=0&&S.newsAfter<=120))E.push('Fenêtre news : entre 0 et 120 minutes');
   [['cdA','Pause A+ ou A'],['cdB','Pause B'],['cdC','Pause C']].forEach(function(k){if(!(S[k[0]]>=1&&S[k[0]]<=240))E.push(k[1]+' : entre 1 et 240 minutes');});
   if(!(S.formeSleepRed>=3&&S.formeSleepGreen>S.formeSleepRed&&S.formeSleepGreen<=10))E.push('Check de forme : sommeil minimum entre 3 et le seuil du vert (10 h max)');
-  if(S.trust&&S.trust.on&&(!S.trust.svc||!S.trust.tpl||!S.trust.key))E.push('Personne de confiance : Service ID, Template ID et Public Key obligatoires');
   if(!(S.beR>=0&&S.beR<1))E.push('Seuil BE entre 0 et 1 R');
   var th=CL.thresholds;if(!(th.aPlus>th.a&&th.a>th.b&&th.b>0&&th.aPlus<=100))E.push('Seuils de note : A+ > A > B > 0');
   CL.playbooks.forEach(function(pb){if(!pb.name)E.push('Un playbook n’a pas de nom');pb.criteria.forEach(function(c){if(!c.label)E.push(pb.name+' : critère sans libellé');if(!(c.weight>=0))E.push(pb.name+' : poids invalide');});});
