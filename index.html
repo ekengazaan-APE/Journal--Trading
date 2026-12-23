@@ -4093,15 +4093,16 @@ function applyContext(items,S,accById){
       var lossCount=S.stopMode==='consecutive'?consec:dayLosses;
       c.stopAtEntry=(lossCount>=S.maxLossesDay)||(stopAmt>0&&dayNet<=-stopAmt);
       if(tight>0&&dayLosses>=1){var mg=marginAtDayStart(acc,doneByDay,c.dayKey);if(mg!==null&&mg+dayNet<tight){c.stopAtEntry=true;c.tightStop=true;}}
+      c.sacrifice=c.strategy==='Xelios'&&!!sacOn(acc,c.dayKey,L);if(c.sacrifice){c.stopAtEntry=false;c.tightStop=false;}
       var D=[],pb=c.playbook;
-      if(c.maxSize1R!==null&&q&&q>c.maxSize1R)D.push('oversize');
+      if(!c.sacrifice&&c.maxSize1R!==null&&q&&q>c.maxSize1R)D.push('oversize');
       if(c.slWidened)D.push('slWidened');
       if(!c.sessionId)D.push('offSession');
       if((!pb&&!isUndoc(it))||(pb&&pb.instruments.indexOf(it.t.instrument)<0)||(c.grade==='C'&&!isUndoc(it)))D.push('offPlaybook');
       if(c.strategy==='Xelios'){
         if(c.addsUnplanned>0)D.push('addUnplanned');
         if(num(S.xelMaxEntries)>0&&c.nEntries>num(S.xelMaxEntries))D.push('xelEntries');
-        if(num(S.xelMaxLoss)>0&&c.net!==null&&c.net<-num(S.xelMaxLoss))D.push('xelLoss');
+        if(!c.sacrifice&&num(S.xelMaxLoss)>0&&c.net!==null&&c.net<-num(S.xelMaxLoss))D.push('xelLoss');
       }
       if(c.minSinceLoss!==null&&c.minSinceLoss<c.cooldownMin)D.push('revenge');
       if(c.nthOfDay>S.maxTradesDay)D.push('overtrading');
@@ -4198,6 +4199,32 @@ function capitalFor(filter){
   var s=accs.reduce(function(t,a){return t+(num(a.size)||0);},0);return s>0?s:50000;
 }
 
+// ── Compte Xelios sacrifiable (décision du 23/12/2026) ─────────────────────
+// Un compte que tu acceptes de perdre : choisi et écrit avant ton premier trade du jour, 2 comptes maximum par mois.
+// Ce jour-là, sur ce compte et en Xelios seulement, le stop journée sur pertes ne s'applique plus. Les 3 trades max et le DLL restent.
+// L'heure de la déclaration est posée par l'appareil. Un trade pris avant elle, le même jour, l'annule.
+var SAC_MAX_MONTH=2;
+function sacList(a){return ((a&&a.sacrifices)||[]).filter(function(x){return x&&!x.canceledAt;});}
+function sacOn(a,day,items){
+  var x=sacList(a).find(function(q){return q.day===day;});if(!x)return null;
+  var t0=Math.floor(Date.parse(x.at)/60000)*60000;if(!isFinite(t0))return null;
+  return (items||[]).some(function(it){return it.t.accountId===a.id&&!it.t.archived&&!it.t.deletedAt&&it.c.dayKey===day&&it.c.entryMs!==null&&it.c.entryMs<t0;})?null:x;
+}
+function sacMonth(accs,ym){return accs.filter(function(a){return sacList(a).some(function(x){return x.day.slice(0,7)===ym;});});}
+// Raison qui empêche de déclarer ce compte maintenant, ou '' si c'est possible
+function sacBlock(a,C,nowMs){
+  var S=C.S,day=dayKeyOf(nowMs,S),se=sessionOf(nowMs,S),M=sacMonth(C.accs,day.slice(0,7));
+  if(se)return 'La session '+se.label+' est en cours. Ce choix se fait avant, à froid.';
+  if(C.items.some(function(it){return it.t.accountId===a.id&&!it.t.archived&&it.c.dayKey===day;}))return 'Tu as déjà un trade aujourd’hui sur ce compte. Trop tard pour ce jour.';
+  if(!S.sessions.some(function(x){var o=sessionOccurrence(x,nowMs);return o&&dayKeyOf(o.start,S)===day;}))return 'Plus aucune session à venir aujourd’hui. Déclare-le avant la prochaine.';
+  if(M.length>=SAC_MAX_MONTH&&M.indexOf(a)<0)return 'Déjà '+SAC_MAX_MONTH+' comptes sacrifiables ce mois-ci : '+M.map(function(x){return x.name;}).join(', ')+'.';
+  return '';
+}
+// Compte cramé sans déclaration valable le jour de sa fin : hors plan, quoi qu'on ait choisi
+function endPlanOf(a,C){if(a.status!=='Cramé')return '';return sacOn(a,a.dateEnd,C.items)?(END_PLANS[a.endPlan]?a.endPlan:''):'hors';}
+// Raisons d'arrêt pour une stratégie donnée : le compte sacrifiable ne protège que Xelios
+function stopReasonsFor(st,strat){return st.state==='stop'?st.reasons:(st.sac&&strat&&strat!=='Xelios'?st.lossReasons:[]);}
+
 // ── État d'un compte : MLL, daily, consistance, objectif, état du jour ─────
 function accountState(a,C){
   C=C||v2Compute();var S=C.S,start=num(a.startBalance)||num(a.size)||0;
@@ -4227,6 +4254,8 @@ function accountState(a,C){
   var tight=num(a.tightStopMargin)||0,tightOn=tight>0&&dist!==null&&dist<tight;
   if(tightOn&&todayLosses>=1&&lossCount<S.maxLossesDay)reasons.push('1 perte avec une marge MLL sous '+fmtUSD(tight));
   if(stopAmt>0&&todayNet<=-stopAmt)reasons.push('perte du jour au-delà de '+fmtUSD(stopAmt));
+  var sac=sacOn(a,todayKey,C.items),lossReasons=reasons;
+  if(sac){reasons=[];tightOn=false;if(a.dllEnabled&&num(a.dailyLoss)>0&&todayNet<=-num(a.dailyLoss))reasons.push('DLL Lucid atteint');}
   if(today.length>=S.maxTradesDay)reasons.push(S.maxTradesDay+' trades déjà pris');
   var state=reasons.length?'stop':((todayLosses>=1||(stopAmt>0&&todayNet<=-stopAmt*0.5))?'warn':'ok');
   var dl=num(a.dailyLoss),dllUsed=(a.dllEnabled&&dl>0)?Math.max(0,-todayNet)/dl*100:null;
@@ -4241,7 +4270,7 @@ function accountState(a,C){
     todayKey:todayKey,todayNet:todayNet,todayTrades:today.length,todayLosses:todayLosses,consec:consec,stopAmt:stopAmt,reasons:reasons,state:state,
     dllUsed:dllUsed,cons:cons,tgt:tgt,feesMissing:feesMissing,openN:L.filter(function(it){return it.t.status==='open'&&!(flatCounts(it,S)&&isFlat(it));}).length,
     toDoc:L.filter(function(it){return it.t.status==='open'&&flatCounts(it,S)&&isFlat(it);}).length,
-    nClosed:closed.length,wins:w,losses:l,wr:(w+l)?w/(w+l)*100:null,mllBreached:dist!==null&&dist<=0,cooldown:cooldown,tight:tight,tightOn:tightOn};
+    nClosed:closed.length,wins:w,losses:l,wr:(w+l)?w/(w+l)*100:null,mllBreached:dist!==null&&dist<=0,cooldown:cooldown,tight:tight,tightOn:tightOn,sac:sac,lossReasons:lossReasons};
 }
 // Marge MLL au début d'une journée de trading, d'après les trades terminés des jours précédents
 function marginAtDayStart(acc,doneByDay,dayKey){
@@ -4545,9 +4574,33 @@ function cockpitHTML(){
       +(st.openN?'<span style="color:var(--yellow)">'+st.openN+' trade'+(st.openN>1?'s':'')+' ouvert'+(st.openN>1?'s':'')+'</span>':'')
       +(st.toDoc?'<span style="color:var(--yellow)">'+st.toDoc+' à documenter</span>':'')+'</div>'
       +(st.cooldown&&st.cooldown.active&&st.state!=='stop'?cooldownBannerHTML(st.cooldown,true):'')
-      +(a.tightStopMargin===undefined&&accCategory(a).indexOf('Lucid')===0&&st.dist!==null?'<div class="v2-note" style="margin-top:8px">Règle validée le 09/11 : <b>1 perte = stop journée</b> tant que la marge MLL est sous 1 500 $. Ta marge : '+fmtUSD(st.dist)+'. <button class="btn btn-primary btn-sm" style="margin-left:6px" onclick="accSetTight(\''+a.id+'\',1500)">Activer</button> <button class="btn btn-ghost btn-sm" onclick="accSetTight(\''+a.id+'\',0)">Non</button></div>':'')+'</div>';
+      +(a.tightStopMargin===undefined&&accCategory(a).indexOf('Lucid')===0&&st.dist!==null?'<div class="v2-note" style="margin-top:8px">Règle validée le 09/11 : <b>1 perte = stop journée</b> tant que la marge MLL est sous 1 500 $. Ta marge : '+fmtUSD(st.dist)+'. <button class="btn btn-primary btn-sm" style="margin-left:6px" onclick="accSetTight(\''+a.id+'\',1500)">Activer</button> <button class="btn btn-ghost btn-sm" onclick="accSetTight(\''+a.id+'\',0)">Non</button></div>':'')+sacRowHTML(a,C,st)+'</div>';
   }).join('');
   return '<div class="card v2-cockpit" style="margin-bottom:14px">'+head+sess+rows+pxHTML(accs)+'</div>';
+}
+// Déclaration du compte sacrifiable, dans Aujourd'hui, sous chaque compte Lucid
+function sacRowHTML(a,C,st){
+  if(accCategory(a).indexOf('Lucid')!==0)return '';
+  var day=st.todayKey,x=sacList(a).find(function(q){return q.day===day;}),n=sacMonth(C.accs,day.slice(0,7)).length,cnt=n+' / '+SAC_MAX_MONTH+' ce mois-ci';
+  if(x&&!st.sac)return '<div class="v2-alert" style="margin-top:8px;flex-basis:100%">Déclaration annulée : tu as un trade pris avant '+hm(Date.parse(x.at))+'. Ton stop journée s’applique.</div>';
+  if(x)return '<div class="v2-warn" style="margin-top:8px;flex-basis:100%"><b>Compte Xelios sacrifiable aujourd’hui</b> · écrit à '+hm(Date.parse(x.at))+' · '+cnt+'<br>« '+esc(x.plan)+' »<br><span style="color:var(--muted)">En Xelios, le stop journée ne t’arrête plus ici. Restent : '+C.S.maxTradesDay+' trades max et le DLL. ICT garde son stop.</span>'
+    +(st.todayTrades?'':' <button class="btn btn-ghost btn-sm" onclick="sacCancel(\''+a.id+'\')">Annuler</button>')+'</div>';
+  var why=sacBlock(a,C,Date.now());
+  return '<details style="margin-top:8px;flex-basis:100%"><summary style="cursor:pointer;font-size:12px;color:var(--muted)">Déclarer ce compte sacrifiable en Xelios aujourd’hui · '+cnt+'</summary>'
+    +(why?'<div class="v2-note" style="margin-top:6px">'+esc(why)+'</div>':'<div style="margin-top:6px;font-size:13px">Tu acceptes de perdre ce compte en entier'+(num(a.price)>0?' ('+fmtUSD(num(a.price))+')':'')+'. Écris ton plan : quand tu entres, combien de renforts, quand tu arrêtes.</div>'
+      +'<textarea id="sac-'+esc(a.id)+'" placeholder="20 caractères minimum" style="margin-top:6px"></textarea><button class="btn btn-primary btn-sm" style="margin-top:6px" onclick="sacDeclare(\''+a.id+'\')">Je le déclare</button>')+'</details>';
+}
+function sacDeclare(id){
+  var C=v2Compute(),a=C.accById[id],now=Date.now(),el=document.getElementById('sac-'+id),plan=el?el.value.trim():'';if(!a)return;
+  var why=sacBlock(a,C,now);if(why){toast(why,'err');nav(currentPage);return;}
+  if(plan.length<20){toast('Écris ton plan : 20 caractères minimum','err');return;}
+  DB.accounts=DB.accounts.map(function(x){if(x.id!==id)return x;x=JSON.parse(JSON.stringify(x));x.sacrifices=(x.sacrifices||[]).concat([{day:dayKeyOf(now,C.S),at:new Date(now).toISOString(),plan:plan}]);return x;});
+  toast('Compte déclaré sacrifiable pour aujourd’hui');nav(currentPage);
+}
+function sacCancel(id){
+  var C=v2Compute(),day=dayKeyOf(Date.now(),C.S);if(C.items.some(function(it){return it.t.accountId===id&&it.c.dayKey===day;})){toast('Trop tard : tu as déjà tradé','err');return;}
+  DB.accounts=DB.accounts.map(function(x){if(x.id!==id)return x;x=JSON.parse(JSON.stringify(x));(x.sacrifices||[]).forEach(function(q){if(q.day===day&&!q.canceledAt)q.canceledAt=new Date().toISOString();});return x;});
+  toast('Déclaration annulée : ton stop journée s’applique');nav(currentPage);
 }
 function accSetTight(id,v){DB.accounts=DB.accounts.map(function(a){if(a.id!==id)return a;a=JSON.parse(JSON.stringify(a));a.tightStopMargin=v;return a;});toast(v?'Règle activée : 1 perte = stop tant que la marge MLL est sous '+fmtUSD(v):'Règle non activée (modifiable dans Comptes)');nav(currentPage);}
 
@@ -4616,12 +4669,14 @@ function pxCalc(){
   if(st.tightOn)al.push('<div class="v2-warn">Marge MLL sous '+fmtUSD(st.tight)+' : <b>si ce trade perd, ta journée est finie.</b></div>');
   else if(st.state==='warn')al.push('<div class="v2-warn">'+planReminderHTML(a,st)+'</div>');
   var errs=v.errors.filter(function(e){return ['entry','slInitial','tpInitial','contracts'].indexOf(e.f)>=0;}).map(function(e){return e.m;});
+  var sacX=!!st.sac&&P.strategy==='Xelios',stopR=stopReasonsFor(st,P.strategy);
   if(P.strategy==='Xelios'){var mxE=num(C.S.xelMaxEntries),mxL=num(C.S.xelMaxLoss);
     if(mxE>0&&P.planned>mxE)al.push('<div class="v2-alert">Ton maximum est de '+mxE+' entrée'+(mxE>1?'s':'')+' par séquence.</div>');
-    if(mxL>0&&c.riskEngaged!==null&&c.riskEngaged>mxL+0.005)al.push('<div class="v2-warn">Cette séquence peut perdre '+fmtUSD(c.riskEngaged)+', au-dessus de ton plafond Xelios de '+fmtUSD(mxL)+'.</div>');}
+    if(!sacX&&mxL>0&&c.riskEngaged!==null&&c.riskEngaged>mxL+0.005)al.push('<div class="v2-warn">Cette séquence peut perdre '+fmtUSD(c.riskEngaged)+', au-dessus de ton plafond Xelios de '+fmtUSD(mxL)+'.</div>');}
   if(!P.strategy)errs.unshift('Choisis la stratégie');else if(P.strategy==='Xelios'&&!(P.planned>=1&&Math.floor(P.planned)===P.planned))errs.unshift('Note combien d’entrées tu prévois');
-  var ok=!errs.length&&!over&&!(after!==null&&after<=0);
-  el.innerHTML=html+al.join('')+(errs.length&&(P.entry!==null||P.sl!==null)?'<div class="v2-note">'+errs.map(esc).join(' · ')+'</div>':'')
+  if(stopR.length)errs.unshift('Stop journée pour '+P.strategy+' : '+stopR.join(' · '));
+  var ok=!errs.length&&(sacX||(!over&&!(after!==null&&after<=0)));
+  el.innerHTML=html+al.join('')+(errs.length&&(stopR.length||P.entry!==null||P.sl!==null)?'<div class="v2-note">'+errs.map(esc).join(' · ')+'</div>':'')
     +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" style="flex:2" '+(ok?'':'disabled')+' onclick="pxSave()">Enregistrer le plan</button>'+(over?'<button class="btn btn-ghost" style="flex:1" onclick="pxFillSize()">Passer à '+c.maxSize1R+' ct</button>':'')+'</div>';
 }
 function pxFillSize(){var it=v2ComputeWith(pxTemp());if(it&&it.c.maxSize1R>0){_px.contracts=it.c.maxSize1R;var el=document.getElementById('px-contracts');if(el)el.value=it.c.maxSize1R;pxCalc();}}
@@ -4629,7 +4684,7 @@ function pxSave(){
   var C=v2Compute(),t=pxTemp(),a=C.accById[t.accountId],v=validateTrade(t,a);
   if(!t.strategy){toast('Choisis la stratégie','err');return;}
   if(v.errors.length){toast(v.errors[0].m,'err');return;}
-  if(accountState(a,C).state==='stop'){toast('Stop journée : pas de nouveau trade','err');pxRedraw();return;}
+  if(stopReasonsFor(accountState(a,C),t.strategy).length){toast('Stop journée : pas de nouveau trade','err');pxRedraw();return;}
   t.id=uid();t.createdAt=t.updatedAt=new Date().toISOString();
   var nw=newsWindowFor(zonedToMs(t.entryAt,PARIS),C.S);if(nw)t.newsFlag={t:nw.ev.t,c:nw.ev.c,at:new Date(nw.ev.ms).toISOString()};
   if(formeOn(C.S)){var fe=formeForTrade(t,C.S);if(fe&&fe.verdict!=='vert')t.formeFlag={v:fe.verdict,key:fe.key};}
@@ -5023,7 +5078,7 @@ function viewTrade(id){
   document.getElementById('modal-title').textContent='TRADE · '+t.instrument+' '+t.side+' · '+frDT(t.entryAt);
   document.getElementById('modal').classList.add('wide');
   document.getElementById('modal-body').innerHTML='<div class="grid-2">'
-    +'<div>'+kv('Compte',esc(a?a.name:'·'))+kv('Stratégie',stratBadge(c.strategy))+kv('Playbook',esc(c.strategy&&c.playbook?c.playbook.name:'·'))+kv('Session',esc(c.sessionLabel)+(c.nthOfDay?' · trade n°'+c.nthOfDay+' du jour':''))
+    +'<div>'+kv('Compte',esc(a?a.name:'·'))+kv('Stratégie',stratBadge(c.strategy)+(c.sacrifice?' · compte sacrifiable':''))+kv('Playbook',esc(c.strategy&&c.playbook?c.playbook.name:'·'))+kv('Session',esc(c.sessionLabel)+(c.nthOfDay?' · trade n°'+c.nthOfDay+' du jour':''))
       +kv('Méthode',METHODS[t.method]||'·')+kv('Entrée · SL · TP',fmtPrice(t.entry,t.instrument)+' · '+fmtPrice(t.slInitial,t.instrument)+' · '+fmtPrice(t.tpInitial,t.instrument))
       +kv('Contrats',fmtN(num(t.contracts))+(c.maxSize1R!==null?' (max 1R : '+c.maxSize1R+')':''))+kv('Risque engagé',fmtUSD(c.riskEngaged)+' · '+fmtRv(c.riskEngagedR).replace('+',''))+kv('RR cible',c.rrTarget!==null?fmtN(c.rrTarget,2):'·')+'</div>'
     +'<div>'+kv('Sortie moyenne',fmtPrice(c.avgExit,t.instrument))+kv('P&L points',c.plPts!==null?fmtN(c.plPts,2):'·')+kv('Brut · frais',fmtUSD(c.gross,true)+' · '+fmtUSD(-c.fees))
@@ -5256,8 +5311,9 @@ function tfRefresh(){
   var g=document.getElementById('tf-guard');
   if(g&&a&&!_tf.editing){
     var st=accountState(a,C);
-    if(st.state==='stop'&&!_tf.forced){
-      g.innerHTML='<div class="v2-stop"><div style="font-size:15px;font-weight:900;letter-spacing:0.3px;color:var(--red)">STOP JOURNÉE</div><div style="font-size:13px;margin:6px 0 10px">'+esc(st.reasons.join(' · '))+'</div>'+planReminderHTML(a,st)
+    var stopR=stopReasonsFor(st,t.strategy);
+    if(stopR.length&&!_tf.forced){
+      g.innerHTML='<div class="v2-stop"><div style="font-size:15px;font-weight:900;letter-spacing:0.3px;color:var(--red)">STOP JOURNÉE</div><div style="font-size:13px;margin:6px 0 10px">'+esc(stopR.join(' · '))+'</div>'+planReminderHTML(a,st)
         +'<label style="margin-top:10px;display:block">POUR FORCER, ÉCRIS POURQUOI (ENREGISTRÉ COMME ÉCART)</label><textarea id="tf-override" oninput="_tf.override=this.value;document.getElementById(\'tf-force\').disabled=this.value.trim().length<15" placeholder="15 caractères minimum">'+esc(_tf.override)+'</textarea>'
         +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Fermer, je m’arrête</button><button class="btn btn-danger" id="tf-force" '+(_tf.override.trim().length<15?'disabled':'')+' onclick="_tf.forced=true;tfRefresh()">Forcer</button></div></div>';
       document.querySelectorAll('#modal-body .form-grid, #tf-foot').forEach(function(x){x.style.display='none';});return;
@@ -5273,7 +5329,7 @@ function tfRefresh(){
     +cell('Risque engagé',c.riskEngaged!==null?fmtUSD(c.riskEngaged)+' · '+(c.riskEngagedR!==null?fmtN(c.riskEngagedR,2)+'R':''):'·')+cell('RR cible',c.rrTarget!==null?fmtN(c.rrTarget,2):'·')+cell('1R figé',fmtUSD(c.oneR))+'</div>';
   var al=[];
   if(c.maxSize1R===0)al.push('<div class="v2-alert">Stop trop large pour 1R : un seul contrat dépasse '+fmtUSD(c.oneR)+'.</div>');
-  else if(c.maxSize1R!==null&&q&&q>c.maxSize1R)al.push('<div class="v2-alert">Surtaille : '+q+' contrats = '+fmtUSD(c.riskEngaged)+' ('+fmtN(c.riskEngagedR,2)+'R). Taille correcte : <b>'+c.maxSize1R+'</b> contrat'+(c.maxSize1R>1?'s':'')+' ('+fmtUSD(c.maxSize1R*c.riskPerCt)+').</div>');
+  else if(!c.sacrifice&&c.maxSize1R!==null&&q&&q>c.maxSize1R)al.push('<div class="v2-alert">Surtaille : '+q+' contrats = '+fmtUSD(c.riskEngaged)+' ('+fmtN(c.riskEngagedR,2)+'R). Taille correcte : <b>'+c.maxSize1R+'</b> contrat'+(c.maxSize1R>1?'s':'')+' ('+fmtUSD(c.maxSize1R*c.riskPerCt)+').</div>');
   if(a&&num(a.maxMicros)>0&&q>num(a.maxMicros))al.push('<div class="v2-alert">Au-delà de la taille max du compte : '+num(a.maxMicros)+' micros.</div>');
   if(!c.oneR)al.push('<div class="v2-note warn">Ce compte n’a pas de 1R : renseigne-le dans Comptes Prop.</div>');
   document.getElementById('tf-risk').innerHTML=risk+al.join('');
@@ -5384,7 +5440,7 @@ function accountFormHTML(f,isNew){
       +'<div class="section-title">🏁 FIN DU COMPTE (OBLIGATOIRE SI CRAMÉ OU ABANDONNÉ)</div>'
       +'<div class="form-group"><label>DATE DE FIN</label>'+i('dateEnd',f.dateEnd,'','type="date"')+'</div>'
       +'<div class="form-group"><label>CAUSE</label>'+s('endCause',[['','Choisis…']].concat(END_CAUSES),f.endCause||'')+'</div>'
-      +'<div class="form-group full"><label>COMPTE CRAMÉ : DANS LE PLAN OU NON ?</label>'+s('endPlan',[['','Choisis…'],['xelios',END_PLANS.xelios],['hors',END_PLANS.hors]],f.endPlan||'')+'<div style="font-size:12px;color:var(--muted)">Revanche, renfort non prévu ou trade après le stop journée : c’est hors plan, même en Xelios.</div></div>'
+      +'<div class="form-group full"><label>COMPTE CRAMÉ : DANS LE PLAN OU NON ?</label>'+s('endPlan',[['','Choisis…'],['xelios',END_PLANS.xelios],['hors',END_PLANS.hors]],f.endPlan||'')+'<div style="font-size:12px;color:var(--muted)">« Dans le plan » n’est possible que si tu avais déclaré ce compte sacrifiable avant ton premier trade du jour. Sinon, il est noté hors plan d’office.</div></div>'
       +'<div class="form-group full"><label>NOTE DE FIN</label><textarea id="ac-endNote" placeholder="Ce qui s’est passé, en une phrase honnête">'+esc(f.endNote||'')+'</textarea></div></div></div>'
     +'</div><div id="ac-errors"></div><div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()" style="flex:1">Annuler</button><button class="btn btn-primary" onclick="saveAccount()" style="flex:2">Enregistrer ✓</button></div>';
 }
@@ -5415,23 +5471,25 @@ function saveAccount(){
   if(!(a.riskPerTrade>0))E.push('Le 1R du compte est obligatoire');
   if(!(a.size>0))E.push('Taille du compte manquante');
   if((a.status==='Cramé'||a.status==='Abandonné')&&(!a.dateEnd||!a.endCause))E.push('Un compte '+a.status.toLowerCase()+' exige une date de fin et une cause');
-  if(a.status==='Cramé'&&!END_PLANS[a.endPlan])E.push('Compte cramé : dis s’il était dans le plan Xelios ou hors plan');
+  var forcedHors=false;if(a.status==='Cramé'&&a.dateEnd){if(!sacOn(a,a.dateEnd,v2Compute().items)){forcedHors=a.endPlan!=='hors';a.endPlan='hors';}
+    else if(!END_PLANS[a.endPlan])E.push('Compte cramé : dis s’il était dans le plan Xelios ou hors plan');}
   if(E.length){document.getElementById('ac-errors').innerHTML='<div class="v2-alert">'+E.map(esc).join('<br>')+'</div>';return;}
   var accs=DB.accounts;
   if(_editingId)accs=accs.map(function(x){return x.id===a.id?a:x;});else accs.push(a);
-  DB.accounts=accs;closeModal();toast('Compte enregistré');nav('accounts');
+  DB.accounts=accs;closeModal();toast(forcedHors?'Compte enregistré · hors plan : pas de déclaration valable ce jour-là':'Compte enregistré');nav('accounts');
 }
 // Un compte rangé « dans le plan Xelios » est confronté aux écarts notés sur ses trades
 var OFFPLAN_DEVS=['revenge','overtrading','afterStop','addUnplanned','xelEntries','xelLoss'];
-function endPlanConflicts(a,C){if(a.status!=='Cramé'||a.endPlan!=='xelios')return [];var m={};
-  C.items.forEach(function(it){if(it.t.accountId!==a.id||it.t.archived)return;(it.c.deviations||[]).forEach(function(d){if(OFFPLAN_DEVS.indexOf(d)>=0)m[d]=(m[d]||0)+1;});});
+function endPlanConflicts(a,C){if(endPlanOf(a,C)!=='xelios')return [];var m={};
+  C.items.forEach(function(it){if(it.t.accountId!==a.id||it.t.archived||it.c.dayKey!==a.dateEnd)return;(it.c.deviations||[]).forEach(function(d){if(OFFPLAN_DEVS.indexOf(d)>=0)m[d]=(m[d]||0)+1;});});
   return Object.keys(m).map(function(d){return [d,m[d]];});}
 function endPlanCheckHTML(a,C){var L=endPlanConflicts(a,C);return L.length?'<div class="v2-alert" style="margin-top:8px"><b>Rangé dans le plan, mais tes trades disent autre chose :</b> '+L.map(function(x){return esc(DEV_LABELS[x[0]])+' ('+x[1]+')';}).join(' · ')+'.</div>':'';}
-function burnedSummaryHTML(accs){
+function burnedSummaryHTML(accs,C){
+  var ep=function(a){return endPlanOf(a,C);};
   var B=accs.filter(function(a){return a.status==='Cramé'&&LIVE_CATS.indexOf(accCategory(a))>=0;});if(!B.length)return '';
   var one=function(l,f){var L=B.filter(f);return '<div class="acc-stat"><span class="acc-stat-label">'+l+'</span><span class="acc-stat-value">'+L.length+' · '+fmtUSD(L.reduce(function(s,a){return s+(num(a.price)||0);},0))+'</span></div>';};
-  return '<div class="card" style="margin:12px 0"><div class="card-title">COMPTES CRAMÉS</div>'+one(END_PLANS.xelios,function(a){return a.endPlan==='xelios';})+one(END_PLANS.hors,function(a){return a.endPlan==='hors';})
-    +(B.some(function(a){return !END_PLANS[a.endPlan];})?one('À préciser',function(a){return !END_PLANS[a.endPlan];}):'')+'</div>';}
+  return '<div class="card" style="margin:12px 0"><div class="card-title">COMPTES CRAMÉS</div>'+one(END_PLANS.xelios,function(a){return ep(a)==='xelios';})+one(END_PLANS.hors,function(a){return ep(a)==='hors';})
+    +(B.some(function(a){return !ep(a);})?one('À préciser',function(a){return !ep(a);}):'')+'</div>';}
 function accountCardHTML(a,C){
   var st=accountState(a,C),S=C.S,cat=accCategory(a),sel=!!acSel[a.id];
   var badge=a.archived?'📦 Archivé':(a.status||'Actif');
@@ -5451,7 +5509,7 @@ function accountCardHTML(a,C){
     +(st.feesMissing?'<div class="v2-note warn" style="margin-bottom:8px">Frais à 0 : ton P&L net est surévalué tant que tu ne les renseignes pas.</div>':'')
     +(st.mllBreached&&a.status==='Actif'?'<div class="v2-alert" style="margin-bottom:8px">MLL franchi en réalisé. Passe le compte en Cramé avec date et cause.</div>':'')
     +gauges+stats.map(function(x){return '<div class="acc-stat"><span class="acc-stat-label">'+x[0]+'</span><span class="acc-stat-value">'+x[1]+'</span></div>';}).join('')
-    +(a.status==='Cramé'||a.status==='Abandonné'?'<div class="v2-note" style="margin-top:8px">'+esc(a.status)+' le '+frDate(a.dateEnd)+' · '+esc(a.endCause||'')+(a.endNote?' · '+esc(a.endNote):'')+(a.status==='Cramé'?'<br><b>'+esc(END_PLANS[a.endPlan]||'Plan ou hors plan : à préciser')+'</b>':'')+'</div>'+endPlanCheckHTML(a,C):'')
+    +(a.status==='Cramé'||a.status==='Abandonné'?'<div class="v2-note" style="margin-top:8px">'+esc(a.status)+' le '+frDate(a.dateEnd)+' · '+esc(a.endCause||'')+(a.endNote?' · '+esc(a.endNote):'')+(a.status==='Cramé'?'<br><b>'+esc(END_PLANS[endPlanOf(a,C)]||'Plan ou hors plan : à préciser')+'</b>':'')+'</div>'+endPlanCheckHTML(a,C):'')
     +'<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="editAccount(\''+a.id+'\')">✏️ Modifier</button>'
     +(cat==='Lucid funded'?'<button class="btn btn-ghost btn-sm" onclick="addPayout(\''+a.id+'\')">+ 💵 Payout</button>':'')+'</div></div>';
 }
@@ -5463,7 +5521,7 @@ function accounts(){
   var sec=function(title,list){return list.length?'<div style="margin:16px 0 8px;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">'+title+' ('+list.length+')</div><div class="grid-2">'+list.map(function(a){return accountCardHTML(a,C);}).join('')+'</div>':'';};
   var bulk=accs.length?acBulkBar(accs.length):'';
   return '<div class="flex-between" style="margin-bottom:6px;flex-wrap:wrap;gap:8px"><div><div class="page-title">🏦 COMPTES</div><div class="page-sub">PRESETS LUCID · MLL TRAILING · STOP DU JOUR · CONSISTANCE</div></div><button class="btn btn-primary btn-sm" onclick="openAddAccount()">+ Compte</button></div>'
-    +bulk+burnedSummaryHTML(accs)+(accs.length?sec('ACTIFS',active)+sec('TERMINÉS',done)+(arch.length?'<details style="margin-top:16px"><summary style="cursor:pointer;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">ARCHIVÉS ('+arch.length+')</summary><div class="grid-2" style="margin-top:10px">'+arch.map(function(a){return accountCardHTML(a,C);}).join('')+'</div></details>':'')
+    +bulk+burnedSummaryHTML(accs,C)+(accs.length?sec('ACTIFS',active)+sec('TERMINÉS',done)+(arch.length?'<details style="margin-top:16px"><summary style="cursor:pointer;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">ARCHIVÉS ('+arch.length+')</summary><div class="grid-2" style="margin-top:10px">'+arch.map(function(a){return accountCardHTML(a,C);}).join('')+'</div></details>':'')
       :'<div class="empty-state"><div class="empty-icon">🏦</div><p>Aucun compte</p><small>Clique sur + Compte et choisis le preset Lucid Flex 50K</small></div>');
 }
 function acToggle(id,on){if(on)acSel[id]=1;else delete acSel[id];var b=document.getElementById('ac-bulk');if(b)b.outerHTML=acBulkBar(DB.accounts.length);}
@@ -5520,7 +5578,7 @@ function settingsPage(){
     +'<div class="card" style="margin-bottom:14px"><div class="card-title">XELIOS · PAR SÉQUENCE</div><div class="form-grid">'
       +num2('xelMaxLoss',S.xelMaxLoss===null?'':S.xelMaxLoss,'PERTE MAX PAR SÉQUENCE ($)','Renforts compris. Au-delà : écart noté. Vide = pas de plafond')
       +num2('xelMaxEntries',S.xelMaxEntries===null?'':S.xelMaxEntries,'ENTRÉES MAX PAR SÉQUENCE','Première entrée comprise. Vide = pas encore fixé')
-      +'</div><div class="v2-note">Ces réglages s’ajoutent à ton stop journée, à ton DLL et à tes 3 trades. Ils ne les remplacent pas. Une séquence compte pour 1 trade.</div></div>'
+      +'</div><div class="v2-note">Ces réglages s’ajoutent à ton stop journée, à ton DLL et à tes 3 trades. Ils ne les remplacent pas. Une séquence compte pour 1 trade. Le plafond ne s’applique pas sur un compte déclaré sacrifiable le jour même.</div></div>'
     +guardSettingsHTML(S,o,num2)
     +'<div class="card" style="margin-bottom:14px"><div class="card-title">SEUILS DE NOTE (SCORE = POIDS COCHÉS ÷ POIDS TOTAL)</div><div class="form-grid">'
       +'<div class="form-group"><label>A+ (ET TOUS LES OBLIGATOIRES)</label><input data-t="aPlus" value="'+CL.thresholds.aPlus+'" inputmode="decimal"></div><div class="form-group"><label>A</label><input data-t="a" value="'+CL.thresholds.a+'" inputmode="decimal"></div>'
@@ -5774,8 +5832,21 @@ function runEngineTests(){
   ok('Clôture : Xelios ne demande ni biais ni DOL, ICT oui, sans stratégie c’est refusé',!/biais/.test(ceX)&&/matelas/.test(ceX)&&/biais/.test(ceI)&&/Stratégie/.test(ce0));
   ok('Ancien import jamais documenté : à ranger. Ancien trade documenté : reste ICT',stratOf({status:'open',importSrc:'tradovate',playbookId:'ict-ny',checklist:{}})===''&&stratOf({status:'closed',importSrc:'tradovate',playbookId:'ict-ny',checklist:{dol:true}})==='ICT');
   ok('Xelios jamais proposé à la place d’ICT, même hors session',suggestPlaybook('MNQ','london',CL)==='ict-ny'&&playbookForStrat('ICT','MGC',null,CL)==='ict-ny'&&playbookForStrat('Xelios','MES','ny',CL)==='xelios');
-  var burnt=Object.assign({},tvAcc,{status:'Cramé',endPlan:'xelios'}),CB=buildCompute([Object.assign({},X5,lossX)],[burnt],SX,CL);
-  ok('Compte cramé rangé « dans le plan » malgré une perte hors plafond : signalé',endPlanConflicts(burnt,CB).length===1&&endPlanConflicts(Object.assign({},burnt,{endPlan:'hors'}),CB).length===0);
+  // Compte sacrifiable : 3 pertes Xelios le 14/10, déclaration à 15h20 (avant) ou à 16h10 (après le 1er trade)
+  var sacT=function(i,hm0,k,px){return Object.assign({},X5,{id:'s'+i,strategy:k,playbookId:k==='Xelios'?'xelios':'ict-ny',plannedEntries:2,entryAt:'2026-10-14T'+hm0,exits:[{price:px,contracts:3,at:'2026-10-14T'+hm0.slice(0,4)+'9'}]});};
+  var sacA=function(at,o){return Object.assign({},tvAcc,{dailyStop:500,sacrifices:at?[{day:'2026-10-14',at:at,plan:'test'}]:[]},o);};
+  var sacB=function(a,k3){return buildCompute([sacT(1,'16:00','Xelios',21060),sacT(2,'16:40','Xelios',21060),sacT(3,'17:30',k3||'Xelios',21060)],[a],SX,CL);};
+  var dv=function(B,id){return B.byId[id].c.deviations;},AV='2026-10-14T13:20:00Z',AP='2026-10-14T14:10:00Z';
+  ok('Compte sacrifiable déclaré avant : ni « après stop » ni « plafond » en Xelios',dv(sacB(sacA(AV)),'s3').indexOf('afterStop')<0&&dv(sacB(sacA(AV)),'s1').indexOf('xelLoss')<0);
+  ok('Sans déclaration, ou déclaré après le 1er trade : le stop journée s’applique',dv(sacB(sacA(null)),'s3').indexOf('afterStop')>=0&&dv(sacB(sacA(AP)),'s3').indexOf('afterStop')>=0);
+  ok('Compte sacrifiable : un trade ICT garde son stop journée',dv(sacB(sacA(AV),'ICT'),'s3').indexOf('afterStop')>=0);
+  var crm=function(at,ep){var a=sacA(at,{status:'Cramé',dateEnd:'2026-10-14',endPlan:ep});return endPlanOf(a,sacB(a));};
+  ok('Compte cramé : sans déclaration valable = hors plan d’office, avec = ton choix',crm(null,'xelios')==='hors'&&crm(AP,'xelios')==='hors'&&crm(AV,'xelios')==='xelios'&&crm(AV,'hors')==='hors'&&crm(AV,'')==='');
+  var bA=sacA(AV,{status:'Cramé',dateEnd:'2026-10-14',endPlan:'xelios'}),bB=buildCompute([Object.assign(sacT(1,'16:00','Xelios',21060),{plannedEntries:1})],[bA],SX,CL);
+  ok('Compte cramé dans le plan, mais renfort non prévu ce jour-là : signalé',endPlanConflicts(bA,bB).some(function(x){return x[0]==='addUnplanned';}));
+  var qa=[sacA(AV,{id:'q1',name:'q1'}),sacA('2026-10-20T06:00:00Z',{id:'q2',name:'q2'}),sacA(null,{id:'q3',name:'q3'})],QC=buildCompute([],qa,SX,CL),QM=Date.parse('2026-10-21T06:30:00Z');
+  ok('2 comptes sacrifiables par mois : le 3e est refusé, un déjà compté passe, novembre repart à zéro',/Déjà 2/.test(sacBlock(qa[2],QC,QM))&&sacBlock(qa[0],QC,QM)===''&&sacBlock(qa[2],QC,Date.parse('2026-11-03T07:30:00Z'))==='');
+  ok('Déclaration refusée pendant une session, et après la dernière du jour',/en cours/.test(sacBlock(qa[0],QC,Date.parse('2026-10-21T14:00:00Z')))&&/Plus aucune/.test(sacBlock(qa[0],QC,Date.parse('2026-10-21T15:20:00Z'))));
   var FS=JSON.parse(JSON.stringify(S)),FC=CHECKLISTS_DEFAULT(),FA=[Object.assign({},acc,{firm:'Lucid',status:'Actif'})];frameApply(FS,FC,FA);
   var fs=function(x){var z=sessionOf(zonedToMs(x,PARIS),FS);return z?z.id:null;};
   ok('Mon cadre : Londres 9h00 à 11h00, NY 15h30 à 18h00, Asie gardée, consistance 40 %',fs('2026-10-14T09:00')==='london'&&fs('2026-10-14T11:00')===null&&fs('2026-10-14T17:59')==='ny'&&fs('2026-10-14T18:00')===null&&fs('2026-10-14T02:30')==='asia'&&FA[0].consistencyPct===40&&!frameChanges(FS,FC,FA).length);
