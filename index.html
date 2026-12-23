@@ -218,6 +218,7 @@ textarea{resize:vertical;min-height:60px;}
 .v2-cell b{font-size:13px;font-family:'Courier New',monospace;overflow-wrap:anywhere;}
 .v2-seg{display:flex;gap:6px;}
 .v2-seg button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-weight:800;cursor:pointer;letter-spacing:0.3px;}
+.v2-seg button.on.strat{border-color:var(--accent);color:var(--text);background:rgba(255,255,255,0.06);}
 .v2-seg button.on.long{border-color:var(--green);color:var(--green);background:rgba(0,212,106,0.10);}
 .v2-seg button.on.short{border-color:var(--red);color:var(--red);background:rgba(155,93,229,0.12);}
 .v2-crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;}
@@ -1011,7 +1012,7 @@ function syncSetCode(c){try{c?localStorage.setItem('sync_code',c):localStorage.r
 // ── SÉCURITÉ DU CODE DE SYNCHRO (étape 0) ──────────────────────────────────
 // Le code est la seule clé d'accès au journal : get_journal et save_journal
 // acceptent n'importe quel code avec la clé publique présente dans ce fichier.
-var APP_BUILD='v2.13 · alarmes retirées · 23/12/2026';
+var APP_BUILD='v2.14 · stratégie Xelios · 23/12/2026';
 var SYNC_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 symboles : 256 % 32 = 0, aucun biais
 var SYNC_MASK='•••• •••• •••• ••••';                  // longueur fixe : ne révèle rien du code
 var _syncWriteSeq=0;      // compteur d'écritures locales (détecte une saisie pendant un changement de code)
@@ -3813,8 +3814,24 @@ var END_CAUSES=['Drawdown max','Perte journalière','Règle de consistance','Rev
 var METHODS={live:'Live',replay:'Replay à l’aveugle',review:'Relecture a posteriori'};
 var DEV_LABELS={oversize:'Taille au-dessus de 1R',slWidened:'SL élargi',offSession:'Hors session',offPlaybook:'Hors playbook',
   revenge:'Trade peu après une perte',overtrading:'Overtrading',afterStop:'Trade après stop journée',maxSize:'Taille max du compte dépassée',
-  entryOutOfZone:'Entrée hors zone',earlyExit:'Sortie anticipée',tpMoved:'TP déplacé',newsWindow:'Entrée pendant une news',formeRouge:'Trade malgré une forme rouge'};
+  entryOutOfZone:'Entrée hors zone',earlyExit:'Sortie anticipée',tpMoved:'TP déplacé',newsWindow:'Entrée pendant une news',formeRouge:'Trade malgré une forme rouge',
+  addUnplanned:'Renfort non prévu',xelEntries:'Trop d’entrées Xelios',xelLoss:'Perte Xelios au-dessus du plafond'};
 var MANUAL_DEVS=['entryOutOfZone','earlyExit','tpMoved'];
+// ── Stratégie d'un trade (23/12/2026) ──────────────────────────────────────
+// Champs ajoutés au trade : strategy, entryType, plannedEntries, plannedBefore, entries. Rien n'est renommé.
+var STRATS=['ICT','Xelios','OPR'],STRAT_COLORS={ICT:'#8a8aa8',Xelios:'#f0b429',OPR:'#5aa9e6'},STRAT_TARGET=30;
+var ENTRY_TYPES={vu:'Matelas vu',anticipe:'Matelas anticipé'};
+var END_PLANS={xelios:'Dans le plan Xelios',hors:'Hors plan (revanche, trade forcé)'};
+function stratOfPlaybook(id){return !id?'':id==='xelios'?'Xelios':id==='opr-asia-mgc'?'OPR':'ICT';}
+// Un trade importé jamais documenté n'a pas de stratégie : l'ancien import le rangeait en ICT sans rien demander.
+function stratOf(t){return t.strategy||(isUndoc({t:t})?'':stratOfPlaybook(t.playbookId));}
+function playbookForStrat(k,instr,sessionId,CL){
+  if(k==='Xelios')return 'xelios';if(k==='OPR')return 'opr-asia-mgc';if(k!=='ICT')return '';
+  var L=(CL.playbooks||[]).filter(function(p){return stratOfPlaybook(p.id)==='ICT';});
+  return suggestPlaybook(instr,sessionId,{playbooks:L})||(L[0]||{}).id||'';
+}
+function entriesOf(t){return (t.entries||[]).filter(function(x){return num(x.price)!==null&&num(x.contracts)>0;});}
+function entriesAvg(L){var q=L.reduce(function(a,x){return a+num(x.contracts);},0);return q?L.reduce(function(a,x){return a+num(x.price)*num(x.contracts);},0)/q:null;}
 
 // ── Nombres et prix ─────────────────────────────────────────────────────────
 function num(v){
@@ -3863,7 +3880,9 @@ var SETTINGS_DEFAULT={v:2,
   // Garde-fous avancés : désactivés par défaut, chaque utilisateur les active dans ses propres réglages
   guardV3:false,cdA:5,cdB:10,cdC:30,voiceOn:false,voiceRate:1,newsOn:false,newsCcy:'USD',newsImpact:'High',newsBefore:10,newsAfter:10,trust:{on:false,name:'',svc:'',tpl:'',key:''},
   // Check de forme avant session : activé, seuils de sommeil en heures
-  formeOn:true,formeSleepGreen:6,formeSleepRed:5};
+  formeOn:true,formeSleepGreen:6,formeSleepRed:5,
+  // Xelios : plafond de perte par séquence ($) et nombre d'entrées max (vide = pas encore fixé)
+  xelMaxLoss:250,xelMaxEntries:null};
 function getSettings(){var d=JSON.parse(JSON.stringify(SETTINGS_DEFAULT));var s=DB._l('tj_settings',null);if(!s)return d;Object.keys(d).forEach(function(k){if(s[k]===undefined)s[k]=d[k];});return s;}
 function saveSettings(s){DB._s('tj_settings',s);}
 function sessionOf(ms,S){
@@ -3896,7 +3915,17 @@ function CHECKLISTS_DEFAULT(){return {v:2,thresholds:{aPlus:90,a:75,b:60},playbo
     {id:'smt',label:'SMT entre MNQ, MES et MYM',weight:1,required:false},
     {id:'candleClose',label:'Clôture de bougie de validation',weight:2,required:false},
     {id:'window',label:'Dans la fenêtre horaire',weight:2,required:false,auto:'window'}]},
-  {id:'opr-asia-mgc',name:'OPR Asian MGC',instruments:['MGC'],sessionId:'asia',criteria:OPR_MGC_CRITERIA()}]};}
+  {id:'opr-asia-mgc',name:'OPR Asian MGC',instruments:['MGC'],sessionId:'asia',criteria:OPR_MGC_CRITERIA()},
+  XELIOS_PLAYBOOK()]};}
+// Checklist Xelios (23/12/2026) : règles déduites des vidéos publiques de l'école Xeilos, pas de son cours.
+function XELIOS_PLAYBOOK(){return {id:'xelios',name:'Xelios scalping carnet',instruments:['MNQ','MES','MYM','MGC'],sessionId:'',criteria:[
+    {id:'xDyn',label:'Dynamique : le mouvement est rapide',weight:3,required:true},
+    {id:'xAmp',label:'Amplitude : aussi grand que les mouvements précédents',weight:3,required:true},
+    {id:'xMat',label:'Matelas : le prix a bloqué puis est reparti à ce niveau',weight:3,required:true},
+    {id:'xBook',label:'Carnet normal : il ne se vide pas, pas d’annonce proche',weight:2,required:true},
+    {id:'xExit',label:'Ordre de sortie posé tout de suite',weight:2,required:true},
+    {id:'xPlan',label:'Renforts et perte max prévus avant l’entrée',weight:2,required:true},
+    {id:'xVol',label:'Marché volatil, sans setup ICT',weight:1,required:false}]};}
 // Checklist OPR Asian MGC (13/10/2026) : stratégie mécanique, tous les critères sont obligatoires.
 // M5, OPR sur les bougies de 2h25 et 2h30 (Paris), RSI 7 avec surachat 95 et survente 35, TP fixe 2R, plus de trade après 4h00.
 function OPR_MGC_CRITERIA(){return [
@@ -3909,11 +3938,12 @@ function OPR_MGC_CRITERIA(){return [
     {id:'slBreak',label:'SL dans l’OPR : sur la bougie de cassure, ou sous une liquidité (mèche, gap) si elle est trop courte',weight:2,required:true},
     {id:'tp2R',label:'TP fixe à 2R',weight:1,required:true},
     {id:'window',label:'Dans la fenêtre horaire',weight:1,required:false,auto:'window'}];}
-function getChecklists(){var c=DB._l('tj_checklists',null);return (c&&c.playbooks)?c:CHECKLISTS_DEFAULT();}
+function getChecklists(){var c=DB._l('tj_checklists',null);if(!c||!c.playbooks)return CHECKLISTS_DEFAULT();
+  if(!c.playbooks.some(function(p){return p.id==='xelios';}))c.playbooks.push(XELIOS_PLAYBOOK());return c;}
 function saveChecklists(c){DB._s('tj_checklists',c);}
 function findPlaybook(id,CL){return (CL.playbooks||[]).find(function(p){return p.id===id;})||null;}
 function suggestPlaybook(instr,sessionId,CL){
-  var L=CL.playbooks||[];
+  var L=(CL.playbooks||[]).filter(function(p){return p.id!=='xelios';});
   return (L.find(function(p){return p.instruments.indexOf(instr)>=0&&p.sessionId===sessionId;})
     ||L.find(function(p){return p.instruments.indexOf(instr)>=0;})||{}).id||'';
 }
@@ -3932,8 +3962,8 @@ function accGroupOf(cat){return cat.indexOf('Lucid')===0?'Lucid':(cat==='Demo'?'
 function accActive(a){return a&&!a.archived&&['Passé','Cramé','Abandonné','Échoué'].indexOf(a.status)<0;}
 function accDailyStop(a,S){var d=num(a.dailyStop);if(d>0)return d;var dl=num(a.dailyLoss);return (a.dllEnabled&&dl>0)?dl*(num(S.dailyStopPct)||50)/100:0;}
 var ACC_PRESETS=[
-  {id:'flex50-dll',label:'Lucid Flex 50K · DLL ON',v:{firm:'Lucid',category:'Lucid éval',size:50000,targetP1:3000,payoutTarget:'',maxDrawdown:2000,ddType:'eodTrailing',lockAt:50100,dllEnabled:true,dailyLoss:1200,dailyStop:500,consistencyPct:50,maxMicros:40,riskPerTrade:250,fees:{MNQ:1,MES:1,MYM:1,MGC:1.6}}},
-  {id:'flex50',label:'Lucid Flex 50K · sans DLL',v:{firm:'Lucid',category:'Lucid éval',size:50000,targetP1:3000,payoutTarget:'',maxDrawdown:2000,ddType:'eodTrailing',lockAt:50100,dllEnabled:false,dailyLoss:'',dailyStop:500,consistencyPct:50,maxMicros:40,riskPerTrade:250,fees:{MNQ:1,MES:1,MYM:1,MGC:1.6}}},
+  {id:'flex50-dll',label:'Lucid Flex 50K · DLL ON',v:{firm:'Lucid',category:'Lucid éval',size:50000,targetP1:3000,payoutTarget:'',maxDrawdown:2000,ddType:'eodTrailing',lockAt:50100,dllEnabled:true,dailyLoss:1200,dailyStop:500,consistencyPct:40,maxMicros:40,riskPerTrade:250,fees:{MNQ:1,MES:1,MYM:1,MGC:1.6}}},
+  {id:'flex50',label:'Lucid Flex 50K · sans DLL',v:{firm:'Lucid',category:'Lucid éval',size:50000,targetP1:3000,payoutTarget:'',maxDrawdown:2000,ddType:'eodTrailing',lockAt:50100,dllEnabled:false,dailyLoss:'',dailyStop:500,consistencyPct:40,maxMicros:40,riskPerTrade:250,fees:{MNQ:1,MES:1,MYM:1,MGC:1.6}}},
   {id:'demo',label:'Demo',v:{firm:'Autre',category:'Demo',size:50000,targetP1:'',payoutTarget:'',maxDrawdown:2000,ddType:'static',lockAt:'',dllEnabled:false,dailyLoss:'',dailyStop:500,consistencyPct:'',maxMicros:40,riskPerTrade:250}},
   {id:'backtest',label:'Backtest',v:{firm:'Autre',category:'Backtest',size:50000,targetP1:'',payoutTarget:'',maxDrawdown:'',ddType:'static',lockAt:'',dllEnabled:false,dailyLoss:'',dailyStop:'',consistencyPct:'',maxMicros:'',riskPerTrade:250}},
   {id:'test',label:'Test stratégie',v:{firm:'Autre',category:'Test stratégie',size:50000,targetP1:'',payoutTarget:'',maxDrawdown:'',ddType:'static',lockAt:'',dllEnabled:false,dailyLoss:'',dailyStop:'',consistencyPct:'',maxMicros:'',riskPerTrade:250}}
@@ -3946,6 +3976,11 @@ function calcTrade(t,S,CL){
   var dir=t.side==='Short'?-1:1,c={dir:dir,pv:pv,tick:tick,oneR:oneR,feeRT:fee};
   c.entryMs=zonedToMs(t.entryAt,PARIS);
   var e=num(t.entry),sl=num(t.slInitial),tp=num(t.tpInitial),q=num(t.contracts);
+  // Séquence en plusieurs entrées : le P&L part du prix moyen exact, pas du prix arrondi au tick
+  var EN=entriesOf(t),ea=entriesAvg(EN),eq=EN.reduce(function(a,x){return a+num(x.contracts);},0),e0=e;
+  if(EN.length>1&&e!==null&&eq===q&&tick&&Math.abs(ea-e)<=tick)e0=ea;
+  c.strategy=stratOf(t);c.nEntries=EN.length||(q?1:0);var np=num(t.plannedEntries);
+  c.addsUnplanned=(c.strategy==='Xelios'&&np>0)?Math.max(0,c.nEntries-np):0;
   c.riskPts=(e!==null&&sl!==null)?Math.abs(e-sl):null;
   c.riskPerCt=(c.riskPts!==null&&pv)?c.riskPts*pv:null;
   c.maxSize1R=(c.riskPerCt>0&&oneR>0)?Math.floor(oneR/c.riskPerCt+1e-9):null;
@@ -3958,8 +3993,8 @@ function calcTrade(t,S,CL){
   ex.forEach(function(x){var m=zonedToMs(x.at,PARIS);if(m!==null&&(c.lastExitMs===null||m>c.lastExitMs))c.lastExitMs=m;});
   if(ex.length&&e!==null&&pv){
     c.avgExit=ex.reduce(function(s,x){return s+num(x.price)*num(x.contracts);},0)/c.exitCt;
-    c.plPts=(c.avgExit-e)*dir;
-    c.gross=ex.reduce(function(s,x){return s+(num(x.price)-e)*dir*num(x.contracts)*pv;},0);
+    c.plPts=(c.avgExit-e0)*dir;
+    c.gross=ex.reduce(function(s,x){return s+(num(x.price)-e0)*dir*num(x.contracts)*pv;},0);
   }else{c.avgExit=null;c.plPts=null;c.gross=null;}
   c.fees=fee*(q||0);
   c.net=c.gross!==null?c.gross-c.fees:null;
@@ -4005,7 +4040,12 @@ function validateTrade(t,acc){
   if(!(t.exits||[]).length)CE.push('Aucune sortie saisie');
   else if(q&&exCt!==q)CE.push('Contrats sortis ('+exCt+') différents des contrats d’entrée ('+q+')');
   if(!t.execShotUrl)CE.push('Capture de l’exécution manquante');
-  if(!t.pre||!String(t.pre.biasHTF||'').trim()||!String(t.pre.dol||'').trim()||!String(t.pre.zone||'').trim())CE.push('Note pré-trade incomplète : biais HTF, DOL et zone');
+  var strat=stratOf(t),npl=num(t.plannedEntries);
+  if(npl!==null&&(npl<1||Math.floor(npl)!==npl))E.push({f:'plannedEntries',m:'Entrées prévues : nombre entier, 1 minimum'});
+  var eIn=entriesOf(t);if(eIn.length>1&&q&&eIn.reduce(function(s,x){return s+num(x.contracts);},0)!==q)E.push({f:'contracts',m:'La somme des entrées ne fait pas '+q+' contrats'});
+  if(!strat)CE.push('Stratégie à choisir : ICT ou Xelios');
+  if(strat==='Xelios'){if(!ENTRY_TYPES[t.entryType])CE.push('Type d’entrée à choisir : matelas vu ou anticipé');if(npl===null)CE.push('Nombre d’entrées prévues manquant');}
+  else if(!t.pre||!String(t.pre.biasHTF||'').trim()||!String(t.pre.dol||'').trim()||!String(t.pre.zone||'').trim())CE.push('Note pré-trade incomplète : biais HTF, DOL et zone');
   if(!String(t.post||'').trim())CE.push('Commentaire post-trade vide');
   return {errors:E,closeErrors:CE};
 }
@@ -4057,7 +4097,12 @@ function applyContext(items,S,accById){
       if(c.maxSize1R!==null&&q&&q>c.maxSize1R)D.push('oversize');
       if(c.slWidened)D.push('slWidened');
       if(!c.sessionId)D.push('offSession');
-      if(!pb||pb.instruments.indexOf(it.t.instrument)<0||(c.grade==='C'&&!isUndoc(it)))D.push('offPlaybook');
+      if((!pb&&!isUndoc(it))||(pb&&pb.instruments.indexOf(it.t.instrument)<0)||(c.grade==='C'&&!isUndoc(it)))D.push('offPlaybook');
+      if(c.strategy==='Xelios'){
+        if(c.addsUnplanned>0)D.push('addUnplanned');
+        if(num(S.xelMaxEntries)>0&&c.nEntries>num(S.xelMaxEntries))D.push('xelEntries');
+        if(num(S.xelMaxLoss)>0&&c.net!==null&&c.net<-num(S.xelMaxLoss))D.push('xelLoss');
+      }
       if(c.minSinceLoss!==null&&c.minSinceLoss<c.cooldownMin)D.push('revenge');
       if(c.nthOfDay>S.maxTradesDay)D.push('overtrading');
       if(c.stopAtEntry)D.push('afterStop');
@@ -4088,13 +4133,14 @@ function v2Compute(){
 function v2ComputeWith(temp){var C=v2Compute();var list=C.trades.filter(function(t){return t.id!==temp.id;}).concat([temp]);var R=buildCompute(list,C.accs,C.S,C.CL);return R.byId[temp.id];}
 
 // ── Vues au format historique pour les pages existantes ────────────────────
-function preText(t){var p=t.pre||{};return [p.biasHTF?'Biais HTF : '+p.biasHTF:'',p.dol?'DOL : '+p.dol:'',p.zone?'Zone : '+p.zone:''].filter(Boolean).join(' · ');}
+function preText(t){var p=t.pre||{},x=stratOf(t)==='Xelios',np=num(t.plannedEntries);return [x&&ENTRY_TYPES[t.entryType]?ENTRY_TYPES[t.entryType]:'',x&&np?'Entrées prévues : '+np+(t.plannedBefore?' (noté avant l’entrée)':' (déclaré après)'):'',
+  p.biasHTF?'Biais HTF : '+p.biasHTF:'',p.dol?'DOL : '+p.dol:'',p.zone?'Zone : '+p.zone:''].filter(Boolean).join(' · ');}
 function viewOf(it,accById){
   var t=it.t,c=it.c,a=accById[t.accountId],name=a?a.name:((t.snap&&t.snap.accountName)||'Compte supprimé');
   return {id:t.id,v2:true,date:t.entryAt,dateOnly:(t.entryAt||'').slice(0,10),exitTime:c.lastExitMs!==null?hm(c.lastExitMs):'',
     account:name,accountId:t.accountId,accounts:[name],category:a?accCategory(a):'',
     session:c.sessionId==='ny'?'Session NY':(c.sessionId==='asia'?'Session Asie':(c.sessionId?'Session '+c.sessionLabel:'Hors session')),
-    instrument:t.instrument,tendance:'',bias:t.side,setup:c.grade||'·',setupType:t.setupType||'',tfValidation:t.tfValidation||'',tfEntry:t.tfEntry||'',
+    instrument:t.instrument,tendance:'',bias:t.side,setup:c.grade||'·',setupType:(c.strategy==='ICT'?t.setupType:'')||'',tfValidation:t.tfValidation||'',tfEntry:t.tfEntry||'',
     entryPrice:t.entry,slPrice:t.slInitial,tpPrice:t.tpInitial,contracts:t.contracts,
     risk:(a&&num(a.size)>0&&c.riskEngaged!==null)?c.riskEngaged/num(a.size)*100:'',
     rrTarget:c.rrTarget,result:c.outcome==='BE'?'Breakeven':c.outcome,quality:c.grade||'·',rrActual:c.rExec,plR:c.rAccount,plDollar:c.net,
@@ -4102,7 +4148,8 @@ function viewOf(it,accById){
     maeR:t.maeR!==null&&t.maeR!==undefined?t.maeR:'',mfeR:t.mfeR!==null&&t.mfeR!==undefined?t.mfeR:'',maeprice:'',mfeprice:'',
     tags:t.tags||[],confluences:t.checklist||{},screenshotUrl:t.execShotUrl||'',notes:preText(t),postTradeComment:t.post||'',
     outcome:c.outcome,grade:isUndoc(it)?'À documenter':c.grade,deviations:c.deviations,net:c.net,rAccount:c.rAccount,mirrorGroupId:t.mirrorGroupId||null,method:t.method,dayKey:c.dayKey,
-    playbookName:c.playbook?c.playbook.name:'',sessionId:c.sessionId};
+    playbookName:!c.strategy?'À documenter':(c.playbook?c.playbook.name:''),sessionId:c.sessionId,
+    strategy:c.strategy,entryType:t.entryType||'',nEntries:c.nEntries,plannedEntries:num(t.plannedEntries),addsUnplanned:c.addsUnplanned};
 }
 function tradeViews(){
   var C=v2Compute();if(C.views)return C.views;
@@ -4511,7 +4558,7 @@ function accSetTight(id,v){DB.accounts=DB.accounts.map(function(a){if(a.id!==id)
 var _px=null;
 function pxState(accs){
   if(!_px||!accs.some(function(a){return a.id===_px.accountId;})){var L={};try{L=JSON.parse(localStorage.getItem('ui_px')||'{}');}catch(e){}
-    _px={accountId:(accs.find(function(a){return a.id===L.accountId;})||accs[0]).id,instrument:INSTR[L.instrument]?L.instrument:'MNQ',side:L.side==='Short'?'Short':'Long',entry:null,sl:null,tp:null,contracts:null};}
+    _px={accountId:(accs.find(function(a){return a.id===L.accountId;})||accs[0]).id,instrument:INSTR[L.instrument]?L.instrument:'MNQ',side:L.side==='Short'?'Short':'Long',entry:null,sl:null,tp:null,contracts:null,strategy:'',planned:null};}
   return _px;
 }
 function pxPlansToday(C,S){var day=dayKeyOf(Date.now(),S);return C.items.filter(function(it){return it.t.planExpress&&!it.t.importKey&&!it.t.archived&&it.c.dayKey===day&&!(it.t.exits||[]).length;});}
@@ -4530,20 +4577,29 @@ function pxHTML(accs){
   var f=function(k,ph){return '<input id="px-'+k+'" inputmode="decimal" autocomplete="off" placeholder="'+ph+'" value="'+(P[k]===null?'':esc(String(P[k]).replace('.',',')))+'" oninput="_px.'+k+'=num(this.value);pxCalc()">';};
   return '<div id="px-box">'+head+openHTML
     +'<div class="form-grid" style="margin-top:6px">'
+    +'<div class="form-group full"><label>STRATÉGIE</label>'+stratSeg(P.strategy,"pxStrat",C.CL)+'</div>'
     +'<div class="form-group"><label>INSTRUMENT</label><select onchange="_px.instrument=this.value;pxSaveUi();pxRedraw()">'+INSTR_CODES.map(function(k){return '<option value="'+k+'"'+(k===P.instrument?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div>'
     +'<div class="form-group"><label>SENS</label><div class="v2-seg">'+seg+'</div></div>'
     +'<div class="form-group"><label>ENTRÉE</label>'+f('entry','prix')+'</div>'
     +'<div class="form-group"><label>SL</label>'+f('sl','prix du stop')+'</div>'
     +'<div class="form-group"><label>TP</label>'+f('tp','prix de la cible')+'</div>'
     +'<div class="form-group"><label>CONTRATS</label><div style="display:flex;gap:6px">'+f('contracts','ex : 2')+'<button type="button" class="btn btn-ghost btn-sm" id="px-size" onclick="pxFillSize()" style="white-space:nowrap">Taille 1R</button></div></div>'
+    +(P.strategy==='Xelios'?'<div class="form-group full"><label>ENTRÉES PRÉVUES, RENFORTS COMPRIS</label>'+f('planned','ex : 2')+'<div style="font-size:12px;color:var(--muted)">Contrats, SL et risque : pour toute la séquence. Un renfort au-delà de ce nombre sera noté « non prévu ».</div></div>':'')
     +'</div><div id="px-calc"></div></div>';
 }
+// Choix de la stratégie : jamais mémorisé d'un trade à l'autre, tu choisis à chaque fois
+function stratSeg(cur,fn,CL){var L=STRATS.filter(function(k){return k!=='OPR'||findPlaybook('opr-asia-mgc',CL);});
+  return '<div class="v2-seg">'+L.map(function(k){return '<button type="button" class="'+(cur===k?'on strat':'')+'" onclick="'+fn+'(\''+k+'\')">'+k+'</button>';}).join('')+'</div>';}
+function stratBadge(k){var col=STRAT_COLORS[k]||'var(--muted)';return '<span class="badge" style="background:'+(STRAT_COLORS[k]?col+'22':'transparent')+';color:'+col+'">'+(k||'à choisir')+'</span>';}
+function pxStrat(k){_px.strategy=k;pxRedraw();}
 function pxSaveUi(){try{localStorage.setItem('ui_px',JSON.stringify({accountId:_px.accountId,instrument:_px.instrument,side:_px.side}));}catch(e){}}
 function pxRedraw(){var el=document.getElementById('px-box');if(!el)return;var C=v2Compute(),accs=C.accs.filter(function(a){return accActive(a)&&LIVE_CATS.indexOf(accCategory(a))>=0;});el.outerHTML=pxHTML(accs);pxCalc();}
 function pxTemp(){var C=v2Compute(),P=_px,a=C.accById[P.accountId],se=sessionOf(Date.now(),C.S);
   var t={id:'__px__',v:2,status:'open',planExpress:true,accountId:P.accountId,instrument:P.instrument,side:P.side,entryAt:parisNow(),entry:P.entry,slInitial:P.sl,tpInitial:P.tp,contracts:P.contracts,exits:[],slFinal:null,checklist:{},pre:{biasHTF:'',dol:'',zone:''},post:'',
     manualDeviations:[],tags:['plan express'],emotion:3,setupType:'Continuation',tfValidation:'M15',tfEntry:'M1',htfShotUrl:'',execShotUrl:'',biasCorrect:'N/A',maeR:null,mfeR:null,method:defaultMethod(a)};
-  t.playbookId=suggestPlaybook(t.instrument,se?se.id:null,C.CL);t.snap=snapFor(t,a);return t;}
+  t.strategy=P.strategy;t.playbookId=playbookForStrat(P.strategy,t.instrument,se?se.id:null,C.CL);
+  if(P.strategy==='Xelios'){t.plannedEntries=P.planned;t.plannedBefore=true;t.setupType='';}
+  t.snap=snapFor(t,a);return t;}
 function pxCalc(){
   var el=document.getElementById('px-calc');if(!el||!_px)return;
   var C=v2Compute(),P=_px,a=C.accById[P.accountId],st=accountState(a,C),t=pxTemp(),it=v2ComputeWith(t),c=it.c,v=it.v,I=INSTR[P.instrument];
@@ -4560,6 +4616,10 @@ function pxCalc(){
   if(st.tightOn)al.push('<div class="v2-warn">Marge MLL sous '+fmtUSD(st.tight)+' : <b>si ce trade perd, ta journée est finie.</b></div>');
   else if(st.state==='warn')al.push('<div class="v2-warn">'+planReminderHTML(a,st)+'</div>');
   var errs=v.errors.filter(function(e){return ['entry','slInitial','tpInitial','contracts'].indexOf(e.f)>=0;}).map(function(e){return e.m;});
+  if(P.strategy==='Xelios'){var mxE=num(C.S.xelMaxEntries),mxL=num(C.S.xelMaxLoss);
+    if(mxE>0&&P.planned>mxE)al.push('<div class="v2-alert">Ton maximum est de '+mxE+' entrée'+(mxE>1?'s':'')+' par séquence.</div>');
+    if(mxL>0&&c.riskEngaged!==null&&c.riskEngaged>mxL+0.005)al.push('<div class="v2-warn">Cette séquence peut perdre '+fmtUSD(c.riskEngaged)+', au-dessus de ton plafond Xelios de '+fmtUSD(mxL)+'.</div>');}
+  if(!P.strategy)errs.unshift('Choisis la stratégie');else if(P.strategy==='Xelios'&&!(P.planned>=1&&Math.floor(P.planned)===P.planned))errs.unshift('Note combien d’entrées tu prévois');
   var ok=!errs.length&&!over&&!(after!==null&&after<=0);
   el.innerHTML=html+al.join('')+(errs.length&&(P.entry!==null||P.sl!==null)?'<div class="v2-note">'+errs.map(esc).join(' · ')+'</div>':'')
     +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" style="flex:2" '+(ok?'':'disabled')+' onclick="pxSave()">Enregistrer le plan</button>'+(over?'<button class="btn btn-ghost" style="flex:1" onclick="pxFillSize()">Passer à '+c.maxSize1R+' ct</button>':'')+'</div>';
@@ -4567,13 +4627,14 @@ function pxCalc(){
 function pxFillSize(){var it=v2ComputeWith(pxTemp());if(it&&it.c.maxSize1R>0){_px.contracts=it.c.maxSize1R;var el=document.getElementById('px-contracts');if(el)el.value=it.c.maxSize1R;pxCalc();}}
 function pxSave(){
   var C=v2Compute(),t=pxTemp(),a=C.accById[t.accountId],v=validateTrade(t,a);
+  if(!t.strategy){toast('Choisis la stratégie','err');return;}
   if(v.errors.length){toast(v.errors[0].m,'err');return;}
   if(accountState(a,C).state==='stop'){toast('Stop journée : pas de nouveau trade','err');pxRedraw();return;}
   t.id=uid();t.createdAt=t.updatedAt=new Date().toISOString();
   var nw=newsWindowFor(zonedToMs(t.entryAt,PARIS),C.S);if(nw)t.newsFlag={t:nw.ev.t,c:nw.ev.c,at:new Date(nw.ev.ms).toISOString()};
   if(formeOn(C.S)){var fe=formeForTrade(t,C.S);if(fe&&fe.verdict!=='vert')t.formeFlag={v:fe.verdict,key:fe.key};}
   DB.trades=DB.trades.concat([t]);
-  _px.entry=_px.sl=_px.tp=_px.contracts=null;
+  _px.entry=_px.sl=_px.tp=_px.contracts=_px.planned=null;_px.strategy='';
   toast('Plan enregistré · après le trade, clique sur le résultat');nav(currentPage);
 }
 function pxResult(id,kind){
@@ -4601,6 +4662,7 @@ function tvPlanMatches(B,acc,C){
 function tvMergeInto(t,r,acc){
   var I=INSTR[t.instrument],m=JSON.parse(JSON.stringify(t)),q=r.entries.reduce(function(s,x){return s+x.qty;},0),planSL=num(t.slInitial);
   m.entryAt=msToZoned(r.start,PARIS);m.entry=tvRoundTick(tvAvg(r.entries),I.tick);m.contracts=q;
+  m.entries=tvEntries(r);
   m.exits=r.exits.map(function(x){return {price:x.price,contracts:x.qty,at:msToZoned(x.ms,PARIS)};});
   if(planSL===null){m.slInitial=r.sl;m.slFinal=r.slFinal;}
   else if(r.slMoved)m.slFinal=r.slFinal;
@@ -4654,6 +4716,7 @@ function trades(){
       +'<td style="font-size:12px">'+esc(a?a.name:(t.snap&&t.snap.accountName)||'·')+(t.mirrorGroupId?' <span title="Trade miroir" style="color:var(--accent)">⧉</span>':'')+'</td>'
       +'<td><span class="badge" style="background:'+ic+'20;color:'+ic+'">'+esc(t.instrument)+'</span></td>'
       +'<td><span class="badge '+(t.side==='Long'?'bg':'br')+'">'+esc(t.side||'·')+'</span></td>'
+      +'<td>'+stratBadge(c.strategy)+(c.nEntries>1?' <span style="font-size:12px;color:var(--muted)" title="Nombre d’entrées">×'+c.nEntries+'</span>':'')+'</td>'
       +'<td style="font-size:12px;color:var(--muted)">'+esc(c.sessionLabel)+'</td>'
       +'<td>'+(c.grade?'<span class="badge" style="background:'+(SETUP_COLORS[c.grade]||'#525278')+'20;color:'+(SETUP_COLORS[c.grade]||'#525278')+'">'+c.grade+'</span>':'·')+'</td>'
       +'<td style="font-family:monospace;font-size:13px">'+fmtN(num(t.contracts))+'</td>'
@@ -4671,7 +4734,7 @@ function trades(){
     +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px">'+tabs+'</div>'
     +(legacyN?'<div class="v2-note">'+legacyN+' trade'+(legacyN>1?'s':'')+' à l’ancien format : visibles dans les statistiques historiques, non modifiables ici.</div>':'')
     +tvTzBannerHTML()
-    +'<div class="card">'+bulk+(list.length?'<div style="overflow-x:auto"><table><thead><tr><th></th><th>DATE · N°</th><th>COMPTE</th><th>INSTR</th><th>SENS</th><th>SESSION</th><th>NOTE</th><th>CT</th><th>R COMPTE</th><th>P&L NET</th><th>RÉSULTAT</th><th>PLAN</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="card">'+bulk+(list.length?'<div style="overflow-x:auto"><table><thead><tr><th></th><th>DATE · N°</th><th>COMPTE</th><th>INSTR</th><th>SENS</th><th>STRATÉGIE</th><th>SESSION</th><th>NOTE</th><th>CT</th><th>R COMPTE</th><th>P&L NET</th><th>RÉSULTAT</th><th>PLAN</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       :'<div class="empty-state"><div class="empty-icon">📋</div><p>'+(tvTab==='trash'?'Corbeille vide':'Aucun trade ici')+'</p>'+(tvTab==='all'?'<small>Clique sur + Trade pour ouvrir ton premier trade</small>':'')+'</div>')+'</div>';
 }
 // ══ IMPORT TRADOVATE (étape 1.1, 05/10/2026) ═══════════════════════════════
@@ -4787,14 +4850,16 @@ function tvKey(t){return 'tv:'+t.contract+':'+t.start+':'+(t.firstId||'');}
 function tvSeen(trades){var out=[];(trades||[]).forEach(function(t){if(!t||t.deletedAt)return;[t.importKey,t.importKeyPrev].forEach(function(k){if(!k)return;var p=String(k).split(':');var ms=+p[2];if(p[0]==='tv'&&p[1]&&isFinite(ms))out.push({c:p[1],ms:ms,dir:t.side==='Short'?-1:1});});});return out;}
 function tvIsKnown(seen,r){return seen.some(function(s){return s.c===r.contract&&s.dir===r.dir&&Math.abs(s.ms-r.start)<=5000;});}
 function tvRoundTick(x,tick){return Math.round(x/tick)*tick;}
+// Chaque ordre d'entrée est gardé (prix, contrats, heure) : c'est le détail des renforts
+function tvEntries(r){return r.entries.map(function(x){return {price:x.price,contracts:x.qty,at:msToZoned(x.ms,PARIS)};});}
 function tvToV2(r,acc,C){
   var root=tvRoot(r.contract),I=INSTR[root];if(!I)return null;
   var q=r.entries.reduce(function(s,x){return s+x.qty;},0),e=tvAvg(r.entries);
   var t={id:uid(),v:2,status:'open',accountId:acc.id,instrument:root,side:r.dir>0?'Long':'Short',entryAt:msToZoned(r.start,PARIS),
-    entry:tvRoundTick(e,I.tick),slInitial:r.sl,tpInitial:r.tp,contracts:q,exits:r.exits.map(function(x){return {price:x.price,contracts:x.qty,at:msToZoned(x.ms,PARIS)};}),
+    entry:tvRoundTick(e,I.tick),slInitial:r.sl,tpInitial:r.tp,contracts:q,entries:tvEntries(r),strategy:'',exits:r.exits.map(function(x){return {price:x.price,contracts:x.qty,at:msToZoned(x.ms,PARIS)};}),
     slFinal:r.slFinal,checklist:{},pre:{biasHTF:'',dol:'',zone:''},post:'',manualDeviations:[],tags:['import Tradovate'],emotion:3,setupType:'Continuation',tfValidation:'M15',tfEntry:'M1',
     htfShotUrl:'',execShotUrl:'',biasCorrect:'N/A',maeR:null,mfeR:null,method:defaultMethod(acc),importKey:tvKey(r),importSrc:'tradovate'};
-  var se=sessionOf(r.start,C.S);t.playbookId=suggestPlaybook(root,se?se.id:null,C.CL);
+  t.playbookId='';  // la stratégie se choisit, l'import ne devine plus
   t.snap=snapFor(t,acc);t.createdAt=t.updatedAt=new Date().toISOString();
   var nw=newsWindowFor(r.start,C.S);if(nw)t.newsFlag={t:nw.ev.t,c:nw.ev.c,at:new Date(nw.ev.ms).toISOString()};
   if(formeOn(C.S)){var fe=formeForTrade(t,C.S);if(fe&&fe.verdict!=='vert')t.formeFlag={v:fe.verdict,key:fe.key};}
@@ -4892,13 +4957,14 @@ function tvImportPreview(){
     var warn=[];if(plan&&num(plan.t.slInitial)!==null)warn.push('SL de départ repris du plan : '+fmtN(num(plan.t.slInitial),2));else if(I&&r.slMoved)warn.push('stop remonté : SL de départ à saisir');else if(I&&r.sl===null)warn.push('SL introuvable');if(I&&r.tp===null&&!(plan&&num(plan.t.tpInitial)!==null))warn.push('TP introuvable');
     var net=null;if(I&&!r.open){var e=tvAvg(r.entries);net=r.exits.reduce(function(s,x){return s+(x.price-e)*r.dir*x.qty*I.pv;},0)-(num(acc&&acc.fees&&acc.fees[root])||0)*q;}
     return '<tr><td style="white-space:nowrap">'+frDT(msToZoned(r.start,PARIS))+'</td><td>'+esc(r.contract)+'</td><td><span class="badge '+(r.dir>0?'bg':'br')+'">'+(r.dir>0?'Long':'Short')+'</span></td><td class="mono">'+q+'</td>'
-      +'<td class="mono">'+fmtN(tvAvg(r.entries),2)+'</td><td class="mono">'+(r.sl!==null?fmtN(r.sl,2):'·')+'</td><td class="mono">'+(r.tp!==null?fmtN(r.tp,2):'·')+'</td><td class="mono">'+r.exits.length+'</td>'
+      +'<td class="mono">'+fmtN(tvAvg(r.entries),2)+(r.entries.length>1?'<div style="font-size:12px;color:var(--muted)">'+r.entries.length+' entrées</div>':'')+'</td><td class="mono">'+(r.sl!==null?fmtN(r.sl,2):'·')+'</td><td class="mono">'+(r.tp!==null?fmtN(r.tp,2):'·')+'</td><td class="mono">'+r.exits.length+'</td>'
       +'<td class="mono" style="color:'+((net||0)>=0?'var(--green)':'var(--red)')+'">'+(net!==null?fmtUSD(net,true):'·')+(r.pnl!==undefined?'<div style="font-size:12px;color:var(--muted)">Tradovate '+fmtUSD(r.pnl,true)+'</div>':'')+'</td>'
       +'<td>'+st+(warn.length?'<div style="font-size:12px;color:var(--yellow)">'+warn.join(' · ')+'</div>':'')+'</td></tr>';
   }).join('');
   var nNew=B.trades.filter(function(r){return INSTR[tvRoot(r.contract)]&&!tvIsKnown(seen,r);}).length;
   el.innerHTML='<div style="font-size:13px;color:var(--muted);margin-bottom:8px">Source : '+B.source+' · '+B.nOrders+' ligne'+(B.nOrders>1?'s':'')+' d’ordres, '+B.nPerf+' de performance. '+tzNote+'</div>'
     +'<div style="overflow-x:auto"><table><thead><tr><th>Entrée (Paris)</th><th>Contrat</th><th>Sens</th><th>Ct</th><th>Prix</th><th>SL</th><th>TP</th><th>Sorties</th><th>P&L net</th><th>État</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="v2-note" style="margin-top:8px">La stratégie (ICT ou Xelios) se choisit après l’import, trade par trade ou par lot.'+(B.source==='performance'?' <b>Ajoute aussi le fichier Ordres si tu as renforcé :</b> avec Performance seul, chaque renfort devient un trade à part.':'')+'</div>'
     +'<div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()">Annuler</button><button class="btn btn-primary" '+(nNew?'':'disabled')+' onclick="tvImportCommit()">Importer '+nNew+' trade'+(nNew>1?'s':'')+'</button></div>';
 }
 function tvImportCommit(){
@@ -4910,7 +4976,7 @@ function tvImportCommit(){
   if(!add.length){toast('Rien de nouveau à importer');return;}
   DB.trades=DB.trades.map(function(x){return x&&merged[x.id]?merged[x.id]:x;}).concat(add.filter(function(t){return !merged[t.id];}));
   closeModal();_tvi=null;
-  toast(add.length+' trade'+(add.length>1?'s':'')+' importé'+(add.length>1?'s':'')+' · à documenter : setup, note, capture, commentaire');
+  toast(add.length+' trade'+(add.length>1?'s':'')+' importé'+(add.length>1?'s':'')+' · à documenter : stratégie, note, capture, commentaire');
   tvTab='open';nav('trades');
 }
 var tvLastLen=0;
@@ -4919,7 +4985,7 @@ function tvBulkBar(){
   return '<div class="v2-bulk" id="tv-bulk"><label class="v2-check"><input type="checkbox" id="tv-all" onchange="tvSelectAll(this.checked)"'+(nSel&&nSel===n?' checked':'')+'> Tout sélectionner ('+n+' affiché'+(n>1?'s':'')+')</label>'
     +'<span style="font-size:12px;color:var(--muted)">'+nSel+' sélectionné'+(nSel>1?'s':'')+'</span>'
     +(tvTab==='trash'?'<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulk(\'restore\')">↩ Restaurer</button><button class="btn btn-danger btn-sm" '+dis+' onclick="tvBulk(\'purge\')">Supprimer définitivement</button>'
-      :(tvTab==='archived'?'<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulk(\'unarchive\')">↩ Désarchiver</button>':'<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulk(\'archive\')">📦 Archiver</button>')
+      :(tvTab==='archived'?'<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulk(\'unarchive\')">↩ Désarchiver</button>':'<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulk(\'archive\')">📦 Archiver</button>'+STRATS.map(function(k){return '<button class="btn btn-ghost btn-sm" '+dis+' onclick="tvBulkStrat(\''+k+'\')">Ranger en '+k+'</button>';}).join(''))
        +'<button class="btn btn-danger btn-sm" '+dis+' onclick="tvBulk(\'trash\')">🗑 Corbeille</button>')+'</div>';
 }
 function tvToggle(id,on){if(on)tvSel[id]=1;else delete tvSel[id];var b=document.getElementById('tv-bulk');if(b)b.outerHTML=tvBulkBar();}
@@ -4938,6 +5004,17 @@ function tvBulk(action){
   else ts.forEach(function(t){if(!set[t.id])return;if(action==='archive')t.archived=true;if(action==='unarchive')t.archived=false;if(action==='trash')t.deletedAt=now;if(action==='restore')t.deletedAt=null;});
   DB.trades=ts;tvSel={};toast(labels[action]+' : '+n+' trade'+(n>1?'s':''));nav('trades');
 }
+// Range plusieurs trades d'un coup. La checklist repart de zéro si la stratégie change.
+function tvBulkStrat(k){
+  var C=v2Compute(),n=0,now=new Date().toISOString(),ts=DB.trades.map(function(t){
+    if(!tvSel[t.id]||t.v!==2||t.deletedAt||t.strategy===k)return t;
+    var x=JSON.parse(JSON.stringify(t)),it=C.byId[t.id];n++;
+    if(stratOf(t)!==k||!t.playbookId){x.playbookId=playbookForStrat(k,t.instrument,it?it.c.sessionId:null,C.CL);x.checklist={};}
+    x.strategy=k;x.updatedAt=now;return x;});
+  if(!n){toast('Déjà rangé en '+k);return;}
+  if(!confirm('Ranger '+n+' trade'+(n>1?'s':'')+' en '+k+' ?\n\nSi la stratégie change, la checklist du trade est à recocher.'))return;
+  DB.trades=ts;tvSel={};toast(n+' trade'+(n>1?'s':'')+' rangé'+(n>1?'s':'')+' en '+k);nav('trades');
+}
 function deleteTrade(id){tvSel={};tvSel[id]=1;tvBulk('trash');}
 function viewTrade(id){
   var C=v2Compute(),it=C.byId[id];if(!it)return;var t=it.t,c=it.c,a=C.accById[t.accountId];
@@ -4946,13 +5023,14 @@ function viewTrade(id){
   document.getElementById('modal-title').textContent='TRADE · '+t.instrument+' '+t.side+' · '+frDT(t.entryAt);
   document.getElementById('modal').classList.add('wide');
   document.getElementById('modal-body').innerHTML='<div class="grid-2">'
-    +'<div>'+kv('Compte',esc(a?a.name:'·'))+kv('Playbook',esc(c.playbook?c.playbook.name:'·'))+kv('Session',esc(c.sessionLabel)+(c.nthOfDay?' · trade n°'+c.nthOfDay+' du jour':''))
+    +'<div>'+kv('Compte',esc(a?a.name:'·'))+kv('Stratégie',stratBadge(c.strategy))+kv('Playbook',esc(c.strategy&&c.playbook?c.playbook.name:'·'))+kv('Session',esc(c.sessionLabel)+(c.nthOfDay?' · trade n°'+c.nthOfDay+' du jour':''))
       +kv('Méthode',METHODS[t.method]||'·')+kv('Entrée · SL · TP',fmtPrice(t.entry,t.instrument)+' · '+fmtPrice(t.slInitial,t.instrument)+' · '+fmtPrice(t.tpInitial,t.instrument))
       +kv('Contrats',fmtN(num(t.contracts))+(c.maxSize1R!==null?' (max 1R : '+c.maxSize1R+')':''))+kv('Risque engagé',fmtUSD(c.riskEngaged)+' · '+fmtRv(c.riskEngagedR).replace('+',''))+kv('RR cible',c.rrTarget!==null?fmtN(c.rrTarget,2):'·')+'</div>'
     +'<div>'+kv('Sortie moyenne',fmtPrice(c.avgExit,t.instrument))+kv('P&L points',c.plPts!==null?fmtN(c.plPts,2):'·')+kv('Brut · frais',fmtUSD(c.gross,true)+' · '+fmtUSD(-c.fees))
       +kv('P&L net','<b style="color:'+((c.net||0)>=0?'var(--green)':'var(--red)')+'">'+fmtUSD(c.net,true)+'</b>')+kv('R exécution · R compte',fmtRv(c.rExec)+' · '+fmtRv(c.rAccount))
       +kv('Résultat',t.status==='open'?'Ouvert':(c.outcome||'·'))+kv('Note',(c.grade||'·')+(c.score!==null?' ('+Math.round(c.score)+' %)':''))+kv('Durée',c.durationMin!==null?c.durationMin+' min':'·')+'</div></div>'
     +'<div style="margin-top:10px">'+(c.deviations.length?c.deviations.map(function(d){return '<span class="badge br" style="margin:2px">'+esc(DEV_LABELS[d]||d)+'</span>';}).join(''):'<span class="badge bg">Plan respecté</span>')+'</div>'
+    +(entriesOf(t).length>1?'<div class="v2-note" style="margin-top:10px">'+entriesLinesHTML(t)+'</div>':'')
     +(preText(t)?'<div class="v2-note" style="margin-top:10px">'+esc(preText(t))+'</div>':'')
     +(t.post?'<div class="v2-note" style="margin-top:6px">'+esc(t.post)+'</div>':'')
     +(t.overrideReason?'<div class="v2-note warn" style="margin-top:6px">Stop journée forcé : '+esc(t.overrideReason)+'</div>':'')
@@ -4973,14 +5051,14 @@ function openTradeForm(id){
   var accs=C.accs.filter(function(a){return accActive(a)||(base&&a.id===base.accountId);});
   if(!accs.length){toast('Crée d’abord un compte actif','err');openAddAccount();return;}
   var t,pre=[];
-  if(base){t=JSON.parse(JSON.stringify(base));if(isUndoc(C.byId[id]))pre=tfPrefill(t);}
+  if(base){t=JSON.parse(JSON.stringify(base));t.strategy=stratOf(t);if(!t.strategy)t.playbookId='';else if(isUndoc(C.byId[id])&&t.strategy==='ICT')pre=tfPrefill(t);}
   else{
     var L=uiLast(),acc=accs.find(function(a){return a.id===L.accountId;})||accs[0];
     t={id:null,v:2,status:'open',accountId:acc.id,instrument:INSTR[L.instrument]?L.instrument:'MNQ',side:'Long',entryAt:parisNow(),
       entry:null,slInitial:null,tpInitial:null,contracts:null,exits:[],slFinal:null,checklist:{},pre:{biasHTF:'',dol:'',zone:''},post:'',
       manualDeviations:[],tags:[],emotion:3,setupType:'Continuation',tfValidation:'M15',tfEntry:'M1',htfShotUrl:'',execShotUrl:'',biasCorrect:'N/A',maeR:null,mfeR:null};
     t.method=defaultMethod(acc);
-    var se=sessionOf(Date.now(),C.S);t.playbookId=suggestPlaybook(t.instrument,se?se.id:null,C.CL);
+    t.strategy='';t.playbookId='';
   }
   _tf={editing:!!base,base:base,t:t,override:'',mirror:{},forced:false,prefill:pre,undoc:!!(base&&isUndoc(C.byId[id]))};
   document.getElementById('modal-title').textContent=base?'MODIFIER LE TRADE':'NOUVEAU TRADE';
@@ -5049,12 +5127,15 @@ function fSel(path,opts,cur,attrs){return '<select data-f="'+path+'" onchange="t
 function tfHTML(accs){
   var t=_tf.t,C=v2Compute(),a=tfAcc(),cat=accCategory(a),isLive=LIVE_CATS.indexOf(cat)>=0;
   var methodOpts=isLive?[['live','Live (imposé)']]:[['','Choisis…'],['replay',METHODS.replay],['review',METHODS.review]];
-  var pbOpts=[['','Aucun playbook']].concat((C.CL.playbooks||[]).map(function(p){return [p.id,p.name+' ('+p.instruments.join(', ')+')'];}));
+  var isX=t.strategy==='Xelios';
+  var pbOpts=[['','Aucun playbook']].concat((C.CL.playbooks||[]).filter(function(p){return !t.strategy||stratOfPlaybook(p.id)===t.strategy;}).map(function(p){return [p.id,p.name+' ('+p.instruments.join(', ')+')'];}));
   var mirror='';
   if(!_tf.editing){var others=accs.filter(function(x){return x.id!==t.accountId&&accActive(x);});
     if(others.length)mirror='<div class="form-group full"><label>COPIER AUSSI SUR (TRADES MIROIR)</label><div class="check-group">'+others.map(function(x){return '<label class="check-item"><input type="checkbox" '+(_tf.mirror[x.id]?'checked':'')+' onchange="_tf.mirror[\''+x.id+'\']=this.checked;tfRefresh()"><span>'+esc(x.name)+'</span></label>';}).join('')+'</div></div>';}
   return '<div id="tf-guard"></div>'
   +'<div class="form-grid">'
+  +'<div class="section-title">🎯 STRATÉGIE</div>'
+  +'<div class="form-group full">'+stratSeg(t.strategy,'tfStrat',C.CL)+(t.strategy?'':'<div style="font-size:12px;color:var(--yellow);margin-top:6px">À choisir : sans stratégie, ce trade ne sert à aucune statistique.</div>')+'</div>'
   +'<div class="section-title">📋 OUVERTURE</div>'
   +'<div class="form-group"><label>COMPTE</label>'+fSel('accountId',accs.map(function(x){return [x.id,x.name+' · '+accCategory(x)];}),t.accountId)+'</div>'
   +'<div class="form-group"><label>PLAYBOOK</label>'+fSel('playbookId',pbOpts,t.playbookId)+'</div>'
@@ -5069,8 +5150,13 @@ function tfHTML(accs){
   +'<div class="form-group"><label>TP INITIAL</label>'+fNum('tpInitial',t.tpInitial,'ex : 29477')+'</div>'
   +'<div class="form-group"><label>CONTRATS</label><div style="display:flex;gap:6px">'+fNum('contracts',t.contracts,'ex : 4')+'<button type="button" class="btn btn-ghost btn-sm" id="tf-size-btn" onclick="tfFillSize()" style="white-space:nowrap">Taille 1R</button></div></div>'
   +'<div class="form-group full" id="tf-risk"></div>'
+  +(isX?'<div class="section-title">🔁 SÉQUENCE XELIOS</div>'
+    +'<div class="form-group"><label>TYPE D’ENTRÉE</label>'+fSel('entryType',[['','Choisis…'],['vu',ENTRY_TYPES.vu],['anticipe',ENTRY_TYPES.anticipe]],t.entryType||'')+'</div>'
+    +'<div class="form-group"><label>ENTRÉES PRÉVUES, RENFORTS COMPRIS</label>'+fNum('plannedEntries',t.plannedEntries,'ex : 2')+'<div id="tf-planned" style="font-size:12px;color:var(--muted)"></div></div>'
+    +'<div class="form-group full" id="tf-entries"></div>':'')
   +'<div class="section-title">✅ CHECKLIST DU PLAYBOOK</div>'
   +'<div class="form-group full" id="tf-check"></div>'
+  +(isX?'':''
   +'<div class="section-title">🧭 NOTE PRÉ-TRADE</div>'
   +((_tf.prefill||[]).length?'<div class="form-group full"><div class="v2-note">Pré-rempli pour toi, vérifie : '+_tf.prefill.map(esc).join(' · ')+'.</div></div>':'')
   +'<div class="form-group"><label>BIAIS HTF</label>'+fSel('pre.biasHTF',[['','Choisis…'],['Haussier','Haussier'],['Baissier','Baissier'],['Neutre','Neutre']],t.pre.biasHTF)+'</div>'
@@ -5079,7 +5165,7 @@ function tfHTML(accs){
   +'<div class="form-group full" id="tf-lvl"></div>'
   +'<div class="form-group"><label>TF DE VALIDATION</label>'+fSel('tfValidation',['H4','H1','M30','M15','M5','M3','M1'],t.tfValidation)+'</div>'
   +'<div class="form-group"><label>TF D’ENTRÉE</label>'+fSel('tfEntry',['M15','M5','M3','M1','S30','S15'],t.tfEntry)+'</div>'
-  +'<div class="form-group"><label>TYPE DE SETUP</label>'+fSel('setupType',['Continuation','Renversement'],t.setupType)+'</div>'
+  +'<div class="form-group"><label>TYPE DE SETUP</label>'+fSel('setupType',['Continuation','Renversement'],t.setupType)+'</div>')
   +'<div class="form-group"><label>CAPTURE CONTEXTE HTF (URL)</label>'+fIn('htfShotUrl',t.htfShotUrl,'https://www.tradingview.com/x/…','inputmode="url"')+'</div>'
   +'<div class="section-title">🏁 SORTIES</div>'
   +'<div class="form-group full" id="tf-exits"></div>'
@@ -5089,7 +5175,7 @@ function tfHTML(accs){
   +'<div class="form-group full"><label>COMMENTAIRE POST-TRADE</label><textarea data-f="post" oninput="tfInput(this)" placeholder="Ce qui s’est passé, ce que j’en retiens">'+esc(t.post||'')+'</textarea></div>'
   +'<div class="form-group full"><label>ÉTAT ÉMOTIONNEL (1 À 5)</label><div class="emotion-row">'+[1,2,3,4,5].map(function(n){return '<div class="emo-btn '+(num(t.emotion)===n?'active':'')+'" onclick="tfSet(\'emotion\','+n+')">'+['😰','😟','😐','🙂','😊'][n-1]+' '+n+'</div>';}).join('')+'</div></div>'
   +'<div class="form-group full"><label>ÉCARTS À DÉCLARER (LES AUTRES SONT DÉTECTÉS SEULS)</label><div class="check-group">'+MANUAL_DEVS.map(function(d){return '<label class="check-item"><input type="checkbox" '+((t.manualDeviations||[]).indexOf(d)>=0?'checked':'')+' onchange="tfDev(\''+d+'\',this.checked)"><span>'+DEV_LABELS[d]+'</span></label>';}).join('')+'</div></div>'
-  +'<div class="form-group"><label>BIAIS CORRECT ?</label>'+fSel('biasCorrect',['N/A','Oui','Non'],t.biasCorrect||'N/A')+'</div>'
+  +(isX?'':'<div class="form-group"><label>BIAIS CORRECT ?</label>'+fSel('biasCorrect',['N/A','Oui','Non'],t.biasCorrect||'N/A')+'</div>')
   +'<div class="form-group"><label>TAGS (VIRGULES)</label>'+fIn('tags',(t.tags||[]).join(', '),'NFP, CPI, FOMC…')+'</div>'
   +'<div class="form-group"><label>MAE EN R (OPTIONNEL)</label>'+fNum('maeR',t.maeR,'ex : 0,6')+'</div>'
   +'<div class="form-group"><label>MFE EN R (OPTIONNEL)</label>'+fNum('mfeR',t.mfeR,'ex : 2,4')+'</div>'
@@ -5097,24 +5183,52 @@ function tfHTML(accs){
   +'<div class="form-group full" id="tf-result"></div>'
   +'</div><div id="tf-errors"></div><div class="modal-footer" id="tf-foot"></div>';
 }
-var TF_NUM={entry:1,slInitial:1,tpInitial:1,contracts:1,slFinal:1,maeR:1,mfeR:1};
+var TF_NUM={entry:1,slInitial:1,tpInitial:1,contracts:1,slFinal:1,maeR:1,mfeR:1,plannedEntries:1};
 function tfInput(el){
   var path=el.getAttribute('data-f'),v=el.value,t=_tf.t;
   if(path==='tags'){t.tags=v.split(',').map(function(s){return s.trim();}).filter(Boolean);}
   else if(path.indexOf('exits.')===0){var q=path.split('.');var ex=t.exits[+q[1]];if(ex)ex[q[2]]=q[2]==='at'?v:num(v);}
+  else if(path.indexOf('entries.')===0){var qe=path.split('.'),en=(t.entries||[])[+qe[1]];if(en)en[qe[2]]=qe[2]==='at'?v:num(v);tfSyncEntries();}
   else if(path.indexOf('pre.')===0){t.pre[path.slice(4)]=v;}
   else t[path]=TF_NUM[path]?num(v):v;
+  if(path==='plannedEntries')t.plannedBefore=false;  // modifié après coup : ce n'est plus une promesse faite avant l'entrée
   if(path==='accountId'||path==='instrument'){
     var C=v2Compute(),a=tfAcc();
     if(path==='accountId'){t.method=defaultMethod(a);}
-    if(path==='instrument'){var se=sessionOf(zonedToMs(t.entryAt,PARIS)||Date.now(),C.S);t.playbookId=suggestPlaybook(t.instrument,se?se.id:null,C.CL)||t.playbookId;}
+    if(path==='instrument'){var se=sessionOf(zonedToMs(t.entryAt,PARIS)||Date.now(),C.S);t.playbookId=playbookForStrat(t.strategy,t.instrument,se?se.id:null,C.CL)||t.playbookId;}
     var accs=C.accs.filter(function(x){return accActive(x)||(_tf.base&&x.id===_tf.base.accountId);});
     var keep=document.getElementById('modal-body').scrollTop;document.getElementById('modal-body').innerHTML=tfHTML(accs);document.getElementById('modal-body').scrollTop=keep;
   }
-  if(path==='playbookId'){t.checklist={};}
+  if(path==='playbookId'){t.checklist={};var ks=stratOfPlaybook(v);if(ks&&ks!==t.strategy){tfSet('strategy',ks);return;}}
   tfRefresh();
 }
 function tfSet(k,v){_tf.t[k]=v;var C=v2Compute(),accs=C.accs.filter(function(x){return accActive(x)||(_tf.base&&x.id===_tf.base.accountId);});var mb=document.getElementById('modal-body'),keep=mb.scrollTop;mb.innerHTML=tfHTML(accs);mb.scrollTop=keep;tfRefresh();}
+function tfStrat(k){
+  var t=_tf.t,C=v2Compute();if(t.strategy===k)return;
+  var se=sessionOf(zonedToMs(t.entryAt,PARIS)||Date.now(),C.S);
+  t.playbookId=playbookForStrat(k,t.instrument,se?se.id:null,C.CL);t.checklist={};
+  if(k==='ICT'&&!t.setupType)t.setupType='Continuation';
+  _tf.prefill=[];if(k==='ICT'&&_tf.undoc){t.strategy=k;_tf.prefill=tfPrefill(t);}
+  tfSet('strategy',k);
+}
+// Entrées de la séquence : le prix moyen et la taille totale en sont déduits
+function tfSyncEntries(){
+  var t=_tf.t,L=entriesOf(t),I=INSTR[t.instrument];if(!L.length||L.length!==(t.entries||[]).length||!I)return;
+  t.entry=tvRoundTick(entriesAvg(L),I.tick);t.contracts=L.reduce(function(s,x){return s+num(x.contracts);},0);
+  [['entry',t.entry],['contracts',t.contracts]].forEach(function(p){var el=document.querySelector('[data-f="'+p[0]+'"]');if(el)el.value=p[1];});
+}
+function tfAddEntry(){var t=_tf.t;if(!(t.entries||[]).length)t.entries=[{price:num(t.entry),contracts:num(t.contracts),at:t.entryAt}];
+  if(num(t.entries[0].price)!==null)t.entries.push({price:null,contracts:null,at:t.entryAt});tfRenderEntries();tfRefresh();}
+function tfDelEntry(i){_tf.t.entries.splice(i,1);tfSyncEntries();tfRenderEntries();tfRefresh();}
+function tfRenderEntries(){
+  var t=_tf.t,el=document.getElementById('tf-entries');if(!el)return;var L=t.entries||[];
+  el.innerHTML='<label>ENTRÉES UNE PAR UNE</label>'+(L.length?'<div class="v2-exits">'+L.map(function(x,i){
+    return '<div class="v2-exit-row"><span style="font-size:12px;color:var(--muted);font-weight:700">#'+(i+1)+'</span>'+fNum('entries.'+i+'.price',x.price,'prix')+fNum('entries.'+i+'.contracts',x.contracts,'ct')
+      +fIn('entries.'+i+'.at',x.at,'','type="datetime-local"')+'<button type="button" class="btn btn-ghost btn-sm" onclick="tfDelEntry('+i+')">✕</button></div>';}).join('')+'</div>':'<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Une seule entrée. L’import du fichier Ordres remplit cette liste tout seul.</div>')
+    +'<button type="button" class="btn btn-ghost btn-sm" onclick="tfAddEntry()">+ Renfort</button>';
+}
+function entriesLinesHTML(t){var np=num(t.plannedEntries),x=stratOf(t)==='Xelios';return '<b>'+entriesOf(t).length+' entrées</b><br>'+entriesOf(t).map(function(q,i){
+  return '#'+(i+1)+' · '+esc(String(q.at||'').slice(11,16))+' · '+num(q.contracts)+' ct à '+fmtN(num(q.price),2)+(x&&np&&i>0?(i<np?' · renfort prévu':' · <b style="color:var(--red)">renfort non prévu</b>'):'');}).join('<br>');}
 function tfDev(d,on){var L=_tf.t.manualDeviations||(_tf.t.manualDeviations=[]);var i=L.indexOf(d);if(on&&i<0)L.push(d);if(!on&&i>=0)L.splice(i,1);tfRefresh();}
 function tfCheck(id,on){_tf.t.checklist[id]=on;tfRefresh();}
 function tfFillSize(){var it=v2ComputeWith(tfTemp());if(it&&it.c.maxSize1R>0){_tf.t.contracts=it.c.maxSize1R;var el=document.querySelector('[data-f="contracts"]');if(el)el.value=it.c.maxSize1R;tfRefresh();}}
@@ -5135,6 +5249,8 @@ function tfRenderExits(){
 function tfRefresh(){
   if(!_tf)return;var t=_tf.t,C=v2Compute(),a=tfAcc(),tmp=tfTemp(),it=v2ComputeWith(tmp),c=it.c,v=it.v,S=C.S;
   if(!document.getElementById('tf-exits').innerHTML)tfRenderExits();
+  var te=document.getElementById('tf-entries');if(te&&!te.innerHTML)tfRenderEntries();
+  var tp0=document.getElementById('tf-planned');if(tp0)tp0.innerHTML=(num(t.plannedEntries)===null?'Combien d’entrées avais-tu prévues avant de cliquer ? Réponds vrai.':(t.plannedBefore?'Noté avant l’entrée.':'Déclaré après l’entrée.')+(c.addsUnplanned?' <b style="color:var(--red)">'+c.addsUnplanned+' renfort'+(c.addsUnplanned>1?'s':'')+' non prévu'+(c.addsUnplanned>1?'s':'')+'.</b>':''));
   var lv=document.getElementById('tf-lvl');if(lv)lv.innerHTML=tfLevelsHTML();
   // garde-fous
   var g=document.getElementById('tf-guard');
@@ -5164,7 +5280,8 @@ function tfRefresh(){
   var sb=document.getElementById('tf-size-btn');if(sb){sb.textContent=c.maxSize1R>0?'Taille 1R : '+c.maxSize1R:'Taille 1R';sb.disabled=!(c.maxSize1R>0);}
   // checklist
   var pb=c.playbook,ch=document.getElementById('tf-check');
-  if(!pb)ch.innerHTML='<div class="v2-note warn">Aucun playbook choisi : le trade sera hors playbook.</div>';
+  if(!t.strategy)ch.innerHTML='<div class="v2-note">Choisis d’abord la stratégie : la bonne checklist s’affiche ici.</div>';
+  else if(!pb)ch.innerHTML='<div class="v2-note warn">Aucun playbook choisi : le trade sera hors playbook.</div>';
   else if(!pb.criteria.length)ch.innerHTML='<div class="v2-note">Le playbook '+esc(pb.name)+' n’a pas encore de critères. Remplis-les dans ⚙️ Réglages pour noter ces trades.</div>';
   else{
     var tot=pb.criteria.reduce(function(s,x){return s+(num(x.weight)||0);},0);
@@ -5199,6 +5316,7 @@ function tfSave(close){
   var t=JSON.parse(JSON.stringify(_tf.t)),C=v2Compute(),a=C.accById[t.accountId],v=validateTrade(t,a);
   if(v.errors.length){toast('Corrige les champs en rouge','err');return;}
   if(close&&v.closeErrors.length){toast(v.closeErrors[0],'err');return;}
+  if((t.entries||[]).length)t.entries=entriesOf(t);
   t.v=2;t.status=close?'closed':'open';t.snap=tfSnap();t.updatedAt=new Date().toISOString();
   t.exits=(t.exits||[]).filter(function(x){return num(x.price)!==null||num(x.contracts)!==null;});
   if(!_tf.editing){t.id=uid();t.createdAt=t.updatedAt;if(_tf.forced)t.overrideReason=_tf.override.trim();
@@ -5266,6 +5384,7 @@ function accountFormHTML(f,isNew){
       +'<div class="section-title">🏁 FIN DU COMPTE (OBLIGATOIRE SI CRAMÉ OU ABANDONNÉ)</div>'
       +'<div class="form-group"><label>DATE DE FIN</label>'+i('dateEnd',f.dateEnd,'','type="date"')+'</div>'
       +'<div class="form-group"><label>CAUSE</label>'+s('endCause',[['','Choisis…']].concat(END_CAUSES),f.endCause||'')+'</div>'
+      +'<div class="form-group full"><label>COMPTE CRAMÉ : DANS LE PLAN OU NON ?</label>'+s('endPlan',[['','Choisis…'],['xelios',END_PLANS.xelios],['hors',END_PLANS.hors]],f.endPlan||'')+'<div style="font-size:12px;color:var(--muted)">Revanche, renfort non prévu ou trade après le stop journée : c’est hors plan, même en Xelios.</div></div>'
       +'<div class="form-group full"><label>NOTE DE FIN</label><textarea id="ac-endNote" placeholder="Ce qui s’est passé, en une phrase honnête">'+esc(f.endNote||'')+'</textarea></div></div></div>'
     +'</div><div id="ac-errors"></div><div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()" style="flex:1">Annuler</button><button class="btn btn-primary" onclick="saveAccount()" style="flex:2">Enregistrer ✓</button></div>';
 }
@@ -5285,7 +5404,7 @@ function saveAccount(){
     riskPerTrade:num(g('riskPerTrade')),maxMicros:num(g('maxMicros')),maxDrawdown:num(g('maxDrawdown')),ddType:g('ddType'),lockAt:num(g('lockAt')),
     dllEnabled:g('dllEnabled')==='1',dailyLoss:num(g('dailyLoss')),dailyStop:num(g('dailyStop')),tightStopMargin:num(g('tightStopMargin')),
     fees:{MNQ:num(g('fee-MNQ'))||0,MES:num(g('fee-MES'))||0,MYM:num(g('fee-MYM'))||0,MGC:num(g('fee-MGC'))||0},
-    price:num(g('price')),dateBought:g('dateBought'),dateEnd:g('dateEnd'),endCause:g('endCause'),endNote:(document.getElementById('ac-endNote')||{}).value||'',
+    price:num(g('price')),dateBought:g('dateBought'),dateEnd:g('dateEnd'),endCause:g('endCause'),endPlan:g('endPlan'),endNote:(document.getElementById('ac-endNote')||{}).value||'',
     payouts:(prev&&prev.payouts)||[],archived:prev?!!prev.archived:false});
   a.group=accGroupOf(a.category)==='Backtest'?'Backtest':'Prop Firm';
   if(a.category==='Lucid funded'&&!a.dateFunded)a.dateFunded=parisToday();
@@ -5296,11 +5415,23 @@ function saveAccount(){
   if(!(a.riskPerTrade>0))E.push('Le 1R du compte est obligatoire');
   if(!(a.size>0))E.push('Taille du compte manquante');
   if((a.status==='Cramé'||a.status==='Abandonné')&&(!a.dateEnd||!a.endCause))E.push('Un compte '+a.status.toLowerCase()+' exige une date de fin et une cause');
+  if(a.status==='Cramé'&&!END_PLANS[a.endPlan])E.push('Compte cramé : dis s’il était dans le plan Xelios ou hors plan');
   if(E.length){document.getElementById('ac-errors').innerHTML='<div class="v2-alert">'+E.map(esc).join('<br>')+'</div>';return;}
   var accs=DB.accounts;
   if(_editingId)accs=accs.map(function(x){return x.id===a.id?a:x;});else accs.push(a);
   DB.accounts=accs;closeModal();toast('Compte enregistré');nav('accounts');
 }
+// Un compte rangé « dans le plan Xelios » est confronté aux écarts notés sur ses trades
+var OFFPLAN_DEVS=['revenge','overtrading','afterStop','addUnplanned','xelEntries','xelLoss'];
+function endPlanConflicts(a,C){if(a.status!=='Cramé'||a.endPlan!=='xelios')return [];var m={};
+  C.items.forEach(function(it){if(it.t.accountId!==a.id||it.t.archived)return;(it.c.deviations||[]).forEach(function(d){if(OFFPLAN_DEVS.indexOf(d)>=0)m[d]=(m[d]||0)+1;});});
+  return Object.keys(m).map(function(d){return [d,m[d]];});}
+function endPlanCheckHTML(a,C){var L=endPlanConflicts(a,C);return L.length?'<div class="v2-alert" style="margin-top:8px"><b>Rangé dans le plan, mais tes trades disent autre chose :</b> '+L.map(function(x){return esc(DEV_LABELS[x[0]])+' ('+x[1]+')';}).join(' · ')+'.</div>':'';}
+function burnedSummaryHTML(accs){
+  var B=accs.filter(function(a){return a.status==='Cramé'&&LIVE_CATS.indexOf(accCategory(a))>=0;});if(!B.length)return '';
+  var one=function(l,f){var L=B.filter(f);return '<div class="acc-stat"><span class="acc-stat-label">'+l+'</span><span class="acc-stat-value">'+L.length+' · '+fmtUSD(L.reduce(function(s,a){return s+(num(a.price)||0);},0))+'</span></div>';};
+  return '<div class="card" style="margin:12px 0"><div class="card-title">COMPTES CRAMÉS</div>'+one(END_PLANS.xelios,function(a){return a.endPlan==='xelios';})+one(END_PLANS.hors,function(a){return a.endPlan==='hors';})
+    +(B.some(function(a){return !END_PLANS[a.endPlan];})?one('À préciser',function(a){return !END_PLANS[a.endPlan];}):'')+'</div>';}
 function accountCardHTML(a,C){
   var st=accountState(a,C),S=C.S,cat=accCategory(a),sel=!!acSel[a.id];
   var badge=a.archived?'📦 Archivé':(a.status||'Actif');
@@ -5320,7 +5451,7 @@ function accountCardHTML(a,C){
     +(st.feesMissing?'<div class="v2-note warn" style="margin-bottom:8px">Frais à 0 : ton P&L net est surévalué tant que tu ne les renseignes pas.</div>':'')
     +(st.mllBreached&&a.status==='Actif'?'<div class="v2-alert" style="margin-bottom:8px">MLL franchi en réalisé. Passe le compte en Cramé avec date et cause.</div>':'')
     +gauges+stats.map(function(x){return '<div class="acc-stat"><span class="acc-stat-label">'+x[0]+'</span><span class="acc-stat-value">'+x[1]+'</span></div>';}).join('')
-    +(a.status==='Cramé'||a.status==='Abandonné'?'<div class="v2-note" style="margin-top:8px">'+esc(a.status)+' le '+frDate(a.dateEnd)+' · '+esc(a.endCause||'')+(a.endNote?' · '+esc(a.endNote):'')+'</div>':'')
+    +(a.status==='Cramé'||a.status==='Abandonné'?'<div class="v2-note" style="margin-top:8px">'+esc(a.status)+' le '+frDate(a.dateEnd)+' · '+esc(a.endCause||'')+(a.endNote?' · '+esc(a.endNote):'')+(a.status==='Cramé'?'<br><b>'+esc(END_PLANS[a.endPlan]||'Plan ou hors plan : à préciser')+'</b>':'')+'</div>'+endPlanCheckHTML(a,C):'')
     +'<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="editAccount(\''+a.id+'\')">✏️ Modifier</button>'
     +(cat==='Lucid funded'?'<button class="btn btn-ghost btn-sm" onclick="addPayout(\''+a.id+'\')">+ 💵 Payout</button>':'')+'</div></div>';
 }
@@ -5332,7 +5463,7 @@ function accounts(){
   var sec=function(title,list){return list.length?'<div style="margin:16px 0 8px;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">'+title+' ('+list.length+')</div><div class="grid-2">'+list.map(function(a){return accountCardHTML(a,C);}).join('')+'</div>':'';};
   var bulk=accs.length?acBulkBar(accs.length):'';
   return '<div class="flex-between" style="margin-bottom:6px;flex-wrap:wrap;gap:8px"><div><div class="page-title">🏦 COMPTES</div><div class="page-sub">PRESETS LUCID · MLL TRAILING · STOP DU JOUR · CONSISTANCE</div></div><button class="btn btn-primary btn-sm" onclick="openAddAccount()">+ Compte</button></div>'
-    +bulk+(accs.length?sec('ACTIFS',active)+sec('TERMINÉS',done)+(arch.length?'<details style="margin-top:16px"><summary style="cursor:pointer;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">ARCHIVÉS ('+arch.length+')</summary><div class="grid-2" style="margin-top:10px">'+arch.map(function(a){return accountCardHTML(a,C);}).join('')+'</div></details>':'')
+    +bulk+burnedSummaryHTML(accs)+(accs.length?sec('ACTIFS',active)+sec('TERMINÉS',done)+(arch.length?'<details style="margin-top:16px"><summary style="cursor:pointer;font-size:13px;font-weight:800;letter-spacing:0.3px;color:var(--muted)">ARCHIVÉS ('+arch.length+')</summary><div class="grid-2" style="margin-top:10px">'+arch.map(function(a){return accountCardHTML(a,C);}).join('')+'</div></details>':'')
       :'<div class="empty-state"><div class="empty-icon">🏦</div><p>Aucun compte</p><small>Clique sur + Compte et choisis le preset Lucid Flex 50K</small></div>');
 }
 function acToggle(id,on){if(on)acSel[id]=1;else delete acSel[id];var b=document.getElementById('ac-bulk');if(b)b.outerHTML=acBulkBar(DB.accounts.length);}
@@ -5365,7 +5496,7 @@ function settingsPage(){
     var used=DB.trades.some(function(t){return t.playbookId===pb.id&&!t.deletedAt;});
     return '<div class="card" style="margin-bottom:10px"><div class="flex-between" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><input data-p="'+pi+'.name" value="'+esc(pb.name)+'" style="max-width:280px;font-weight:800">'
       +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span style="font-size:12px;color:var(--muted);letter-spacing:0.3px">SESSION</span><select data-p="'+pi+'.sessionId">'+o([['','Aucune']].concat(S.sessions.map(function(se){return [se.id,se.label];})),pb.sessionId)+'</select>'
-      +(used?'':'<button class="btn btn-danger btn-sm" onclick="stDelPlaybook('+pi+')">Supprimer</button>')+'</div></div>'
+      +(used||pb.id==='xelios'?'':'<button class="btn btn-danger btn-sm" onclick="stDelPlaybook('+pi+')">Supprimer</button>')+'</div></div>'
       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+INSTR_CODES.map(function(k){return '<label class="check-item"><input type="checkbox" data-p="'+pi+'.instr.'+k+'" '+(pb.instruments.indexOf(k)>=0?'checked':'')+'><span>'+k+'</span></label>';}).join('')+'</div>'
       +'<table><thead><tr><th>CRITÈRE</th><th>POIDS</th><th>OBLIGATOIRE</th><th>AUTO FENÊTRE</th><th></th></tr></thead><tbody>'
       +pb.criteria.map(function(c,ci){return '<tr><td><input data-c="'+pi+'.'+ci+'.label" value="'+esc(c.label)+'"></td><td><input data-c="'+pi+'.'+ci+'.weight" value="'+esc(c.weight)+'" inputmode="decimal" style="width:60px"></td>'
@@ -5376,6 +5507,7 @@ function settingsPage(){
   }).join('');
   var num2=function(k,v,l,sub){return '<div class="form-group"><label>'+l+'</label><input data-s="'+k+'" value="'+esc(v)+'" inputmode="decimal">'+(sub?'<div style="font-size:12px;color:var(--muted)">'+sub+'</div>':'')+'</div>';};
   return '<div class="flex-between" style="margin-bottom:6px;flex-wrap:wrap;gap:8px"><div><div class="page-title">⚙️ RÉGLAGES</div><div class="page-sub">SESSIONS · RÈGLES DU JOUR · PLAYBOOKS ET CHECKLISTS · TESTS</div></div><button class="btn btn-primary btn-sm" onclick="stSave()">Enregistrer les réglages</button></div>'
+    +frameCardHTML(S,CL)
     +'<div class="card" style="margin-bottom:14px"><div class="card-title">FENÊTRES DE SESSION (ANCRÉES SUR LE FUSEAU CHOISI, AFFICHÉES EN HEURE DE PARIS)</div><div style="overflow-x:auto"><table><thead><tr><th>NOM</th><th>FUSEAU</th><th>DÉBUT</th><th>FIN</th><th>AUJOURD’HUI</th></tr></thead><tbody>'+sess+'</tbody></table></div>'
     +'<div class="form-grid" style="margin-top:12px"><div class="form-group"><label>BASCULE DE LA JOURNÉE DE TRADING</label><input data-s="dayBoundary.time" value="'+esc(S.dayBoundary.time)+'"><div style="font-size:12px;color:var(--muted)">Heure de New York · clôture CME</div></div></div></div>'
     +'<div class="card" style="margin-bottom:14px"><div class="card-title">RÈGLES DU JOUR ET SEUILS</div><div class="form-grid">'
@@ -5385,6 +5517,10 @@ function settingsPage(){
       +num2('beR',S.beR,'SEUIL BE (± R)','Entre −X et +X R compte = BE')+num2('dailyStopPct',S.dailyStopPct,'STOP PAR DÉFAUT (% DU DLL)','Si le compte n’a pas de stop du jour')
       +num2('alertPct.0',S.alertPct[0],'ALERTE 1 (%)')+num2('alertPct.1',S.alertPct[1],'ALERTE 2 (%)')
       +'<div class="form-group"><label>RELECTURE A POSTERIORI DANS LES STATS</label><select data-s="includeReview">'+o([['0','Exclue'],['1','Incluse']],S.includeReview?'1':'0')+'</select></div></div></div>'
+    +'<div class="card" style="margin-bottom:14px"><div class="card-title">XELIOS · PAR SÉQUENCE</div><div class="form-grid">'
+      +num2('xelMaxLoss',S.xelMaxLoss===null?'':S.xelMaxLoss,'PERTE MAX PAR SÉQUENCE ($)','Renforts compris. Au-delà : écart noté. Vide = pas de plafond')
+      +num2('xelMaxEntries',S.xelMaxEntries===null?'':S.xelMaxEntries,'ENTRÉES MAX PAR SÉQUENCE','Première entrée comprise. Vide = pas encore fixé')
+      +'</div><div class="v2-note">Ces réglages s’ajoutent à ton stop journée, à ton DLL et à tes 3 trades. Ils ne les remplacent pas. Une séquence compte pour 1 trade.</div></div>'
     +guardSettingsHTML(S,o,num2)
     +'<div class="card" style="margin-bottom:14px"><div class="card-title">SEUILS DE NOTE (SCORE = POIDS COCHÉS ÷ POIDS TOTAL)</div><div class="form-grid">'
       +'<div class="form-group"><label>A+ (ET TOUS LES OBLIGATOIRES)</label><input data-t="aPlus" value="'+CL.thresholds.aPlus+'" inputmode="decimal"></div><div class="form-group"><label>A</label><input data-t="a" value="'+CL.thresholds.a+'" inputmode="decimal"></div>'
@@ -5450,6 +5586,8 @@ function stCollect(){
   if(!(S.newsBefore>=0&&S.newsBefore<=120)||!(S.newsAfter>=0&&S.newsAfter<=120))E.push('Fenêtre news : entre 0 et 120 minutes');
   [['cdA','Pause A+ ou A'],['cdB','Pause B'],['cdC','Pause C']].forEach(function(k){if(!(S[k[0]]>=1&&S[k[0]]<=240))E.push(k[1]+' : entre 1 et 240 minutes');});
   if(!(S.formeSleepRed>=3&&S.formeSleepGreen>S.formeSleepRed&&S.formeSleepGreen<=10))E.push('Check de forme : sommeil minimum entre 3 et le seuil du vert (10 h max)');
+  if(S.xelMaxLoss!==null&&!(S.xelMaxLoss>0))E.push('Xelios : perte max au-dessus de 0, ou vide');
+  if(S.xelMaxEntries!==null&&!(S.xelMaxEntries>=1&&Math.floor(S.xelMaxEntries)===S.xelMaxEntries))E.push('Xelios : nombre d’entrées entier, ou vide');
   if(!(S.beR>=0&&S.beR<1))E.push('Seuil BE entre 0 et 1 R');
   var th=CL.thresholds;if(!(th.aPlus>th.a&&th.a>th.b&&th.b>0&&th.aPlus<=100))E.push('Seuils de note : A+ > A > B > 0');
   CL.playbooks.forEach(function(pb){if(!pb.name)E.push('Un playbook n’a pas de nom');pb.criteria.forEach(function(c){if(!c.label)E.push(pb.name+' : critère sans libellé');if(!(c.weight>=0))E.push(pb.name+' : poids invalide');});});
@@ -5463,6 +5601,31 @@ function stOprDetail(pi){var CL=getChecklists(),pb=CL.playbooks[pi];if(!pb)retur
   if(!confirm('Remplacer les '+pb.criteria.length+' critères actuels de « '+pb.name+' » par la checklist OPR détaillée ('+OPR_MGC_CRITERIA().length+' critères) ?\n\nTes critères actuels sont gardés en copie.'))return;
   stEdit(function(C2){var p2=C2.playbooks[pi];p2.criteriaOld=JSON.parse(JSON.stringify(p2.criteria));p2.criteria=OPR_MGC_CRITERIA();});toast('Checklist OPR détaillée en place');}
 function stDelCrit(pi,ci){stEdit(function(CL){CL.playbooks[pi].criteria.splice(ci,1);});}
+// ── Bouton « Mon cadre » (23/12/2026) : Londres 9h00 à 11h00, NY 15h30 à 18h00, consistance 40 % ──
+// Londres est calée sur Paris. NY est calée sur New York (9h30 à 12h00), pour suivre l'ouverture les semaines de décalage.
+function frameChanges(S,CL,accs){
+  var L=[],lo=S.sessions.find(function(x){return x.id==='london';}),ny=S.sessions.find(function(x){return x.id==='ny';});
+  if(!lo||lo.tz!==PARIS||hhmmToMin(lo.start)!==540||hhmmToMin(lo.end)!==660)L.push('Session Londres : 9h00 à 11h00');
+  if(!ny||ny.tz!==NYC||hhmmToMin(ny.start)!==570||hhmmToMin(ny.end)!==720)L.push('Session NY : 15h30 à 18h00');
+  if(!CL.playbooks.some(function(p){return p.id==='ict-londres';}))L.push('Checklist ICT copiée pour Londres');
+  accs.filter(function(a){return accActive(a)&&a.firm==='Lucid'&&num(a.consistencyPct)!==40;}).forEach(function(a){L.push('Consistance 40 % sur '+a.name);});
+  return L;
+}
+function frameApply(S,CL,accs){
+  var put=function(o){var i=S.sessions.findIndex(function(x){return x.id===o.id;});if(i>=0)S.sessions[i]=Object.assign({},S.sessions[i],o);else S.sessions.push(o);};
+  put({id:'london',label:'Londres',tz:PARIS,start:'09:00',end:'11:00'});put({id:'ny',label:'NY',tz:NYC,start:'09:30',end:'12:00'});
+  if(!CL.playbooks.some(function(p){return p.id==='ict-londres';})){var b=CL.playbooks.find(function(p){return p.id==='ict-ny';})||CHECKLISTS_DEFAULT().playbooks[0],c=JSON.parse(JSON.stringify(b));
+    c.id='ict-londres';c.name='ICT Indices Londres';c.sessionId='london';c.criteria.forEach(function(x){x.label=x.label.replace('avant NY','avant Londres');});CL.playbooks.push(c);}
+  accs.forEach(function(a){if(accActive(a)&&a.firm==='Lucid')a.consistencyPct=40;});
+}
+function frameCardHTML(S,CL){var L=frameChanges(S,CL,DB.accounts);
+  return '<div class="card" style="margin-bottom:14px"><div class="flex-between" style="gap:8px;flex-wrap:wrap"><div><div class="card-title" style="margin-bottom:4px">MON CADRE</div><div style="font-size:13px;color:var(--muted)">'+(L.length?L.map(esc).join(' · '):'Sessions et consistance déjà à jour.')+'</div></div>'
+    +(L.length?'<button class="btn btn-primary btn-sm" onclick="stFrame()">Appliquer mon cadre</button>':'')+'</div></div>';}
+function stFrame(){
+  var S=getSettings(),CL=getChecklists(),A=DB.accounts,L=frameChanges(S,CL,A);if(!L.length)return;
+  if(!confirm('Appliquer ces réglages ?\n\n· '+L.join('\n· ')+'\n\nLa session Asie et tes trades ne changent pas. Les trades déjà pris sont relus avec les nouvelles heures.'))return;
+  frameApply(S,CL,A);saveSettings(S);saveChecklists(CL);DB.accounts=A;toast('Ton cadre est en place');nav('settings');
+}
 function stAddPlaybook(){stEdit(function(CL){CL.playbooks.push({id:'pb'+uid().slice(-6),name:'Nouveau playbook',instruments:['MNQ'],sessionId:'ny',criteria:[]});});}
 function stDelPlaybook(pi){if(!confirm('Supprimer ce playbook ?'))return;stEdit(function(CL){CL.playbooks.splice(pi,1);});}
 
@@ -5594,6 +5757,28 @@ function runEngineTests(){
   var PL=tdParseLevels('MNQ :\n- PMH = 31 616.50\n- FVG = 29 533.50 à 28 763.75\nMES · PDH 7 000,25\nMNQ · NWOG 26 879,25 à 27 107,25 (lun. 09/11)\nFVG M = 27 535 / 25 243','MNQ');
   ok('Niveaux de la Top-down lus : PMH, FVG, NWOG, FVG en « / », MES ignoré',PL.length===4&&PL[0].label==='PMH'&&PL[0].lo===31616.5&&PL[1].zone&&PL[1].lo===28763.75&&PL[1].hi===29533.5&&PL[2].label==='NWOG'&&PL[2].hi===27107.25&&PL[3].lo===25243);
   ok('Plan express : l’import se rattache au plan et garde son SL de départ (stop remonté au BE)',!!M4&&M4.id==='P1'&&M4.slInitial===21050&&M4.slFinal===21000.5&&M4.entry===21000.5&&M4.exits.length===1&&!!M4.importKey);
+  // 23/12/2026 : stratégie, séquences Xelios, comptes cramés, cadre
+  var ORD5=[OH,row('5001','Sell','21000',2,'10/14/2026 16:00:00','Filled','10/14/2026 16:00:00','Limit','21000',''),row('5002','Sell','21010.25',1,'10/14/2026 16:01:00','Filled','10/14/2026 16:00:30','Limit','21010.25',''),
+    row('5003','Buy','20995',3,'10/14/2026 16:02:00','Filled','10/14/2026 16:01:10','Limit','20995','')].join('\n');
+  var R5=tvBuild([{name:'Orders.csv',text:ORD5}],PARIS).trades,X5=tvToV2(R5[0],tvAcc,{S:S,CL:CL}),SX=Object.assign({},S,{xelMaxLoss:250,xelMaxEntries:2});
+  var bx=function(o,s2){var t=Object.assign({},X5,o);return buildCompute([t],[tvAcc],s2||SX,CL).byId[t.id];};
+  ok('Xelios : 2 entrées puis 1 sortie = 1 seul trade, les 2 entrées sont gardées',R5.length===1&&X5.entries.length===2&&X5.entries[1].price===21010.25&&X5.contracts===3);
+  ok('Import : aucune stratégie devinée, pas « hors playbook » tant que rien n’est choisi',bx({}).c.strategy===''&&X5.playbookId===''&&bx({}).c.deviations.indexOf('offPlaybook')<0);
+  ok('Séquence : P&L calculé sur le prix moyen exact (50,50 $), pas sur le prix arrondi',near(bx({}).c.gross,50.5,1e-6),String(bx({}).c.gross));
+  var xo={strategy:'Xelios',playbookId:'xelios'};
+  ok('Xelios : 1 entrée prévue et 2 prises = « renfort non prévu » ; 2 prévues = rien',bx(Object.assign({plannedEntries:1},xo)).c.deviations.indexOf('addUnplanned')>=0&&bx(Object.assign({plannedEntries:2},xo)).c.deviations.indexOf('addUnplanned')<0);
+  var lossX=Object.assign({plannedEntries:2,exits:[{price:21050,contracts:3,at:'2026-10-14T16:05'}]},xo);
+  ok('Xelios : −279,50 $ dépasse le plafond de 250 $, pas un plafond vide ; un trade ICT n’est pas concerné',bx(lossX).c.deviations.indexOf('xelLoss')>=0&&bx(lossX,Object.assign({},SX,{xelMaxLoss:null})).c.deviations.indexOf('xelLoss')<0&&bx(Object.assign({},lossX,{strategy:'ICT',playbookId:'ict-ny'})).c.deviations.indexOf('xelLoss')<0);
+  ok('Xelios : au-delà du nombre d’entrées max = écart',bx(Object.assign({plannedEntries:2},xo),Object.assign({},SX,{xelMaxEntries:1})).c.deviations.indexOf('xelEntries')>=0);
+  var ceX=validateTrade(Object.assign({},X5,xo),tvAcc).closeErrors.join(' '),ceI=validateTrade(Object.assign({},X5,{strategy:'ICT',playbookId:'ict-ny'}),tvAcc).closeErrors.join(' '),ce0=validateTrade(X5,tvAcc).closeErrors.join(' ');
+  ok('Clôture : Xelios ne demande ni biais ni DOL, ICT oui, sans stratégie c’est refusé',!/biais/.test(ceX)&&/matelas/.test(ceX)&&/biais/.test(ceI)&&/Stratégie/.test(ce0));
+  ok('Ancien import jamais documenté : à ranger. Ancien trade documenté : reste ICT',stratOf({status:'open',importSrc:'tradovate',playbookId:'ict-ny',checklist:{}})===''&&stratOf({status:'closed',importSrc:'tradovate',playbookId:'ict-ny',checklist:{dol:true}})==='ICT');
+  ok('Xelios jamais proposé à la place d’ICT, même hors session',suggestPlaybook('MNQ','london',CL)==='ict-ny'&&playbookForStrat('ICT','MGC',null,CL)==='ict-ny'&&playbookForStrat('Xelios','MES','ny',CL)==='xelios');
+  var burnt=Object.assign({},tvAcc,{status:'Cramé',endPlan:'xelios'}),CB=buildCompute([Object.assign({},X5,lossX)],[burnt],SX,CL);
+  ok('Compte cramé rangé « dans le plan » malgré une perte hors plafond : signalé',endPlanConflicts(burnt,CB).length===1&&endPlanConflicts(Object.assign({},burnt,{endPlan:'hors'}),CB).length===0);
+  var FS=JSON.parse(JSON.stringify(S)),FC=CHECKLISTS_DEFAULT(),FA=[Object.assign({},acc,{firm:'Lucid',status:'Actif'})];frameApply(FS,FC,FA);
+  var fs=function(x){var z=sessionOf(zonedToMs(x,PARIS),FS);return z?z.id:null;};
+  ok('Mon cadre : Londres 9h00 à 11h00, NY 15h30 à 18h00, Asie gardée, consistance 40 %',fs('2026-10-14T09:00')==='london'&&fs('2026-10-14T11:00')===null&&fs('2026-10-14T17:59')==='ny'&&fs('2026-10-14T18:00')===null&&fs('2026-10-14T02:30')==='asia'&&FA[0].consistencyPct===40&&!frameChanges(FS,FC,FA).length);
   return R;
 }
 function stRunTests(){var R=runEngineTests(),ok=R.filter(function(r){return r.ok;}).length;var el=document.getElementById('st-tests');if(!el)return;
@@ -5666,7 +5851,8 @@ function exportCSV(){
     ['Sortie moyenne',function(t,c){return c.avgExit;}],['P&L points',function(t,c){return c.plPts;}],['Brut $',function(t,c){return c.gross;}],['Frais $',function(t,c){return c.fees;}],['Net $',function(t,c){return c.net;}],
     ['R exécution',function(t,c){return c.rExec;}],['R compte',function(t,c){return c.rAccount;}],['Résultat',function(t,c){return c.outcome||'';}],['Plan respecté',function(t,c){return c.planOk?'Oui':'Non';}],
     ['Écarts',function(t,c){return c.deviations.map(function(d){return DEV_LABELS[d]||d;}).join(' | ');}],['Méthode',function(t){return METHODS[t.method]||'';}],['Émotion',function(t){return t.emotion;}],
-    ['Biais HTF',function(t){return (t.pre||{}).biasHTF;}],['DOL',function(t){return (t.pre||{}).dol;}],['Zone',function(t){return (t.pre||{}).zone;}],['Post-trade',function(t){return t.post;}],['Capture HTF',function(t){return t.htfShotUrl;}],['Capture exécution',function(t){return t.execShotUrl;}]];
+    ['Biais HTF',function(t){return (t.pre||{}).biasHTF;}],['DOL',function(t){return (t.pre||{}).dol;}],['Zone',function(t){return (t.pre||{}).zone;}],['Post-trade',function(t){return t.post;}],['Capture HTF',function(t){return t.htfShotUrl;}],['Capture exécution',function(t){return t.execShotUrl;}],
+    ['Stratégie',function(t,c){return c.strategy;}],['Type d’entrée',function(t){return ENTRY_TYPES[t.entryType]||'';}],['Entrées',function(t,c){return c.nEntries;}],['Entrées prévues',function(t){return num(t.plannedEntries);}],['Prévu avant l’entrée',function(t,c){return c.strategy==='Xelios'?(t.plannedBefore?'Oui':'Non'):'';}]];
   var escC=function(v){v=(v===undefined||v===null)?'':(typeof v==='number'?String(Math.round(v*10000)/10000).replace('.',','):String(v));return '"'+v.replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';};
   var lines=[cols.map(function(x){return escC(x[0]);}).join(';')];
   C.items.slice().sort(function(a,b){return a.c.entryMs-b.c.entryMs;}).forEach(function(it){lines.push(cols.map(function(x){return escC(x[1](it.t,it.c));}).join(';'));});
@@ -5701,8 +5887,21 @@ function rGroups(list,keyFn,order){
   else ks.sort(function(a,b){return m[b].length-m[a].length;});
   return ks.map(function(k){return [k,rStatsOf(m[k])];});
 }
+// Stats par stratégie (23/12/2026) : un filtre qui recalcule tout, et un compteur vers 30 trades tagués
+var rStrat='';
+function rStratSet(k){rStrat=k;nav('analytics');}
+function rStratHTML(all){
+  var V=(all||[]).filter(function(x){return x.v2&&rOf(x)!==null;}),un=V.filter(function(x){return !x.strategy;}).length;
+  var bar=['ICT','Xelios'].map(function(k){var n=V.filter(function(x){return x.strategy===k;}).length,p=Math.min(100,n/STRAT_TARGET*100);
+    return '<div class="v2-g"><div class="v2-g-h"><span>'+k+'</span><b>'+n+' / '+STRAT_TARGET+' trades tagués</b></div><svg class="v2-gauge" viewBox="0 0 100 6" preserveAspectRatio="none"><rect width="100" height="6" rx="3" fill="var(--border)"/><rect width="'+p.toFixed(1)+'" height="6" rx="3" fill="'+STRAT_COLORS[k]+'"/></svg><div class="v2-g-s">'+(n>=STRAT_TARGET?'Tu peux commencer à conclure':'Encore '+(STRAT_TARGET-n)+' avant de conclure')+'</div></div>';}).join('');
+  var opts=[['','Toutes']].concat(STRATS.map(function(k){return [k,k];}));
+  return '<div class="card" style="margin-bottom:12px"><div class="grid-2">'+bar+'</div>'
+    +(un?'<div class="v2-note warn" style="margin-top:8px">'+un+' trade'+(un>1?'s':'')+' sans stratégie : '+(un>1?'ils ne comptent':'il ne compte')+' pour aucune des deux. <button class="v2-link" data-target="trades">Les ranger</button></div>':'')
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+opts.map(function(o){return '<button class="btn btn-sm '+(rStrat===o[0]?'btn-primary':'btn-ghost')+'" onclick="rStratSet(\''+o[0]+'\')">'+o[1]+'</button>';}).join('')+'</div></div>';
+}
 function rStatsSectionHTML(list){
-  var A=rStatsOf(list),head='<div class="anal-section"><div class="anal-section-title">📐 EN R : TA VRAIE MESURE</div>';
+  var all=list||[];if(rStrat)list=all.filter(function(x){return x.strategy===rStrat;});
+  var A=rStatsOf(list),head='<div class="anal-section"><div class="anal-section-title">📐 EN R : TA VRAIE MESURE'+(rStrat?' · '+rStrat.toUpperCase():'')+'</div>'+rStratHTML(all);
   if(!A.n)return head+'<div class="v2-note">Aucun trade clôturé avec un R calculable sur ce filtre. Importe ou saisis tes trades : cette section se remplit seule.</div></div>';
   var kp=function(l,v,c,sub){return '<div class="kpi"><div class="kpi-label">'+l+'</div><div class="kpi-value" style="color:'+(c||'var(--text)')+'">'+v+'</div>'+(sub?'<div class="kpi-sub">'+sub+'</div>':'')+'</div>';};
   var clr=function(v){return v>=0?'var(--green)':'var(--red)';};
@@ -5726,7 +5925,11 @@ function rStatsSectionHTML(list){
     foot=gap>0?'Un trade avec écart te rapporte <b style="color:var(--red)">'+fmtRv(-gap)+'</b> de moins qu’un trade propre. Sur '+dirty.length+' trade'+(dirty.length>1?'s':'')+' avec écart, ça fait '+fmtRv(-gap*dirty.length)+'.'
       :'Pour l’instant, tes trades avec écart ne font pas moins bien que les trades propres. Un petit échantillon peut cacher le vrai coût.';}
   else if(dirty.length&&!clean.length)foot='Aucun trade sans écart sur ce filtre : impossible de comparer.';
+  var X=(list||[]).filter(function(x){return x.strategy==='Xelios';});
   return head+kpis+defs+warn
+    +(rStrat?'':'<div style="margin:12px 0">'+rTableHTML('PAR STRATÉGIE','Stratégie',rGroups(list,function(x){return x.v2?(x.strategy||'À choisir'):'Ancien format';},STRATS))+'</div>')
+    +(X.length?'<div class="grid-2" style="margin:12px 0">'+rTableHTML('XELIOS · TYPE D’ENTRÉE','Entrée',rGroups(X,function(x){return ENTRY_TYPES[x.entryType]||'';}))
+      +rTableHTML('XELIOS · RENFORTS','Séquence',rGroups(X,function(x){return x.addsUnplanned?'Renfort non prévu':x.nEntries<2?'1 seule entrée':x.plannedEntries?'Renforts prévus':'Renforts, plan non renseigné';}))+'</div>':'')
     +'<div class="grid-2" style="margin:12px 0">'
     +rTableHTML('PAR NOTE DU TRADE','Note',rGroups(list,function(x){return x.v2?(x.grade||'Sans note'):(x.setup||'');},['A+','A','B','C','Sans note']))
     +rTableHTML('PAR SETUP (PLAYBOOK)','Setup',rGroups(list,function(x){return x.v2?(x.playbookName||'Sans playbook'):(x.setupType||'');}))
